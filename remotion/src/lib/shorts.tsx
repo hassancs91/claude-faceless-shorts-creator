@@ -46,7 +46,15 @@ type Chunk = { words: TimedWord[]; start: number; end: number; hold: number };
 export const chunkLines = (lines: VoLine[], maxWords = 4): Chunk[] => {
   const chunks: Chunk[] = [];
   lines.forEach((line) => {
-    const words = timeWords(line);
+    // A lone dash in the script ("… — every move with tempo") arrives as its own token:
+    // it would take a whole caption slot and even light up as the active word. Fold it
+    // into the word before it, keeping that word's timing.
+    const words = timeWords(line).reduce<TimedWord[]>((acc, w) => {
+      const prev = acc[acc.length - 1];
+      if (prev && /^[—–-]+$/.test(w.w)) acc[acc.length - 1] = { ...prev, w: `${prev.w} ${w.w}`, end: w.end };
+      else acc.push(w);
+      return acc;
+    }, []);
     // Balanced split, not a plain every-maxWords slice, and the remainder is spread
     // over the leading chunks rather than dumped on the last one: 13 words at maxWords 5
     // reads 5/4/4 instead of 5/5/3, and 12 reads 4/4/4 instead of 5/5/2. No chunk is

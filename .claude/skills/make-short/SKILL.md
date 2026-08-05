@@ -1,6 +1,6 @@
 ---
 name: make-short
-description: Build a fully-synthetic vertical short (1080×1920, ~40s) end-to-end from a topic — script + beats.json, linked TSX beats over a persistent canvas, phone-scale QA, render, ElevenLabs voice with exact word-synced captions, SFX audition, optional music bed. Use when the user wants to "make a short", "create a shorts video", build a TSX short for a niche (chess, math, algorithms, dev tips, Excel…), add voice/captions to a short, or continue the short-N series in this repo. This is the 100%-TSX track — for video-model pixels use make-ai-short, for the paper-collage documentary look use make-vox. Defers raw TSX crash rules to vidtsx-2d-generator and SFX taste to suggest-sfx + brand §7.
+description: Build a fully-synthetic vertical short (1080×1920, ~40-55s) end-to-end from a topic — script + beats.json, linked TSX beats over a persistent canvas, phone-scale QA, render, voice with word-synced captions (ElevenLabs in English, or local VieNeu-TTS in Vietnamese), SFX audition, optional music bed. Use when the user wants to "make a short", "create a shorts video", build a TSX short for a niche (chess, math, algorithms, dev tips, Excel…), make a Vietnamese short, add voice/captions to a short, or continue the short-N series in this repo. This is the 100%-TSX track — for video-model pixels use make-ai-short, for the paper-collage documentary look use make-vox. Defers raw TSX crash rules to vidtsx-2d-generator and SFX taste to suggest-sfx + brand §7.
 ---
 
 # make-short — fully-TSX vertical shorts, end to end
@@ -18,7 +18,9 @@ must be on PATH; API keys live in `.env` (see `.env.example`).
 ```
 shorts/short-N-<niche>/
   script.md        — hook, beat sheet table (time | on screen | VO), production notes
-  beats.json       — machine contract: format, vo[] (text+start/end+words), beats[], niche timeline
+  beats.json       — machine contract: format, vo[] (text+start/end+words), beats[], niche timeline,
+                     source{} (where the facts came from), lang (omit = en)
+  puzzle.json      — mined source data, every move machine-verified   (pick_puzzle.py) [chess]
   voice/           — per-line TTS clips + voice.wav        (gen_voice.py)   [gitignored]
   sfx-plan.json    — cue sheet on the global timeline       (mix_sfx.py)
   output/          — short-N-sfx.mp4 (+ music auditions)                    [gitignored]
@@ -35,10 +37,20 @@ generic enough for a series.
 
 ## Stage 1 — script + beats
 
-Beat grammar (~38–42s): **HOOK** (0–3.4s, frame 0 FULLY composed — the payoff already visible,
-no fade from black) → **SETUP** → optional **QUIZ** (PauseCard, ~2.5s — drives comments) →
+Beat grammar (~38–55s; anything under 60s is fine, and a puzzle short usually needs ~55 to
+breathe): **HOOK** → **SETUP** → optional **QUIZ** (PauseCard — drives comments) →
 **REVEAL** in 2–4 steps, each synced to a VO word → **TWIST** → **LOOP** (last frame == frame 0,
-dissolving the payoff back into the intro so it replays seamlessly).
+dissolving back into the intro so it replays seamlessly).
+
+**Compose frame 0 fully — but compose the QUESTION, not the answer.** The frame-0 rule (no
+fade from black, everything already on screen, thumbnail-grade) is about *composition*, not
+about showing the ending. A hook that opens on the finished checkmate under the title
+"QUEEN SACRIFICE FOR MATE" has spent its whole mystery at second 0 and the next 50 seconds
+are just confirmation. Open **mid-move instead**: the sacrifice already played, a `??` tag on
+it, the mate withheld — and make the VO an escalating three-beat question ("a free queen" →
+"but White may not take it" → "and White has exactly one legal move"). The stamp and the
+payoff belong to the SOLVE beat. The loop then returns to the same frame with the answer
+known, which is what makes the replay land.
 
 **Outros — no fluff.** NEVER end on an old-school engagement-CTA — no "what should I do next?",
 no "comment below", no "which one should I break down". They read as dated. End on the PAYOFF
@@ -49,8 +61,25 @@ tail: trim the composition so it ends shortly after the payoff, not seconds of d
 
 VO rules: ~100 words total, estimate line windows at **~2.7 words/sec with slack to the next
 line's start** (tighter forces audible atempo squeeze — 3.3wps needed a 1.3× squeeze; 2.7wps
-peaked at 1.11×). Facts must be verified before scripting. Write `script.md` + `beats.json`
-(vo lines with estimated start/end; niche timeline in global SECONDS).
+peaked at 1.11×). Write `script.md` + `beats.json` (vo lines with estimated start/end; niche
+timeline in global SECONDS).
+
+**Facts must be verified before scripting — mine them, don't write them.** For chess that
+means `tools/pick_puzzle.py` against the Lichess puzzle database (CC0, `data/`, curl command
+printed if missing): it filters ~6.5M rows to positions that survive a vertical short, and
+emits a `puzzle.json` sidecar with every move replayed through python-chess. Record the
+puzzle id + plays + rating in beats.json `source`.
+
+Two payoffs beyond correctness. First, **`Popularity`/`NbPlays` are a pre-validated hook** —
+"212.000 người đã thử thế cờ này" is a fact, and picking the position hundreds of thousands
+of people already engaged with beats guessing. Second, **python-chess finds hooks you would
+not think to claim**: short-13's "White has exactly one legal move" and short-14's "both
+pawns attack the knight and neither may capture it" are `board.legal_moves` /
+`is_pseudo_legal` queries. A verified surprise is a better hook than an invented one — check
+the position for these before writing the hook line.
+
+Non-chess niches: same discipline. Find a source that can be checked, cite it in `source`,
+and put the check in the script's production notes.
 
 ## Stage 2 — the composition
 
@@ -64,7 +93,22 @@ peaked at 1.11×). Facts must be verified before scripting. Write `script.md` + 
 - Frame-0 rule: hook scene uses `warm` props (BigTitle/EqRow) and negative `at`s so highlights/
   stamps are already on at f0. Loop scene reverses the hook's punch-in (settle 1.06→1 vs grow
   1→1.06) so the video loops seamlessly.
+- **Crossfade windows must MATCH.** The main scene's fade-out and the loop scene's fade-in have
+  to cover the same frames, and both should be short (~12f). A main scene fading over 60f while
+  the loop fades in over 30f leaves a full second where the main scene's kicker and chips are
+  still readable *through* the loop's title — two layers of text at once. Same rule for any
+  scene-to-scene dissolve.
+- **A component with `at` but no `until` can never leave.** A second one at the same x/y then
+  draws silently on top of the first. Kicker/Stamp/StatChip/MoveTag all take `until` — pass it
+  whenever something else will later occupy that slot.
+- Hooks longer than ~6s need continuous motion, not one settle. Let the punch-in keep drifting
+  (`1.06→1.00` fast, then `→1.04` slowly) — word-by-word captions alone don't carry 12s.
 - Safe areas: captions block centered ~y1500; nothing critical in bottom 340px / right 160px.
+- Floating tags anchored to a canvas cell must be **clamped to the canvas edges** (a corner
+  square's tag hangs off the frame otherwise) and must clear whatever sits above the canvas —
+  a tag on the top row collides with the title/subtitle block, so drop the title's `y`.
+- The stamp goes where the payoff ISN'T. Centre (y≈945) is right when the action is central;
+  when the mate/answer is in a corner, put it in the empty half instead.
 
 ## Stage 3 — QA (do not skip, it catches real bugs every time)
 
@@ -74,13 +118,20 @@ node scripts/frames.mjs ShortNName 0,<beat-boundaries+hero-frames>,<last> --scal
 ```
 READ every PNG (phone scale). Checklist: frame 0 composed & thumbnail-grade · every reveal
 synced to its beat · nothing covering the payoff element · kickers swap with the narration ·
-captions clear of UI zones · loop frame ≈ frame 0. Fix, re-render frames, only then:
+captions clear of UI zones · loop frame ≈ frame 0.
+
+**Sample the transitions, not just the beats.** Every defect that survived a QA pass so far
+lived in a frame nobody dumped: two stat chips overlapping in the last 4 seconds, the loop
+crossfade double-exposing text. Always include a frame INSIDE each dissolve and a frame in
+the last second, on top of the beat boundaries and hero moments.
+
+Fix, re-render frames, only then:
 
 ```
 node scripts/render-all.mjs ShortNName --scale=1     # -> remotion/out/ShortNName.mp4
 ```
 
-## Stage 4 — voice (ElevenLabs, word-exact captions)
+## Stage 4 — voice (two engines, word-synced captions either way)
 
 ```
 python tools/gen_voice.py --beats shorts/short-N-<niche>/beats.json \
@@ -92,9 +143,36 @@ python tools/gen_voice.py --beats shorts/short-N-<niche>/beats.json \
 - Clips are cached by text-hash: rewriting one line only re-bills that line.
 - Voice: the examples use ElevenLabs premade "Liam" (`TX3LPaxmHKxFdv7VOQHJ`); swap in any voice
   (including your own clone) with the `--voice` flag + regen.
-- Then re-render the composition (captions retimed) and mux:
-  `ffmpeg -i remotion/out/<Id>.mp4 -i shorts/.../voice/voice.wav -map 0:v -map 1:a -c:v copy
-   -c:a aac -b:a 192k -t 42 remotion/out/<Id>-voiced.mp4`
+- Then re-render the composition (captions retimed) and mux — `--mux remotion/out/<Id>.mp4`
+  writes `<Id>-voiced.mp4` for you.
+
+### Vietnamese — `--engine vieneu`
+
+```
+python tools/gen_voice.py --beats shorts/short-N-<niche>/beats.json --engine vieneu \
+    --emit-ts remotion/src/shots/short-N/vo.gen.ts        # default voice "Phạm Tuyên"
+```
+Local VieNeu-TTS (`pip install vieneu`) — no API key, no cost, and it shares the whole
+ElevenLabs path for window fitting, assembly and writing timings back. Set `"lang": "vi"` in
+beats.json. Rules that only apply here:
+
+- **Every VO line needs ≥10 spoken syllables.** VieNeu drags on short utterances: under that
+  it falls below ~3.5 syl/s and audibly stutters. Lowering `--temperature` makes it *worse*
+  (measured 3.57 → 3.41 → 3.26 at t 0.8 / 0.5 / 0.3 on the same line); length is the only fix.
+  The printed table's `syl/s` column flags anything under 3.6 as `SLOW?` — treat it as a bug
+  and rewrite the line longer. Healthy band is 3.9–4.6.
+- Word times are **estimated** from Vietnamese syllable weights, not aligned — captions land
+  on the phrase, not the phoneme. Good enough; don't claim otherwise in notes.
+- VieNeu's normalizer already speaks chess coordinates correctly (`f6` → "ép sáu", `a1` →
+  "a một"). No `tts` override needed — and an override would desync the captions anyway,
+  since the word map is built from the TTS text.
+- Fonts must load the `vietnamese` subset (already on in `remotion/src/fonts.ts`) or every
+  diacritic silently falls back to a system font mid-word.
+- Vietnamese words are monosyllabic and narrow — pass `maxWords={5}` to `Captions`.
+- Chess vocabulary as Vietnamese players actually say it: **chiếu hết** (checkmate — "chiếu
+  bí" is a cờ tướng word), **chiếu đôi** (double check), **chiếu hết nghẹt thở** (smothered
+  mate), chiếu hết **trong** N nước, thí Hậu, khống chế ô, ăn không (= for free), and
+  piece-with-verb phrasing: "Mã nhảy c2", "Hậu xuống b1", "Vua sang g1".
 
 ## Stage 5 — SFX (the suggest-sfx machinery, shorts flavor)
 
@@ -106,6 +184,11 @@ Shorts taste adaptations: **diegetic action sounds are the content** (piece thoc
 pops) and may exceed long-form density; decorative cues stay `optional: true`; layer the 2–3
 hero moments (capture+stamp, carry flight+landing+chime). Cue times from EXACT landing frames:
 `at_s = (move.at + move.dur + sequence_from) / fps`.
+
+Two cues that earn their place in this format: a `whoosh-reverse` on any cut backwards in
+time — without it the cut reads as a glitch rather than a rewind — and a sound that *is* the
+idea rather than decorating it (`trap-snap` on a smothered mate; two staggered `whoosh-soft`
+0.3s apart resolving into one `impact-soft` for a double check, so the ear hears TWO checks).
 
 ```
 PYTHONIOENCODING=utf-8 python tools/mix_sfx.py shorts/short-N-<niche>/sfx-plan.json --print
@@ -122,6 +205,12 @@ Library beds in `media/library/music/` (gen_music.py to grow). Audition over the
 
 ## Done =
 
-script.md + beats.json authored (facts verified) · composition QA'd frame-by-frame · rendered
-at scale 1 · voice generated with word-exact captions and muxed · SFX plan authored + audition
-mixed (~−15.5 LUFS, awaiting the user's ear) · library used_in updated · IDEAS.md queue updated.
+script.md + beats.json authored (facts verified against a citable source, id recorded in
+`source`) · composition QA'd frame-by-frame INCLUDING the dissolves and the last second ·
+rendered at scale 1 · voice generated (no `SLOW?` lines) with word-synced captions and muxed ·
+SFX plan authored + audition mixed (~−15.5 LUFS, awaiting the user's ear) · library used_in
+updated · IDEAS.md queue updated.
+
+**When a fix lands in `lib/shorts.tsx`, QA a shot you did NOT touch.** Shared-kit changes hit
+all 15 compositions; short-1 and short-7 are the cheap regression pair (dense chess canvas vs.
+image-backed story with caption plates).
