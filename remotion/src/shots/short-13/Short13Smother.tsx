@@ -160,7 +160,10 @@ const HookScene: React.FC<{ mode: 'settle' | 'grow'; subtitle: string }> = ({ mo
 // The persistent board era: setup → quiz → solve → why, one move timeline.
 const MainScene: React.FC = () => {
   const frame = useCurrentFrame();
-  const fadeOut = 1 - prog(frame, 1215, 1275);
+  // Must fade over EXACTLY the window LoopScene fades in (global 1560 → +12, and this
+  // scene starts at 357). A longer fade leaves this scene's kicker and chip readable
+  // underneath the loop's title — two layers of text at once.
+  const fadeOut = 1 - prog(frame, 1203, 1215);
   return (
     <AbsoluteFill style={{ opacity: fadeOut }}>
       <Kicker text="Hai nước trước" at={6} until={450} />
@@ -185,7 +188,7 @@ const MainScene: React.FC = () => {
 
       <Stamp text="CHIẾU HẾT" at={1062} until={1290} x={540} y={945} />
 
-      <StatChip label="Lichess · xet7i" value="212.118 lượt chơi · 1422 elo" x={70} y={268} w={620} at={25} />
+      <StatChip label="Lichess · xet7i" value="212.118 lượt chơi · 1422 elo" x={70} y={268} w={620} at={25} until={1155} />
       <StatChip label="Vua a1" value="0 ô thoát — quân nhà bịt hết" color={RED} x={70} y={268} w={620} at={1155} />
 
       {/* local frames: global 27.6–32.2s */}
@@ -199,7 +202,7 @@ const MainScene: React.FC = () => {
 const LoopScene: React.FC = () => {
   const frame = useCurrentFrame();
   return (
-    <AbsoluteFill style={{ opacity: prog(frame, 0, 30) }}>
+    <AbsoluteFill style={{ opacity: prog(frame, 0, 12) }}>
       <HookScene mode="grow" subtitle="đòn chiếu hết nghẹt thở" />
     </AbsoluteFill>
   );

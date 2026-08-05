@@ -5,16 +5,17 @@ import Shot1, { compositionConfig as cfg1 } from './shots/short-10/Short10Fees';
 import Shot2, { compositionConfig as cfg2 } from './shots/short-11/Short11Map';
 import Shot3, { compositionConfig as cfg3 } from './shots/short-12/Short12Orbit';
 import Shot4, { compositionConfig as cfg4 } from './shots/short-13/Short13Smother';
-import Shot5, { compositionConfig as cfg5 } from './shots/short-1/Short1Chess';
-import Shot6, { compositionConfig as cfg6 } from './shots/short-2/Short2Math';
-import Shot7, { compositionConfig as cfg7 } from './shots/short-3/Short3Algo';
-import Shot8, { compositionConfig as cfg8 } from './shots/short-4/Short4Reflog';
-import Shot9, { compositionConfig as cfg9 } from './shots/short-5/Short5Monty';
-import Shot10, { compositionConfig as cfg10 } from './shots/short-6/Short6Sheet';
-import Shot11, { compositionConfig as cfg11 } from './shots/short-7/Short7Kids';
-import Shot12, { compositionConfig as cfg12 } from './shots/short-8/Short8Phish';
-import Shot13, { compositionConfig as cfg13 } from './shots/short-9/Short9Chords';
-import Shot14, { compositionConfig as cfg14 } from './shots/vox-1/Vox1Coffee';
+import Shot5, { compositionConfig as cfg5 } from './shots/short-14/Short14DoubleCheck';
+import Shot6, { compositionConfig as cfg6 } from './shots/short-1/Short1Chess';
+import Shot7, { compositionConfig as cfg7 } from './shots/short-2/Short2Math';
+import Shot8, { compositionConfig as cfg8 } from './shots/short-3/Short3Algo';
+import Shot9, { compositionConfig as cfg9 } from './shots/short-4/Short4Reflog';
+import Shot10, { compositionConfig as cfg10 } from './shots/short-5/Short5Monty';
+import Shot11, { compositionConfig as cfg11 } from './shots/short-6/Short6Sheet';
+import Shot12, { compositionConfig as cfg12 } from './shots/short-7/Short7Kids';
+import Shot13, { compositionConfig as cfg13 } from './shots/short-8/Short8Phish';
+import Shot14, { compositionConfig as cfg14 } from './shots/short-9/Short9Chords';
+import Shot15, { compositionConfig as cfg15 } from './shots/vox-1/Vox1Coffee';
 
 export const shots: { Comp: React.FC; config: any }[] = [
   { Comp: Shot0 as React.FC, config: cfg0 },
@@ -32,4 +33,5 @@ export const shots: { Comp: React.FC; config: any }[] = [
   { Comp: Shot12 as React.FC, config: cfg12 },
   { Comp: Shot13 as React.FC, config: cfg13 },
   { Comp: Shot14 as React.FC, config: cfg14 },
+  { Comp: Shot15 as React.FC, config: cfg15 },
 ];
