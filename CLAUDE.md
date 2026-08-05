@@ -18,7 +18,8 @@ optional music bed, seamless frame-0==last-frame loops, no CTA outros. TSX crash
 
 ```
 tools/            Python tools: gen_voice, gen_sfx, gen_music, mix_sfx, mix_music, gen_chords,
-                  gen_image, gen_clip, bakeoff_clip, cutout, capture_web
+                  gen_image, gen_clip, bakeoff_clip, cutout, capture_web, pick_puzzle
+data/             downloaded source datasets (gitignored) — e.g. the Lichess puzzle db
 remotion/         the Remotion project — src/lib/ (shared + niche kits incl. collage.tsx),
                   src/shots/{short-N, ai-N, vox-N}/
 media/            Remotion's public root: library/ (reusable: sfx, music, logos)
@@ -53,3 +54,10 @@ IDEAS.md          the TSX-shorts idea bank + niche ranking
 - **Costs (ai-shorts only):** state the derived generation cost BEFORE spending it, and never
   regenerate a locked character from text (see /make-ai-short's iron rules).
 - **QA is not optional:** render frames at phone scale and READ them before any full render.
+- **Vietnamese shorts:** voice with `gen_voice.py --engine vieneu` (local VieNeu-TTS, default
+  voice "Phạm Tuyên" — no API key, no cost, but word times are ESTIMATED, not aligned).
+  Set `"lang": "vi"` in beats.json. Vietnamese text needs the `vietnamese` font subset
+  (already on in `remotion/src/fonts.ts`) or every diacritic falls back to a system font.
+- **Never invent a chess position.** Mine one with `tools/pick_puzzle.py` (Lichess puzzle db,
+  CC0) — it emits a `puzzle.json` sidecar with every move validated by python-chess, plus
+  the plays/rating that justify the hook. Cite the puzzle id in the short's `source` block.

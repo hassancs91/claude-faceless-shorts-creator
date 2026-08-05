@@ -23,5 +23,10 @@ vox-shorts/*/output/
 ai-shorts/*/shots/*.mp4
 ai-shorts/*/bakeoff/*.mp4
 
+# downloaded source datasets — huge and re-fetchable (Lichess puzzle db is ~300MB).
+# tools/pick_puzzle.py prints the curl command when it is missing.
+data/
+
 # local editor config
 .vscode/
+.claude/settings.local.json

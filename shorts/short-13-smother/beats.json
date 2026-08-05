@@ -1,0 +1,948 @@
+{
+  "id": "short-13-smother",
+  "title": "Đừng ăn con Hậu đó",
+  "lang": "vi",
+  "composition": "Short13Smother",
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "durationSec": 55
+  },
+  "voiceStatus": "vieneu:Phạm Tuyên",
+  "source": {
+    "puzzleId": "xet7i",
+    "url": "https://lichess.org/training/xet7i",
+    "license": "Lichess puzzle database (CC0)",
+    "plays": 212118,
+    "rating": 1422,
+    "sidecar": "puzzle.json"
+  },
+  "voiceNotes": "VieNeu drags on short utterances (<10 spoken syllables it falls under ~3.5 syl/s and audibly stutters). Every line here is written long enough to stay in the 3.9-4.5 band; gen_voice.py flags regressions with SLOW?.",
+  "vo": [
+    {
+      "beat": "hook",
+      "text": "Đen vừa đẩy con Hậu xuống ngay cạnh Vua Trắng, không ai bảo vệ.",
+      "start": 0.5,
+      "end": 3.94,
+      "words": [
+        {
+          "w": "Đen",
+          "start": 0.6,
+          "end": 0.802
+        },
+        {
+          "w": "vừa",
+          "start": 0.802,
+          "end": 1.004
+        },
+        {
+          "w": "đẩy",
+          "start": 1.004,
+          "end": 1.206
+        },
+        {
+          "w": "con",
+          "start": 1.206,
+          "end": 1.408
+        },
+        {
+          "w": "Hậu",
+          "start": 1.408,
+          "end": 1.61
+        },
+        {
+          "w": "xuống",
+          "start": 1.61,
+          "end": 1.812
+        },
+        {
+          "w": "ngay",
+          "start": 1.812,
+          "end": 2.014
+        },
+        {
+          "w": "cạnh",
+          "start": 2.014,
+          "end": 2.215
+        },
+        {
+          "w": "Vua",
+          "start": 2.215,
+          "end": 2.417
+        },
+        {
+          "w": "Trắng,",
+          "start": 2.417,
+          "end": 2.619
+        },
+        {
+          "w": "không",
+          "start": 2.71,
+          "end": 2.912
+        },
+        {
+          "w": "ai",
+          "start": 2.912,
+          "end": 3.114
+        },
+        {
+          "w": "bảo",
+          "start": 3.114,
+          "end": 3.316
+        },
+        {
+          "w": "vệ.",
+          "start": 3.316,
+          "end": 3.518
+        }
+      ]
+    },
+    {
+      "beat": "hook",
+      "text": "Nhưng Trắng không được phép ăn con Hậu đó.",
+      "start": 4.6,
+      "end": 6.84,
+      "words": [
+        {
+          "w": "Nhưng",
+          "start": 4.7,
+          "end": 4.892
+        },
+        {
+          "w": "Trắng",
+          "start": 4.892,
+          "end": 5.084
+        },
+        {
+          "w": "không",
+          "start": 5.084,
+          "end": 5.276
+        },
+        {
+          "w": "được",
+          "start": 5.276,
+          "end": 5.468
+        },
+        {
+          "w": "phép",
+          "start": 5.468,
+          "end": 5.66
+        },
+        {
+          "w": "ăn",
+          "start": 5.66,
+          "end": 5.852
+        },
+        {
+          "w": "con",
+          "start": 5.852,
+          "end": 6.045
+        },
+        {
+          "w": "Hậu",
+          "start": 6.045,
+          "end": 6.237
+        },
+        {
+          "w": "đó.",
+          "start": 6.237,
+          "end": 6.429
+        }
+      ]
+    },
+    {
+      "beat": "hook",
+      "text": "Trắng chỉ còn đúng một nước đi hợp lệ. Và nước đó thua.",
+      "start": 7.7,
+      "end": 10.74,
+      "words": [
+        {
+          "w": "Trắng",
+          "start": 7.8,
+          "end": 7.98
+        },
+        {
+          "w": "chỉ",
+          "start": 7.98,
+          "end": 8.161
+        },
+        {
+          "w": "còn",
+          "start": 8.161,
+          "end": 8.341
+        },
+        {
+          "w": "đúng",
+          "start": 8.341,
+          "end": 8.521
+        },
+        {
+          "w": "một",
+          "start": 8.521,
+          "end": 8.701
+        },
+        {
+          "w": "nước",
+          "start": 8.701,
+          "end": 8.882
+        },
+        {
+          "w": "đi",
+          "start": 8.882,
+          "end": 9.062
+        },
+        {
+          "w": "hợp",
+          "start": 9.062,
+          "end": 9.242
+        },
+        {
+          "w": "lệ.",
+          "start": 9.242,
+          "end": 9.422
+        },
+        {
+          "w": "Và",
+          "start": 9.621,
+          "end": 9.801
+        },
+        {
+          "w": "nước",
+          "start": 9.801,
+          "end": 9.981
+        },
+        {
+          "w": "đó",
+          "start": 9.981,
+          "end": 10.161
+        },
+        {
+          "w": "thua.",
+          "start": 10.161,
+          "end": 10.342
+        }
+      ]
+    },
+    {
+      "beat": "setup",
+      "text": "Quay lại hai nước, để xem Trắng đã sai ở đâu.",
+      "start": 12.2,
+      "end": 14.59,
+      "words": [
+        {
+          "w": "Quay",
+          "start": 12.3,
+          "end": 12.467
+        },
+        {
+          "w": "lại",
+          "start": 12.467,
+          "end": 12.635
+        },
+        {
+          "w": "hai",
+          "start": 12.635,
+          "end": 12.802
+        },
+        {
+          "w": "nước,",
+          "start": 12.802,
+          "end": 12.969
+        },
+        {
+          "w": "để",
+          "start": 13.045,
+          "end": 13.212
+        },
+        {
+          "w": "xem",
+          "start": 13.212,
+          "end": 13.379
+        },
+        {
+          "w": "Trắng",
+          "start": 13.379,
+          "end": 13.547
+        },
+        {
+          "w": "đã",
+          "start": 13.547,
+          "end": 13.714
+        },
+        {
+          "w": "sai",
+          "start": 13.714,
+          "end": 13.881
+        },
+        {
+          "w": "ở",
+          "start": 13.881,
+          "end": 14.049
+        },
+        {
+          "w": "đâu.",
+          "start": 14.049,
+          "end": 14.216
+        }
+      ]
+    },
+    {
+      "beat": "setup",
+      "text": "Trắng vừa ăn tốt f6, tưởng như đang tấn công.",
+      "start": 15.5,
+      "end": 18.21,
+      "words": [
+        {
+          "w": "Trắng",
+          "start": 15.6,
+          "end": 15.793
+        },
+        {
+          "w": "vừa",
+          "start": 15.793,
+          "end": 15.986
+        },
+        {
+          "w": "ăn",
+          "start": 15.986,
+          "end": 16.178
+        },
+        {
+          "w": "tốt",
+          "start": 16.178,
+          "end": 16.371
+        },
+        {
+          "w": "f6,",
+          "start": 16.371,
+          "end": 16.757
+        },
+        {
+          "w": "tưởng",
+          "start": 16.844,
+          "end": 17.037
+        },
+        {
+          "w": "như",
+          "start": 17.037,
+          "end": 17.229
+        },
+        {
+          "w": "đang",
+          "start": 17.229,
+          "end": 17.422
+        },
+        {
+          "w": "tấn",
+          "start": 17.422,
+          "end": 17.615
+        },
+        {
+          "w": "công.",
+          "start": 17.615,
+          "end": 17.808
+        }
+      ]
+    },
+    {
+      "beat": "setup",
+      "text": "Nhưng Vua Trắng đang kẹt ở góc a1.",
+      "start": 19.9,
+      "end": 21.66,
+      "words": [
+        {
+          "w": "Nhưng",
+          "start": 20.0,
+          "end": 20.16
+        },
+        {
+          "w": "Vua",
+          "start": 20.16,
+          "end": 20.321
+        },
+        {
+          "w": "Trắng",
+          "start": 20.321,
+          "end": 20.481
+        },
+        {
+          "w": "đang",
+          "start": 20.481,
+          "end": 20.642
+        },
+        {
+          "w": "kẹt",
+          "start": 20.642,
+          "end": 20.802
+        },
+        {
+          "w": "ở",
+          "start": 20.802,
+          "end": 20.963
+        },
+        {
+          "w": "góc",
+          "start": 20.963,
+          "end": 21.123
+        },
+        {
+          "w": "a1.",
+          "start": 21.123,
+          "end": 21.284
+        }
+      ]
+    },
+    {
+      "beat": "setup",
+      "text": "Tốt a2, tốt b2 — quân nhà bịt hết đường thoát.",
+      "start": 23.3,
+      "end": 25.93,
+      "words": [
+        {
+          "w": "Tốt",
+          "start": 23.4,
+          "end": 23.56
+        },
+        {
+          "w": "a2,",
+          "start": 23.56,
+          "end": 23.719
+        },
+        {
+          "w": "tốt",
+          "start": 23.791,
+          "end": 23.951
+        },
+        {
+          "w": "b2",
+          "start": 23.951,
+          "end": 24.271
+        },
+        {
+          "w": "—",
+          "start": 24.271,
+          "end": 24.43
+        },
+        {
+          "w": "quân",
+          "start": 24.606,
+          "end": 24.766
+        },
+        {
+          "w": "nhà",
+          "start": 24.766,
+          "end": 24.925
+        },
+        {
+          "w": "bịt",
+          "start": 24.925,
+          "end": 25.085
+        },
+        {
+          "w": "hết",
+          "start": 25.085,
+          "end": 25.245
+        },
+        {
+          "w": "đường",
+          "start": 25.245,
+          "end": 25.405
+        },
+        {
+          "w": "thoát.",
+          "start": 25.405,
+          "end": 25.564
+        }
+      ]
+    },
+    {
+      "beat": "quiz",
+      "text": "Đen đi. Chiếu hết trong hai nước. Bạn thấy chưa?",
+      "start": 27.5,
+      "end": 30.13,
+      "words": [
+        {
+          "w": "Đen",
+          "start": 27.6,
+          "end": 27.776
+        },
+        {
+          "w": "đi.",
+          "start": 27.776,
+          "end": 27.952
+        },
+        {
+          "w": "Chiếu",
+          "start": 28.145,
+          "end": 28.321
+        },
+        {
+          "w": "hết",
+          "start": 28.321,
+          "end": 28.497
+        },
+        {
+          "w": "trong",
+          "start": 28.497,
+          "end": 28.673
+        },
+        {
+          "w": "hai",
+          "start": 28.673,
+          "end": 28.849
+        },
+        {
+          "w": "nước.",
+          "start": 28.849,
+          "end": 29.025
+        },
+        {
+          "w": "Bạn",
+          "start": 29.219,
+          "end": 29.395
+        },
+        {
+          "w": "thấy",
+          "start": 29.395,
+          "end": 29.571
+        },
+        {
+          "w": "chưa?",
+          "start": 29.571,
+          "end": 29.746
+        }
+      ]
+    },
+    {
+      "beat": "solve",
+      "text": "Hậu xuống b1. Một nước chiếu, và không ai bảo vệ con Hậu.",
+      "start": 32.6,
+      "end": 35.79,
+      "words": [
+        {
+          "w": "Hậu",
+          "start": 32.7,
+          "end": 32.874
+        },
+        {
+          "w": "xuống",
+          "start": 32.874,
+          "end": 33.048
+        },
+        {
+          "w": "b1.",
+          "start": 33.048,
+          "end": 33.397
+        },
+        {
+          "w": "Một",
+          "start": 33.588,
+          "end": 33.762
+        },
+        {
+          "w": "nước",
+          "start": 33.762,
+          "end": 33.937
+        },
+        {
+          "w": "chiếu,",
+          "start": 33.937,
+          "end": 34.111
+        },
+        {
+          "w": "và",
+          "start": 34.189,
+          "end": 34.363
+        },
+        {
+          "w": "không",
+          "start": 34.363,
+          "end": 34.538
+        },
+        {
+          "w": "ai",
+          "start": 34.538,
+          "end": 34.712
+        },
+        {
+          "w": "bảo",
+          "start": 34.712,
+          "end": 34.886
+        },
+        {
+          "w": "vệ",
+          "start": 34.886,
+          "end": 35.06
+        },
+        {
+          "w": "con",
+          "start": 35.06,
+          "end": 35.234
+        },
+        {
+          "w": "Hậu.",
+          "start": 35.234,
+          "end": 35.408
+        }
+      ]
+    },
+    {
+      "beat": "solve",
+      "text": "Vua không ăn được, vì ô b1 do Mã a3 khống chế.",
+      "start": 37.3,
+      "end": 40.49,
+      "words": [
+        {
+          "w": "Vua",
+          "start": 37.4,
+          "end": 37.599
+        },
+        {
+          "w": "không",
+          "start": 37.599,
+          "end": 37.799
+        },
+        {
+          "w": "ăn",
+          "start": 37.799,
+          "end": 37.998
+        },
+        {
+          "w": "được,",
+          "start": 37.998,
+          "end": 38.197
+        },
+        {
+          "w": "vì",
+          "start": 38.287,
+          "end": 38.486
+        },
+        {
+          "w": "ô",
+          "start": 38.486,
+          "end": 38.686
+        },
+        {
+          "w": "b1",
+          "start": 38.686,
+          "end": 39.084
+        },
+        {
+          "w": "do",
+          "start": 39.084,
+          "end": 39.284
+        },
+        {
+          "w": "Mã",
+          "start": 39.284,
+          "end": 39.483
+        },
+        {
+          "w": "a3",
+          "start": 39.483,
+          "end": 39.682
+        },
+        {
+          "w": "khống",
+          "start": 39.682,
+          "end": 39.881
+        },
+        {
+          "w": "chế.",
+          "start": 39.881,
+          "end": 40.081
+        }
+      ]
+    },
+    {
+      "beat": "solve",
+      "text": "Xe buộc phải ăn Hậu. Và đó chính là cái bẫy.",
+      "start": 41.7,
+      "end": 44.57,
+      "words": [
+        {
+          "w": "Xe",
+          "start": 41.8,
+          "end": 41.995
+        },
+        {
+          "w": "buộc",
+          "start": 41.995,
+          "end": 42.191
+        },
+        {
+          "w": "phải",
+          "start": 42.191,
+          "end": 42.386
+        },
+        {
+          "w": "ăn",
+          "start": 42.386,
+          "end": 42.582
+        },
+        {
+          "w": "Hậu.",
+          "start": 42.582,
+          "end": 42.777
+        },
+        {
+          "w": "Và",
+          "start": 42.992,
+          "end": 43.188
+        },
+        {
+          "w": "đó",
+          "start": 43.188,
+          "end": 43.383
+        },
+        {
+          "w": "chính",
+          "start": 43.383,
+          "end": 43.579
+        },
+        {
+          "w": "là",
+          "start": 43.579,
+          "end": 43.774
+        },
+        {
+          "w": "cái",
+          "start": 43.774,
+          "end": 43.97
+        },
+        {
+          "w": "bẫy.",
+          "start": 43.97,
+          "end": 44.165
+        }
+      ]
+    },
+    {
+      "beat": "solve",
+      "text": "Mã nhảy xuống c2. Chiếu hết — hết đường thoát.",
+      "start": 45.6,
+      "end": 48.23,
+      "words": [
+        {
+          "w": "Mã",
+          "start": 45.7,
+          "end": 45.864
+        },
+        {
+          "w": "nhảy",
+          "start": 45.864,
+          "end": 46.027
+        },
+        {
+          "w": "xuống",
+          "start": 46.027,
+          "end": 46.191
+        },
+        {
+          "w": "c2.",
+          "start": 46.191,
+          "end": 46.518
+        },
+        {
+          "w": "Chiếu",
+          "start": 46.698,
+          "end": 46.862
+        },
+        {
+          "w": "hết",
+          "start": 46.862,
+          "end": 47.025
+        },
+        {
+          "w": "—",
+          "start": 47.025,
+          "end": 47.189
+        },
+        {
+          "w": "hết",
+          "start": 47.369,
+          "end": 47.533
+        },
+        {
+          "w": "đường",
+          "start": 47.533,
+          "end": 47.696
+        },
+        {
+          "w": "thoát.",
+          "start": 47.696,
+          "end": 47.86
+        }
+      ]
+    },
+    {
+      "beat": "why",
+      "text": "Vua Trắng nghẹt thở giữa quân của chính mình.",
+      "start": 49.5,
+      "end": 51.82,
+      "words": [
+        {
+          "w": "Vua",
+          "start": 49.6,
+          "end": 49.8
+        },
+        {
+          "w": "Trắng",
+          "start": 49.8,
+          "end": 50.0
+        },
+        {
+          "w": "nghẹt",
+          "start": 50.0,
+          "end": 50.2
+        },
+        {
+          "w": "thở",
+          "start": 50.2,
+          "end": 50.4
+        },
+        {
+          "w": "giữa",
+          "start": 50.4,
+          "end": 50.6
+        },
+        {
+          "w": "quân",
+          "start": 50.6,
+          "end": 50.8
+        },
+        {
+          "w": "của",
+          "start": 50.8,
+          "end": 51.0
+        },
+        {
+          "w": "chính",
+          "start": 51.0,
+          "end": 51.2
+        },
+        {
+          "w": "mình.",
+          "start": 51.2,
+          "end": 51.4
+        }
+      ]
+    },
+    {
+      "beat": "loop",
+      "text": "Đó là đòn chiếu hết nghẹt thở.",
+      "start": 52.7,
+      "end": 54.29,
+      "words": [
+        {
+          "w": "Đó",
+          "start": 52.8,
+          "end": 52.96
+        },
+        {
+          "w": "là",
+          "start": 52.96,
+          "end": 53.121
+        },
+        {
+          "w": "đòn",
+          "start": 53.121,
+          "end": 53.281
+        },
+        {
+          "w": "chiếu",
+          "start": 53.281,
+          "end": 53.442
+        },
+        {
+          "w": "hết",
+          "start": 53.442,
+          "end": 53.602
+        },
+        {
+          "w": "nghẹt",
+          "start": 53.602,
+          "end": 53.763
+        },
+        {
+          "w": "thở.",
+          "start": 53.763,
+          "end": 53.923
+        }
+      ]
+    }
+  ],
+  "beats": [
+    {
+      "id": "hook",
+      "start": 0.0,
+      "end": 11.9,
+      "visual": "opens ON the sacrifice: Qb1 already sits beside Ka1 with a '??' tag. Title 'HẬU ĐỨNG CẠNH VUA / ĐỪNG ĂN NÓ'. No stamp — the mate is withheld."
+    },
+    {
+      "id": "setup",
+      "start": 11.9,
+      "end": 27.6,
+      "visual": "hard cut back in time (reverse whoosh) to startFen; gxf6 plays; then a1 pulses red, a2/b2 amber = the cage"
+    },
+    {
+      "id": "quiz",
+      "start": 27.6,
+      "end": 32.2,
+      "visual": "pause card + 4.6s countdown ring over the held board"
+    },
+    {
+      "id": "solve",
+      "start": 32.2,
+      "end": 49.3,
+      "visual": "Qb1+ slides in with the a3→b1 guard arrow; Rxb1 (White's ONLY legal move); Nc2# → CHIẾU HẾT stamp"
+    },
+    {
+      "id": "why",
+      "start": 49.3,
+      "end": 52.0,
+      "visual": "a1/a2/b2/b1 red (White's own men), c2 green; stat chip '0 ô thoát'"
+    },
+    {
+      "id": "loop",
+      "start": 52.0,
+      "end": 55.0,
+      "visual": "crossfade back to the hook composition; last frame ≈ frame 0"
+    }
+  ],
+  "board": {
+    "flip": true,
+    "hookFen": "1r4k1/4b1pp/p2p1P2/2rP4/3Q3P/n1B2P1B/PP6/Kq1R2R1",
+    "startFen": "1r4k1/4b1pp/p2p1p2/2rP2P1/3Q3P/n1B2P1B/PPq5/K2R2R1",
+    "note": "After Qb1+, Rxb1 is White's ONLY legal move — verified with python-chess. Kxb1 is illegal because the knight on a3 covers b1. That fact is the hook.",
+    "movesGlobalSec": [
+      {
+        "from": "g5",
+        "to": "f6",
+        "at": 16.5,
+        "capture": true,
+        "san": "gxf6"
+      },
+      {
+        "from": "c2",
+        "to": "b1",
+        "at": 33.1,
+        "san": "Qb1+"
+      },
+      {
+        "from": "d1",
+        "to": "b1",
+        "at": 42.3,
+        "capture": true,
+        "san": "Rxb1"
+      },
+      {
+        "from": "a3",
+        "to": "c2",
+        "at": 46.2,
+        "san": "Nc2#"
+      }
+    ]
+  }
+}

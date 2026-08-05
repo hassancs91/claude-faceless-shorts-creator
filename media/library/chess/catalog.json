@@ -1,0 +1,13 @@
+{
+  "note": "Chess piece art for the chess kit (remotion/src/lib/chess.tsx), read via staticFile('library/chess/<code>.svg'). Cross-video reusable — every chess short shares this one set. Codes are <color><PIECE>: w/b + K Q R B N P.",
+  "set": "cburnett",
+  "source": "https://github.com/lichess-org/lila/tree/master/public/piece/cburnett",
+  "author": "Colin M.L. Burnett",
+  "license": "GPLv2+ / BSD / GFDL tri-license (Wikimedia Commons) — the set Lichess ships",
+  "viewBox": "0 0 45 45",
+  "files": [
+    "wK.svg", "wQ.svg", "wR.svg", "wB.svg", "wN.svg", "wP.svg",
+    "bK.svg", "bQ.svg", "bR.svg", "bB.svg", "bN.svg", "bP.svg"
+  ],
+  "used_in": ["short-1-chess", "short-13-smother"]
+}

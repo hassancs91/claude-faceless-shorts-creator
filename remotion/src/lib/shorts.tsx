@@ -47,8 +47,13 @@ export const chunkLines = (lines: VoLine[], maxWords = 4): Chunk[] => {
   const chunks: Chunk[] = [];
   lines.forEach((line) => {
     const words = timeWords(line);
-    for (let i = 0; i < words.length; i += maxWords) {
-      const ws = words.slice(i, i + maxWords);
+    // Balanced split, not a plain every-maxWords slice: 12 words at maxWords 4 gives
+    // 4/4/4 either way, but 12 at maxWords 5 gives 4/4/4 here instead of 5/5/2 — no
+    // orphan chunk left holding one or two words on screen alone.
+    const parts = Math.ceil(words.length / maxWords);
+    const per = Math.ceil(words.length / Math.max(1, parts));
+    for (let i = 0; i < words.length; i += per) {
+      const ws = words.slice(i, i + per);
       chunks.push({ words: ws, start: ws[0].start, end: ws[ws.length - 1].end, hold: 0 });
     }
   });
