@@ -163,7 +163,9 @@ const MainScene: React.FC = () => {
       <Kicker text="Một nước trước" at={6} until={375} />
       <Kicker text="Đen đi — tìm nước" color={RED} at={385} until={560} />
       <Kicker text="Lời giải" color={GREEN} at={570} until={1050} />
-      <Kicker text="Vì sao chiếu hết" at={1060} until={1280} />
+      {/* top-zone overlays must clear BEFORE the crossfade opens (local 1191), or they
+          stay readable through the loop scene's title for the whole dissolve */}
+      <Kicker text="Vì sao chiếu hết" at={1060} until={1183} />
 
       <ChessBoard
         size={B.size}
@@ -184,7 +186,7 @@ const MainScene: React.FC = () => {
 
       <StatChip label="Lichess · lXcKM" value="169.020 lượt chơi · 1988 elo" x={70} y={268} w={620} at={20} until={700} />
       <StatChip label="Chiếu đôi" value="Vua buộc phải chạy — không đỡ, không ăn" color={RED} x={70} y={268} w={620} at={720} until={1050} />
-      <StatChip label="Mã g3" value="vừa chiếu, vừa giữ ô h1" color={GREEN} x={70} y={268} w={620} at={1075} until={1290} />
+      <StatChip label="Mã g3" value="vừa chiếu, vừa giữ ô h1" color={GREEN} x={70} y={268} w={620} at={1075} until={1183} />
 
       {/* local frames: global 25.4–30.0s */}
       <Sequence from={393} durationInFrames={138}>

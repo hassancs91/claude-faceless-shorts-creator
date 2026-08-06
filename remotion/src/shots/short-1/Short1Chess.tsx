@@ -157,7 +157,10 @@ const HookScene: React.FC<{ mode: 'settle' | 'grow'; subtitle: string }> = ({ mo
 // The persistent board era: trap → rewind → quiz → punish → damage, one timeline.
 const MainScene: React.FC = () => {
   const frame = useCurrentFrame();
-  const fadeOut = 1 - prog(frame, 1002, 1030);
+  // Must match the window LoopScene fades in over (global 1122 → +12, this scene
+  // starts at 96). Fading out EARLIER than the loop fades in leaves a stretch with
+  // neither at full opacity — the picture visibly dips toward black.
+  const fadeOut = 1 - prog(frame, 1026, 1038);
   return (
     <AbsoluteFill style={{ opacity: fadeOut }}>
       <Kicker text="THE TRAP" at={6} until={330} />
@@ -173,8 +176,10 @@ const MainScene: React.FC = () => {
 
       <Stamp text="CHECKMATE" at={282} until={356} x={540} y={945} />
 
-      <StatChip label="White" value="2 queen moves — 0 threats left" color={RED} x={70} y={280} at={936} />
-      <StatChip label="Black" value="3 pieces out — all with tempo" color={GREEN} x={570} y={280} at={948} />
+      {/* cleared before the crossfade starts (local 1026): these sit exactly where the
+          loop scene's title lands, and a dissolve would show both at once */}
+      <StatChip label="White" value="2 queen moves — 0 threats left" color={RED} x={70} y={280} at={936} until={1015} />
+      <StatChip label="Black" value="3 pieces out — all with tempo" color={GREEN} x={570} y={280} at={948} until={1015} />
 
       {/* local frames: global 17.6–19.8s */}
       <Sequence from={432} durationInFrames={66}>
@@ -203,7 +208,9 @@ const Short1Chess: React.FC = () => {
       <Sequence from={0} durationInFrames={96}>
         <HookScene mode="settle" subtitle="…and the move that destroys it" />
       </Sequence>
-      <Sequence from={96} durationInFrames={1032}>
+      {/* must outlast the crossfade: the loop is only fully opaque at 1122+12=1134,
+          so unmounting this at 1128 left six frames with neither scene at full alpha */}
+      <Sequence from={96} durationInFrames={1038}>
         <MainScene />
       </Sequence>
       <Sequence from={1122} durationInFrames={138}>

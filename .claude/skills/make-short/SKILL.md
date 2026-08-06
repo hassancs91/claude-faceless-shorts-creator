@@ -93,11 +93,15 @@ and put the check in the script's production notes.
 - Frame-0 rule: hook scene uses `warm` props (BigTitle/EqRow) and negative `at`s so highlights/
   stamps are already on at f0. Loop scene reverses the hook's punch-in (settle 1.06→1 vs grow
   1→1.06) so the video loops seamlessly.
-- **Crossfade windows must MATCH.** The main scene's fade-out and the loop scene's fade-in have
-  to cover the same frames, and both should be short (~12f). A main scene fading over 60f while
-  the loop fades in over 30f leaves a full second where the main scene's kicker and chips are
-  still readable *through* the loop's title — two layers of text at once. Same rule for any
-  scene-to-scene dissolve.
+- **A dissolve has THREE things to get right, and each fails differently.** (1) The fade windows
+  must cover the same frames — fade the main scene out too slowly and both are readable at once;
+  too quickly and neither is opaque, so the picture dips toward black. (2) The outgoing
+  `<Sequence>` must not unmount before the incoming one is opaque, or you get the same dip even
+  with correct curves. (3) Anything the outgoing scene has in the **top zone** (kicker, stat
+  chip) must be `until`-ed off BEFORE the dissolve opens — the loop scene puts its title there,
+  and a chip that is merely fading still reads straight through it. A ~12f dissolve of the
+  *canvas* is good (the board morphs between two positions); a dissolve of two different text
+  blocks is always mush. `lint-shots.mjs` checks all three.
 - **A component with `at` but no `until` can never leave.** A second one at the same x/y then
   draws silently on top of the first. Kicker/Stamp/StatChip/MoveTag all take `until` — pass it
   whenever something else will later occupy that slot.
@@ -114,8 +118,15 @@ and put the check in the script's production notes.
 
 ```
 cd remotion && npm run gen        # frames.mjs does NOT run gen-registry itself
-node scripts/frames.mjs ShortNName 0,<beat-boundaries+hero-frames>,<last> --scale=0.5
+node scripts/lint-shots.mjs       # static pass FIRST — free, and catches what eyes miss
+node scripts/frames.mjs ShortNName 0,<beat-boundaries+hero-frames>,<mid-dissolve>,<last> --scale=0.5
 ```
+
+`lint-shots.mjs` encodes the transition bugs that shipped in short-1 and short-13 unnoticed:
+two overlays sharing an x/y slot where the earlier one has no `until`; a main-scene fade
+window that doesn't match the loop's fade-in; a `<Sequence>` that unmounts mid-crossfade; and
+top-zone overlays still up when the dissolve opens. It exits 1, so it can gate a batch render.
+Add a rule to it whenever a new defect class turns up — that is cheaper than remembering.
 READ every PNG (phone scale). Checklist: frame 0 composed & thumbnail-grade · every reveal
 synced to its beat · nothing covering the payoff element · kickers swap with the narration ·
 captions clear of UI zones · loop frame ≈ frame 0.
