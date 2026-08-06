@@ -11,8 +11,8 @@ venv/
 # heavy regenerable per-short artifacts:
 # voice/ = cached ElevenLabs TTS lines, output/ = rendered videos.
 # Both are rebuilt by the pipeline; finals are linked from the README instead.
-shorts/*/voice/
-shorts/*/output/
+shorts/**/voice/
+shorts/**/output/
 ai-shorts/*/voice/
 ai-shorts/*/output/
 vox-shorts/*/voice/

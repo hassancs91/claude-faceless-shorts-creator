@@ -40,7 +40,7 @@ Retention devices that transfer across niches:
 
 | # | Niche | Why TSX wins | Lib needed | Series examples |
 |---|-------|--------------|-----------|-----------------|
-| 1 | **Chess traps & tactics** | board = pure SVG; pause-quiz native to the niche; **`tools/pick_puzzle.py` mines the supply** — ~6.5M CC0 Lichess puzzles pre-tagged by theme AND pre-validated by play count | `lib/chess.tsx` ✅ | 4-move mate punish ✅ (short-1) · smothered mate ✅ (short-13, VI) · double check ✅ (short-14, VI) · back-rank sacs · deflection · underpromotion · Stafford Gambit traps · "why grandmasters resign here" |
+| 1 | **Chess traps & tactics** | board = pure SVG; pause-quiz native to the niche; **`tools/pick_puzzle.py` mines the supply** — ~6.5M CC0 Lichess puzzles pre-tagged by theme AND pre-validated by play count | `lib/chess.tsx` ✅ | 4-move mate punish ✅ (short-1) · smothered mate ✅ (short-13, VI) · double check ✅ (short-14, VI) · underpromotion ✅ (short-15, VI) · Boden's mate · Anastasia's mate · back-rank sacs · deflection · zugzwang · "why grandmasters resign here" |
 | 2 | **Math tricks & visual proofs** | the aha IS the animation; micro-3Blue1Brown | `lib/math.tsx` (number line, grid, equation morph) | ×11 in your head · 20% loss ≠ 20% gain · 0.999…=1 · Pythagoras rearrangement · why you can't divide by zero |
 | 3 | **Probability & paradoxes** | simulations impossible to film, trivial to render | `lib/prob.tsx` ✅ | Monty Hall doors · birthday paradox counter · gambler's fallacy coin run · false-positive medical test |
 | 4 | **Algorithms visualized** | sorting races / pathfinding are hypnotic + educational | `lib/algo.tsx` (bar array, grid walker) | bubble vs quick sort race · how A* finds the path · binary search "20 questions" · hash collisions |

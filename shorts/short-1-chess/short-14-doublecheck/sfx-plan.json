@@ -1,0 +1,178 @@
+{
+  "master": "remotion/out/Short14DoubleCheck-voiced.mp4",
+  "master_fps": 30,
+  "catalog": "media/library/sfx/catalog.json",
+  "note": "100% library-first — nothing generated. Board foley carries the short; the one place it does NOT is the double check, where two arrows fire at once and need two whooshes summing into a single impact.",
+  "render": {
+    "preview": "remotion/out/Short14DoubleCheck-voiced.mp4",
+    "out": "shorts/short-1-chess/short-14-doublecheck/output/short-14-sfx.mp4",
+    "end_s": 55,
+    "duck": true
+  },
+  "events": [
+    {
+      "at_s": 0.3,
+      "sfx_id": "impact-deep-soft",
+      "gain_db": -9,
+      "shot": "HookScene",
+      "cue": "hook composition lands (f0-28)"
+    },
+    {
+      "at_s": 12.3,
+      "sfx_id": "whoosh-reverse",
+      "gain_db": -6,
+      "shot": "cut",
+      "cue": "hard cut back in time to the start position (f369)",
+      "note": "HERO 1: the reverse whoosh IS the rewind"
+    },
+    {
+      "at_s": 14.67,
+      "sfx_id": "chess-piece-capture",
+      "gain_db": -5,
+      "shot": "MainScene",
+      "cue": "Qxd7 grabs the free rook (local f57+14)",
+      "note": "the greed the whole short punishes"
+    },
+    {
+      "at_s": 18.9,
+      "sfx_id": "pop-reveal",
+      "gain_db": -10,
+      "shot": "MainScene",
+      "cue": "b7 queen lights up (local f189)"
+    },
+    {
+      "at_s": 19.5,
+      "sfx_id": "whoosh-soft",
+      "gain_db": -10,
+      "optional": true,
+      "shot": "MainScene",
+      "cue": "b7→h1 long diagonal draws (local f216)"
+    },
+    {
+      "at_s": 22.05,
+      "sfx_id": "ui-click-soft",
+      "gain_db": -11,
+      "optional": true,
+      "shot": "MainScene",
+      "cue": "e4 goes red — Black's own knight blocks the diagonal (local f291)"
+    },
+    {
+      "at_s": 25.4,
+      "sfx_id": "ui-click-soft",
+      "gain_db": -9,
+      "shot": "MainScene",
+      "cue": "pause card enters (local f393)"
+    },
+    {
+      "at_s": 25.65,
+      "sfx_id": "clock-tick-soft",
+      "gain_db": -11,
+      "optional": true,
+      "shot": "MainScene",
+      "cue": "countdown ring, first half"
+    },
+    {
+      "at_s": 27.85,
+      "sfx_id": "clock-tick-soft",
+      "gain_db": -11,
+      "optional": true,
+      "shot": "MainScene",
+      "cue": "countdown ring, second half to f531"
+    },
+    {
+      "at_s": 31.67,
+      "sfx_id": "chess-piece-capture",
+      "gain_db": -5,
+      "shot": "MainScene",
+      "cue": "Nxg3+ lands, taking the pawn (local f567+14)",
+      "note": "HERO 2 layer a"
+    },
+    {
+      "at_s": 31.72,
+      "sfx_id": "pop-reveal",
+      "gain_db": -8,
+      "shot": "MainScene",
+      "cue": "Nxg3+!! tag pops (local f573)",
+      "note": "HERO 2 layer b"
+    },
+    {
+      "at_s": 36.0,
+      "sfx_id": "whoosh-soft",
+      "gain_db": -11,
+      "shot": "MainScene",
+      "cue": "knight's check arrow g3→h1 draws (local f711)",
+      "note": "HERO 2 layer c: two arrows, two whooshes…"
+    },
+    {
+      "at_s": 36.3,
+      "sfx_id": "whoosh-soft",
+      "gain_db": -11,
+      "shot": "MainScene",
+      "cue": "queen's check arrow b7→h1 draws (local f720)",
+      "note": "…staggered so the ear hears TWO checks"
+    },
+    {
+      "at_s": 36.55,
+      "sfx_id": "impact-soft",
+      "gain_db": -8,
+      "shot": "MainScene",
+      "cue": "both arrows landed = the double check",
+      "note": "HERO 2 layer d: the two whooshes resolve into one hit"
+    },
+    {
+      "at_s": 44.87,
+      "sfx_id": "chess-piece-thock",
+      "gain_db": -8,
+      "shot": "MainScene",
+      "cue": "Kg1 — White's only legal move (local f963+14)",
+      "note": "quieter on purpose: this move is not a choice"
+    },
+    {
+      "at_s": 46.07,
+      "sfx_id": "chess-piece-thock",
+      "gain_db": -5,
+      "shot": "MainScene",
+      "cue": "Qh1# lands (local f999+14)",
+      "note": "HERO 3 layer a"
+    },
+    {
+      "at_s": 46.12,
+      "sfx_id": "trap-snap",
+      "gain_db": -7,
+      "shot": "MainScene",
+      "cue": "the mate shuts (local f1000)",
+      "note": "HERO 3 layer b"
+    },
+    {
+      "at_s": 46.6,
+      "sfx_id": "impact-deep-soft",
+      "gain_db": -6,
+      "shot": "MainScene",
+      "cue": "CHIẾU HẾT stamp slams (local f1029)",
+      "note": "HERO 3 layer c"
+    },
+    {
+      "at_s": 46.64,
+      "sfx_id": "stamp-hit",
+      "gain_db": -8,
+      "shot": "MainScene",
+      "cue": "stamp transient (local f1030)"
+    },
+    {
+      "at_s": 47.9,
+      "sfx_id": "pop-reveal",
+      "gain_db": -9,
+      "optional": true,
+      "shot": "MainScene",
+      "cue": "g3 turns green + the defence arrow (local f1068)"
+    },
+    {
+      "at_s": 52.0,
+      "sfx_id": "whoosh-soft",
+      "gain_db": -9,
+      "optional": true,
+      "shot": "LoopScene",
+      "cue": "crossfade back to the hook composition (f1560)"
+    }
+  ]
+}

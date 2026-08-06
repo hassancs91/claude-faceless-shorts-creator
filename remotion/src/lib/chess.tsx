@@ -55,6 +55,9 @@ export type BoardMove = {
   at: number; // local frame the slide starts
   dur?: number; // slide length in frames (default 14)
   restore?: { sq: Sq; code: Piece }; // fade a piece back in (for rewinds / un-captures)
+  // What the mover BECOMES on arrival. Without this a promotion renders as a pawn that
+  // walked onto the last rank, which silently guts any underpromotion puzzle.
+  promote?: Piece;
 };
 
 export type Highlight = { sq: Sq; color: string; at?: number; until?: number };
@@ -79,7 +82,8 @@ export const boardAtFrame = (start: BoardMap, moves: BoardMove[], frame: number,
     const victim = state.get(m.to);
     if (t >= 1) {
       state.delete(m.from);
-      state.set(m.to, mover); // victim (if any) is overwritten = captured
+      // the promoted piece needs a NEW key too, or React keeps showing the pawn's <Img>
+      state.set(m.to, m.promote ? { code: m.promote, key: `${m.promote}@${m.to}:${m.at}` } : mover);
       if (m.restore) state.set(m.restore.sq, { code: m.restore.code, key: `r@${m.restore.sq}:${m.at}` });
     } else {
       const e = SLIDE(t);

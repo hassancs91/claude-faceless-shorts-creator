@@ -69,7 +69,10 @@ SPECTACLE = {
 VI_PIECE = {chess.PAWN: "Tốt", chess.KNIGHT: "Mã", chess.BISHOP: "Tượng",
             chess.ROOK: "Xe", chess.QUEEN: "Hậu", chess.KING: "Vua"}
 
-QUEUE = os.path.join(ROOT, "shorts", "queue.json")
+# The chess niche folder holds one subfolder per video plus the shared plan. Other
+# niches (math, algo…) will grow the same way once they have more than one video.
+NICHE = os.path.join(ROOT, "shorts", "short-1-chess")
+QUEUE = os.path.join(NICHE, "queue.json")
 
 # Quality tiers, measured against the 2026-08 dump (candidates = spectacle theme, <=5 plies):
 #   A     261   B  29,535   C  139,112   D  475,175
@@ -209,7 +212,7 @@ def built_ids():
     puzzle.json. A folder with only puzzle.json is mined, not built; either way its
     puzzle is spent and must never be picked again."""
     out = {}
-    for p in glob.glob(os.path.join(ROOT, "shorts", "*", "puzzle.json")):
+    for p in glob.glob(os.path.join(ROOT, "shorts", "**", "puzzle.json"), recursive=True):
         folder = os.path.dirname(p)
         try:
             with open(p, encoding="utf-8") as f:

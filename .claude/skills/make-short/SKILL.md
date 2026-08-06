@@ -16,7 +16,13 @@ must be on PATH; API keys live in `.env` (see `.env.example`).
 ## Artifact contract
 
 ```
-shorts/short-N-<niche>/
+shorts/short-N-<niche>/          — ONE video, while the niche has only one
+shorts/short-N-<niche>/<short>/  — a niche with a series: one subfolder per video,
+                                   plus whatever the series shares (e.g. queue.json).
+                                   Chess is already there: shorts/short-1-chess/ holds
+                                   short-1-trap, short-13-smother, short-14-doublecheck,
+                                   short-15-underpromo and queue.json.
+Either way, a video's own folder holds:
   script.md        — hook, beat sheet table (time | on screen | VO), production notes
   beats.json       — machine contract: format, vo[] (text+start/end+words), beats[], niche timeline,
                      source{} (where the facts came from), lang (omit = en)
@@ -84,9 +90,9 @@ and put the check in the script's production notes.
 ### At channel scale — plan a queue, don't pick one at a time
 
 ```
-python tools/pick_puzzle.py --batch 60 --tier A     # fill shorts/queue.json, best first
+python tools/pick_puzzle.py --batch 60 --tier A     # fill the niche queue, best first
 python tools/pick_puzzle.py --queue-status          # built / mined / pending
-python tools/pick_puzzle.py --next --emit shorts/short-N-<slug>/puzzle.json
+python tools/pick_puzzle.py --next --emit shorts/short-1-chess/short-N-<slug>/puzzle.json
 ```
 - **Supply is never the constraint; repetition is.** Measured on the 2026-08 dump: tier A
   (pop≥90, ≥50k plays) holds 261 candidates, B 29,535, C 139,112, D 475,175. A thousand
@@ -95,7 +101,7 @@ python tools/pick_puzzle.py --next --emit shorts/short-N-<slug>/puzzle.json
   slots share a **primary theme**, and the primary theme is the RAREST distinctive one on
   the puzzle — a position tagged `mate mateIn2 sacrifice smotheredMate` is a *smothered
   mate* video, not another mate-in-2. Open the channel on tier A, then drop to B.
-- **Nothing is picked twice.** Used = every `shorts/*/puzzle.json` on disk plus everything
+- **Nothing is picked twice.** Used = every `shorts/**/puzzle.json` on disk plus everything
   already queued. There is no separate ledger to drift out of sync.
 - **`--next` never re-reads the database** (0.2s vs ~2min): the queue stores each pick's
   full CSV row. Only `--batch` and `--id` scan.

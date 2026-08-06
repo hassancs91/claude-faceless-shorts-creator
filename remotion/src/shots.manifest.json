@@ -48,6 +48,14 @@
   "transparent": false
  },
  {
+  "id": "Short15UnderPromo",
+  "durationInSeconds": 55,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "transparent": false
+ },
+ {
   "id": "Short1Chess",
   "durationInSeconds": 42,
   "fps": 30,
