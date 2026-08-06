@@ -27,6 +27,10 @@ ai-shorts/*/bakeoff/*.mp4
 # tools/pick_puzzle.py prints the curl command when it is missing.
 data/
 
+# the Stockfish binary — ~110MB, re-downloadable, never commit an engine executable.
+# tools/pick_moment.py prints the download command when it is missing.
+tools/bin/
+
 # local editor config
 .vscode/
 .claude/settings.local.json

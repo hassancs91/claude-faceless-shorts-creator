@@ -95,11 +95,23 @@ python tools/pick_moment.py --tour <id>               # its rounds
 python tools/pick_moment.py --round <id> --list       # ranked moments
 python tools/pick_moment.py --round <id> --emit shorts/short-1-chess/short-N-<slug>/moment.json
 ```
-A Lichess broadcast PGN already carries a **Stockfish eval and the clock on every move**
-(`54. Kf4?? { [%eval -4.95] } { [%clk 0:00:04] }`), so no engine is needed — the swings
-are in the file. The tool ranks by eval swing × how SHARP the punish is (a capture/check
-reply, mate in the window) × clock pressure, and only accepts a blunder the opponent
-actually punished — the eval has to STAY bad, or the short has no payoff.
+A Lichess broadcast PGN already carries a **Stockfish eval and the clock on every move
+actually played** (`54. Kf4?? { [%eval -4.95] } { [%clk 0:00:04] }`), so FINDING the
+moment needs no engine — the swings are in the file. The tool ranks by eval swing × how
+SHARP the punish is (a capture/check reply, mate in the window) × clock pressure, and
+only accepts a blunder the opponent actually punished — the eval has to STAY bad, or the
+short has no payoff.
+
+**But the PGN only covers moves that were played.** The moment it gets found, `--emit`
+runs a LOCAL Stockfish (`tools/bin/stockfish.exe`, gitignored ~110MB — the tool prints
+the download command if it is missing) over **every legal alternative** at that position
+and writes a real cp + verdict for each into `moment.json.alternatives`. This is not
+optional polish: short-16's first script said "the other four moves draw" without ever
+checking, and real analysis showed the opposite — only 2 of 5 held, and the move actually
+played was not even the worst of the 3 that lost. **No script may claim anything about a
+move that was not played unless the number is in `alternatives`.** `--no-engine` skips
+verification and prints a warning to that effect; use it only when you will make no claim
+about the untried moves at all.
 
 **The two tracks must not feel the same, and the source forces that:**
 
@@ -169,6 +181,22 @@ python tools/pick_puzzle.py --next --emit shorts/short-1-chess/short-N-<slug>/pu
 - **A component with `at` but no `until` can never leave.** A second one at the same x/y then
   draws silently on top of the first. Kicker/Stamp/StatChip/MoveTag all take `until` — pass it
   whenever something else will later occupy that slot.
+- **A HARD cut between two persistent-canvas scenes (not the final loop dissolve) needs the
+  OPPOSITE discipline: zero overlap, not a matched fade.** short-16 needed to cut from the
+  played-out game back to the original position for a "what if" comparison; the first attempt
+  gave the outgoing scene a `fadeOut` ending a few frames after the incoming scene's `<Sequence>`
+  already mounted, so for 24 frames both were rendering — later JSX paints on top, so the board
+  looked fine (the fresh one occluded the stale one) but their top-zone Kickers, positioned at
+  the same coordinates, visually stacked. Fix: give the outgoing scene NO fade at all and end its
+  `<Sequence>` at the exact frame the next one starts — `mainEnd === nextStart`, nothing between.
+  `lint-shots.mjs`'s crossfade rule generalizes to whichever scene sits immediately before
+  `LoopScene`, so it does not assume a fixed name — a shot can have HookScene → MainScene →
+  WhyScene → LoopScene, and only the Main→Why boundary is a hard cut; Why→Loop is the soft one.
+- **Reveals inside a scene must be timed to when the VO actually names them, not spread evenly
+  by index.** short-16's first WHY cut lit all 5 candidate squares within the first 4 seconds via
+  `at: 12 + i*24`, while the narration didn't get to naming most of them until 8+ seconds later —
+  everything popped at once, then sat there unexplained. Give each reveal its own `revealAt`
+  computed from where that item's line actually starts, not a formula.
 - Hooks longer than ~6s need continuous motion, not one settle. Let the punch-in keep drifting
   (`1.06→1.00` fast, then `→1.04` slowly) — word-by-word captions alone don't carry 12s.
 - Safe areas: captions block centered ~y1500; nothing critical in bottom 340px / right 160px.

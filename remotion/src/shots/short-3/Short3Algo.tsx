@@ -110,7 +110,9 @@ const HookScene: React.FC<{ mode: 'settle' | 'grow'; subtitle: string; chip?: st
 // The persistent race: setup → GO → race (real replay) → why chips. One timeline.
 const RaceScene: React.FC = () => {
   const frame = useCurrentFrame();
-  const fadeOut = 1 - prog(frame, 986, 1002);
+  // must match the window LoopScene fades in over (global 1104 → +12, this scene starts
+  // at 102) — fading out BEFORE that leaves a dip with neither scene at full alpha
+  const fadeOut = 1 - prog(frame, 1002, 1014);
   const opsDone = Math.max(0, ((frame - RACE_START_LOC) / 30) * OPS_PER_SEC);
   const bubble = raceState(INITIAL, BUBBLE, opsDone);
   const quick = raceState(INITIAL, QUICK, opsDone);
@@ -148,8 +150,8 @@ const RaceScene: React.FC = () => {
         </div>
       ) : null}
 
-      <StatChip label="Bubble — n²" value={`${BUBBLE.length} operations`} color={PINK} x={70} y={262} at={774} />
-      <StatChip label="Quick — n·log n" value={`${QUICK.length} operations`} color={GREEN} x={570} y={262} at={786} />
+      <StatChip label="Bubble — n²" value={`${BUBBLE.length} operations`} color={PINK} x={70} y={262} at={774} until={1002} />
+      <StatChip label="Quick — n·log n" value={`${QUICK.length} operations`} color={GREEN} x={570} y={262} at={786} until={1002} />
     </AbsoluteFill>
   );
 };
@@ -173,7 +175,7 @@ const Short3Algo: React.FC = () => {
       <Sequence from={0} durationInFrames={102}>
         <HookScene mode="settle" subtitle="same speed — no mercy" />
       </Sequence>
-      <Sequence from={102} durationInFrames={1002}>
+      <Sequence from={102} durationInFrames={1014}>
         <RaceScene />
       </Sequence>
       <Sequence from={1104} durationInFrames={156}>

@@ -11,8 +11,12 @@ broadcast PGN carries a Stockfish eval AND the clock on every single move:
 
     8. Bxf6?! { [%eval -0.45] } { Inaccuracy. Bd2 was best. } { [%clk 0:04:16] }
 
-So no engine is needed here at all — the swings are in the file. This finds the biggest
-one that the opponent actually punished, and emits a moment.json a short is built from.
+So no engine is needed to FIND the moment — the swings are in the file. But the PGN only
+has an eval for the move actually PLAYED. A script that then claims "the other four moves
+draw" without ever checking them is inventing a fact — that shipped in short-16 and was
+wrong to write. So this ALSO runs a local Stockfish over every legal alternative at the
+moment's position and writes real numbers for each one; nothing about a move not played
+goes in a script unless it is in this file.
 
 Usage:
   python tools/pick_moment.py --live                       # tournaments running now
@@ -20,8 +24,10 @@ Usage:
   python tools/pick_moment.py --round RjHfOaLK --list      # ranked moments
   python tools/pick_moment.py --round RjHfOaLK --emit shorts/short-16-blunder/moment.json
   python tools/pick_moment.py --pgn local.pgn --list       # any PGN with [%eval]
+  python tools/pick_moment.py --round RjHfOaLK --emit ... --no-engine   # skip verification
 
-Needs: pip install chess
+Needs: pip install chess. Stockfish binary at tools/bin/stockfish.exe (gitignored, ~110MB;
+this tool prints the download command when it is missing).
 """
 import argparse
 import glob
@@ -33,6 +39,7 @@ import sys
 import urllib.request
 
 import chess
+import chess.engine
 import chess.pgn
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -43,11 +50,14 @@ sys.stdout.reconfigure(encoding="utf-8")
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 API = "https://lichess.org/api/broadcast"
 UA = {"User-Agent": "claude-faceless-shorts-creator (chess shorts)"}
+STOCKFISH = os.path.join(ROOT, "tools", "bin", "stockfish.exe")
 
 # Evals are clamped before differencing: a forced mate is "winning", not "winning by 10000",
 # and without this every mate in the game would outrank every real blunder.
 CLAMP = 1000
 PUNISH_PLIES = 4  # how much of the game continuation a short can show
+ENGINE_TIME = 0.4  # seconds per candidate move — a "moment" position rarely has >10 legal moves
+MATE_CP = 100000  # engine.score() mate-score sentinel; must exceed CLAMP by a wide margin
 
 
 def _ssl_context():
@@ -65,6 +75,73 @@ def get(url, raw=False):
     with urllib.request.urlopen(req, timeout=60, context=_ssl_context()) as r:
         data = r.read()
     return data.decode("utf-8") if raw else json.loads(data)
+
+
+# =============================================================================
+# STOCKFISH — verifying claims about moves that were NOT played.
+#
+# The broadcast PGN's [%eval] only covers the mainline actually played. A script that
+# then asserts "the other four moves draw" without checking is inventing a fact — that
+# is exactly what happened writing short-16's "why" beat, and it was wrong. Every
+# untried alternative named in a script must come from analyze_position() below.
+# =============================================================================
+def find_stockfish():
+    if os.path.exists(STOCKFISH):
+        return STOCKFISH
+    import shutil
+    return shutil.which("stockfish")
+
+
+def sf_download_hint():
+    return (
+        "Stockfish not found. Download it (one-time, ~110MB, never committed):\n"
+        '  curl -sL -o "%TEMP%\\sf.zip" '
+        "https://github.com/official-stockfish/Stockfish/releases/latest/download/"
+        "stockfish-windows-x86-64-avx2.zip\n"
+        '  python -c "import zipfile,os; z=zipfile.ZipFile(os.environ[\'TEMP\']+\'/sf.zip\'); '
+        "z.extractall('tools/bin')\"\n"
+        "  move the extracted stockfish-*.exe to tools/bin/stockfish.exe\n"
+        "Or pass --no-engine to skip verification (nothing about an untried move goes "
+        "in the script then)."
+    )
+
+
+def score_cp(score, pov_color):
+    """A chess.engine.PovScore, from pov_color's perspective, as a plain clamped int.
+    Mate scores get a value past CLAMP so a forced mate always outranks a big-but-finite
+    edge, without special-casing mates everywhere they are compared."""
+    s = score.pov(pov_color)
+    mate = s.mate()
+    if mate is not None:
+        return MATE_CP if mate > 0 else -MATE_CP
+    return max(-CLAMP, min(CLAMP, s.score()))
+
+
+def verify_alternatives(engine, fen, mover_is_white, engine_time=ENGINE_TIME):
+    """Analyse EVERY legal move at `fen` with a real engine, returning each one's eval
+    from the MOVER's own point of view. This is the only legitimate source for a claim
+    like "four of these moves hold" — a script may not assert it otherwise."""
+    board = chess.Board(fen)
+    mover = chess.WHITE if mover_is_white else chess.BLACK
+    out = []
+    for mv in board.legal_moves:
+        t = board.copy(stack=False)
+        t.push(mv)
+        if t.is_checkmate():
+            cp = -MATE_CP  # the mover just got mated — cannot happen for a legal move,
+            verdict = "loses"  # kept for completeness / self-check
+        else:
+            info = engine.analyse(t, chess.engine.Limit(time=engine_time))
+            cp = score_cp(info["score"], mover)
+            if cp <= -250:
+                verdict = "loses"
+            elif cp <= -100:
+                verdict = "worse"
+            else:
+                verdict = "holds"
+        out.append({"uci": mv.uci(), "san": board.san(mv), "cp": cp, "verdict": verdict})
+    out.sort(key=lambda x: -x["cp"])
+    return out
 
 
 def cp(node):
@@ -199,13 +276,24 @@ def scan(pgn_text, skip_used=True):
     return found
 
 
-def emit(pick, path):
+def emit(pick, path, engine_path=None, engine_time=ENGINE_TIME):
     g, m = pick["game"], pick["moment"]
     line, _final = describe(m["fenBefore"], m["uci"])
     # describe() labels plies with the PUZZLE convention (setup / solver / reply). Here
     # ply 0 is the moment itself and everything after is what the opponent did about it.
     for x in line:
         x["actor"] = m["kind"] if x["ply"] == 0 else ("punish" if x["ply"] % 2 else "followup")
+
+    alternatives, engine_note = None, None
+    if engine_path:
+        board = chess.Board(m["fenBefore"])
+        n_legal = board.legal_moves.count()
+        print(f"verifying {n_legal} legal move(s) at {engine_time}s each "
+              f"(~{n_legal * engine_time:.0f}s)...")
+        with chess.engine.SimpleEngine.popen_uci(engine_path) as engine:
+            alternatives = verify_alternatives(engine, m["fenBefore"], m["moverColor"] == "white", engine_time)
+            engine_note = f"{engine.id.get('name', 'Stockfish')}, {engine_time}s/move, local"
+
     data = {
         "source": "lichess broadcast (live tournament relay)",
         "license": "game moves are facts, not copyrightable; evals+clocks from the Lichess relay",
@@ -213,6 +301,10 @@ def emit(pick, path):
         "moment": {k: v for k, v in m.items() if k != "uci"},
         # ply 0 is the blunder/brilliancy itself; the rest is what actually happened next
         "line": line,
+        # every OTHER legal move at the moment, real-engine-verified — a script may not
+        # claim anything about a move not played ("the other four hold") unless it is here
+        "alternatives": alternatives,
+        "engineNote": engine_note,
     }
     os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
     with open(path, "w", encoding="utf-8") as f:
@@ -231,6 +323,16 @@ def emit(pick, path):
     for x in line:
         print(f"    {x['ply']} {x['san']:8s} {x['vi']}" + ("  MATE" if x["mate"] else "  +" if x["check"] else ""))
 
+    if alternatives is not None:
+        print(f"\n  every legal alternative at move {m['moveNumber']} ({engine_note}):")
+        for a in alternatives:
+            flag = " <- PLAYED" if a["san"] == m["san"] else ""
+            mate_str = f"#{a['cp']//abs(a['cp'])}" if abs(a["cp"]) >= MATE_CP else f"{a['cp']/100:+.2f}"
+            print(f"    {a['san']:8s} {mate_str:>7s}  {a['verdict']:6s}{flag}")
+    elif engine_path is None:
+        print("\n  (ran with --no-engine: nothing about the untried moves is verified —"
+              " do not claim anything about them in the script)")
+
 
 def main():
     ap = argparse.ArgumentParser()
@@ -243,6 +345,10 @@ def main():
     ap.add_argument("--top", type=int, default=12)
     ap.add_argument("--kind", choices=["blunder", "brilliancy"], help="only this kind")
     ap.add_argument("--include-used", action="store_true", help="do not skip games already made")
+    ap.add_argument("--no-engine", action="store_true",
+                    help="skip Stockfish verification of untried moves (script may then claim NOTHING about them)")
+    ap.add_argument("--engine", help="path to a UCI engine binary (default: tools/bin/stockfish.exe)")
+    ap.add_argument("--engine-time", type=float, default=ENGINE_TIME, help="seconds per candidate move")
     args = ap.parse_args()
 
     if args.live:
@@ -283,8 +389,13 @@ def main():
               f"{m['swing']/100:+7.2f} {clk:>5s}  {g['white']['name']} vs {g['black']['name']}")
 
     if args.emit:
+        engine_path = None
+        if not args.no_engine:
+            engine_path = args.engine or find_stockfish()
+            if not engine_path:
+                sys.exit(sf_download_hint())
         print()
-        emit(picks[0], args.emit)
+        emit(picks[0], args.emit, engine_path=engine_path, engine_time=args.engine_time)
 
 
 if __name__ == "__main__":

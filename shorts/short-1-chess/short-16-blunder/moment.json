@@ -101,5 +101,38 @@
       "vi": "Mã ăn e5",
       "actor": "punish"
     }
-  ]
+  ],
+  "alternatives": [
+    {
+      "uci": "e3f2",
+      "san": "Kf2",
+      "cp": -5,
+      "verdict": "holds"
+    },
+    {
+      "uci": "e4c3",
+      "san": "Nc3",
+      "cp": -33,
+      "verdict": "holds"
+    },
+    {
+      "uci": "e3f4",
+      "san": "Kf4",
+      "cp": -354,
+      "verdict": "loses"
+    },
+    {
+      "uci": "e3d2",
+      "san": "Kd2",
+      "cp": -508,
+      "verdict": "loses"
+    },
+    {
+      "uci": "b6b3",
+      "san": "Rb3",
+      "cp": -821,
+      "verdict": "loses"
+    }
+  ],
+  "engineNote": "Stockfish 18, 3.0s/move, local"
 }

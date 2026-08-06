@@ -25,7 +25,12 @@
     { "at_s": 39.07, "sfx_id": "chess-piece-capture", "gain_db": -7,  "shot": "MainScene", "cue": "Kxg4 (local f750+14)" },
     { "at_s": 40.67, "sfx_id": "chess-piece-capture", "gain_db": -6,  "shot": "MainScene", "cue": "Nxe5+ — the piece is gone (local f798+14)", "note": "HERO 3 layer a" },
     { "at_s": 40.72, "sfx_id": "trap-snap",           "gain_db": -8,  "shot": "MainScene", "cue": "the game is decided", "note": "HERO 3 layer b — quieter than the puzzle track's, because nobody is mated" },
-    { "at_s": 42.40, "sfx_id": "pop-reveal",          "gain_db": -9,  "optional": true, "shot": "MainScene", "cue": "the four drawing squares light up (local f864)" },
+    { "at_s": 41.20, "sfx_id": "whoosh-reverse",      "gain_db": -6,  "shot": "cut",       "cue": "hard cut to a FRESH board at the original position (WhyScene mounts, f1236)", "note": "this IS a rewind — back to before Kf4 — unlike the earlier hook→main cut" },
+    { "at_s": 41.60, "sfx_id": "pop-reveal",          "gain_db": -9,  "optional": true, "shot": "WhyScene", "cue": "Kf4 verdict reveals (red, played, loses)" },
+    { "at_s": 46.20, "sfx_id": "pop-reveal",          "gain_db": -9,  "optional": true, "shot": "WhyScene", "cue": "Kd2 verdict reveals (red, loses worse)" },
+    { "at_s": 46.80, "sfx_id": "pop-reveal",          "gain_db": -9,  "optional": true, "shot": "WhyScene", "cue": "Rb3 verdict reveals (red, loses worst)" },
+    { "at_s": 50.60, "sfx_id": "chime-magic",         "gain_db": -10, "optional": true, "shot": "WhyScene", "cue": "Kf2 verdict reveals (green, holds)", "note": "the only two good answers get the brighter cue" },
+    { "at_s": 51.20, "sfx_id": "chime-magic",         "gain_db": -10, "optional": true, "shot": "WhyScene", "cue": "Nc3 verdict reveals (green, holds)" },
     { "at_s": 52.00, "sfx_id": "whoosh-soft",         "gain_db": -9,  "optional": true, "shot": "LoopScene", "cue": "crossfade back to the hook composition (f1560)" }
   ]
 }
