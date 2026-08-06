@@ -58,11 +58,14 @@ const CANDIDATES: { sq: Sq; label: string }[] = [
   { sq: 'c3', label: 'Nc3' },
 ];
 
+// Squares come from moment.json, which python-chess verified — do NOT retype them.
+// Black has TWO knights here (c6 and d4) and they are not the same piece moving twice:
+// d4 jumps to e6 for the fork, then c6 takes the bishop on e5.
 const MOVES: BoardMove[] = [
   { from: 'e3', to: 'f4', at: 330 }, // Kf4?? — with four seconds on the clock
-  { from: 'c6', to: 'e6', at: 594 }, // Ne6+ — forks the king on f4 and the pawn on c5
+  { from: 'd4', to: 'e6', at: 594 }, // Ne6+ — forks the king on f4 and the pawn on c5
   { from: 'f4', to: 'g4', at: 750 }, // Kxg4
-  { from: 'e6', to: 'e5', at: 798 }, // Nxe5+
+  { from: 'c6', to: 'e5', at: 798 }, // Nxe5+ — the OTHER knight, taking the bishop
 ];
 
 const HIGHLIGHTS: Highlight[] = [

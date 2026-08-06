@@ -928,7 +928,8 @@
         "from": "c2",
         "to": "b1",
         "at": 33.1,
-        "san": "Qb1+"
+        "san": "Qb1+",
+        "capture": false
       },
       {
         "from": "d1",
@@ -941,8 +942,10 @@
         "from": "a3",
         "to": "c2",
         "at": 46.2,
-        "san": "Nc2#"
+        "san": "Nc2#",
+        "capture": false
       }
-    ]
+    ],
+    "startTurn": "w"
   }
 }

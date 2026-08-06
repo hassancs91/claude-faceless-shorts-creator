@@ -896,27 +896,32 @@
         "to": "h1",
         "at": 18.6,
         "san": "h1=Q",
-        "promotion": "q"
+        "promotion": "q",
+        "capture": false
       },
       {
         "from": "e7",
         "to": "e8",
         "at": 31.0,
         "san": "e8=N+",
-        "promotion": "n"
+        "promotion": "n",
+        "capture": false
       },
       {
         "from": "d6",
         "to": "c6",
         "at": 39.2,
-        "san": "Kc6"
+        "san": "Kc6",
+        "capture": false
       },
       {
         "from": "h7",
         "to": "c7",
         "at": 42.6,
-        "san": "Rc7#"
+        "san": "Rc7#",
+        "capture": false
       }
-    ]
+    ],
+    "startTurn": "b"
   }
 }

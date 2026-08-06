@@ -932,14 +932,17 @@
         "from": "h1",
         "to": "g1",
         "at": 44.4,
-        "san": "Kg1"
+        "san": "Kg1",
+        "capture": false
       },
       {
         "from": "b7",
         "to": "h1",
         "at": 45.6,
-        "san": "Qh1#"
+        "san": "Qh1#",
+        "capture": false
       }
-    ]
+    ],
+    "startTurn": "w"
   }
 }

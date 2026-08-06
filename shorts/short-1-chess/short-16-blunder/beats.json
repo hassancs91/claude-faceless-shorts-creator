@@ -895,7 +895,7 @@
   ],
   "board": {
     "flip": false,
-    "startFen": "8/8/pRn3kp/2P1B3/3nN1p1/r3K1P1/8",
+    "startFen": "8/8/pRn3kp/2P1B3/3nN1p1/r3K1P1/8/8",
     "note": "Verified with python-chess from the broadcast PGN: White had exactly 5 legal moves (Kf4 Kf2 Kd2 Rb3 Nc3), the eval before Kf4 was -0.05 and after it -4.95, and Ne6+ forks the king on f4 and the pawn on c5. Evals and the 4-second clock come from the Lichess relay, not from a local engine.",
     "legalMoves": [
       "Kf4",
@@ -923,13 +923,15 @@
         "from": "e3",
         "to": "f4",
         "at": 24.6,
-        "san": "Kf4"
+        "san": "Kf4",
+        "capture": false
       },
       {
-        "from": "c6",
+        "from": "d4",
         "to": "e6",
         "at": 33.4,
-        "san": "Ne6+"
+        "san": "Ne6+",
+        "capture": false
       },
       {
         "from": "f4",
@@ -939,12 +941,13 @@
         "san": "Kxg4"
       },
       {
-        "from": "e6",
+        "from": "c6",
         "to": "e5",
         "at": 40.2,
         "capture": true,
         "san": "Nxe5+"
       }
-    ]
+    ],
+    "startTurn": "w"
   }
 }

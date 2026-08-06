@@ -181,10 +181,23 @@ python tools/pick_puzzle.py --next --emit shorts/short-1-chess/short-N-<slug>/pu
 ## Stage 3 — QA (do not skip, it catches real bugs every time)
 
 ```
+python tools/check_beats.py       # board timelines must be LEGAL chess (see below)
 cd remotion && npm run gen        # frames.mjs does NOT run gen-registry itself
 node scripts/lint-shots.mjs       # static pass FIRST — free, and catches what eyes miss
 node scripts/frames.mjs ShortNName 0,<beat-boundaries+hero-frames>,<mid-dissolve>,<last> --scale=0.5
 ```
+
+**`check_beats.py` exists because an illegal move shipped in a finished video.** The
+sidecar has every move machine-verified — and then the from/to squares get retyped by
+hand into beats.json and again into the TSX. In short-16 that turned `Nxe5+` (from c6)
+into a knight sliding e6→e5, which is not a knight move at all; Black simply had TWO
+knights and it was never the same piece moving twice. `ChessBoard` slides whatever it is
+handed, so nothing complained and it rendered perfectly. The check replays the timeline
+through python-chess, and compares sidecar → beats.json → the TSX's own `MOVES` array,
+because verifying the JSON proves nothing if the composition drifted from it.
+
+Never retype squares off a SAN. Copy `from`/`to` out of the sidecar's `line`, and set
+`board.startTurn` from the sidecar's FEN — half these positions have Black to move.
 
 `lint-shots.mjs` encodes the transition bugs that shipped in short-1 and short-13 unnoticed:
 two overlays sharing an x/y slot where the earlier one has no `until`; a main-scene fade

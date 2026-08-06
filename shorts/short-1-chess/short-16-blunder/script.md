@@ -68,3 +68,7 @@ từ 0.00 xuống −4.95 chính là cú đấm, và đó là lý do `lib/chess.
   và một nửa con số biến mất vào đúng cái nền cùng màu với nó.
 - Bỏ tag `??` — 5 ô vàng đã là câu hỏi, còn tag neo ở e3 thì che mất con Mã e4.
 - Khung hình đứng yên là chấp nhận được ở đây: thanh eval + caption từng chữ đủ chuyển động.
+- **Đen có HAI con Mã (c6 và d4), không phải một con đi hai lần.** `Ne6+` là từ **d4**,
+  `Nxe5+` là từ **c6**. Bản đầu t gõ tay toạ độ từ ký hiệu SAN và ra `e6→e5` — không phải
+  nước Mã. `ChessBoard` chỉ trượt quân theo lệnh nên không ai kêu, và nó đã lên video.
+  Từ giờ chép thẳng `from`/`to` từ `line` trong sidecar, và chạy `tools/check_beats.py`.
