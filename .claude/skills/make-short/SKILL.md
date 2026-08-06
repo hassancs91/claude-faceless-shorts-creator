@@ -87,6 +87,40 @@ the position for these before writing the hook line.
 Non-chess niches: same discipline. Find a source that can be checked, cite it in `source`,
 and put the check in the script's production notes.
 
+### The second chess track — TODAY's games (`tools/pick_moment.py`)
+
+```
+python tools/pick_moment.py --live                    # tournaments broadcasting now
+python tools/pick_moment.py --tour <id>               # its rounds
+python tools/pick_moment.py --round <id> --list       # ranked moments
+python tools/pick_moment.py --round <id> --emit shorts/short-1-chess/short-N-<slug>/moment.json
+```
+A Lichess broadcast PGN already carries a **Stockfish eval and the clock on every move**
+(`54. Kf4?? { [%eval -4.95] } { [%clk 0:00:04] }`), so no engine is needed — the swings
+are in the file. The tool ranks by eval swing × how SHARP the punish is (a capture/check
+reply, mate in the window) × clock pressure, and only accepts a blunder the opponent
+actually punished — the eval has to STAY bad, or the short has no payoff.
+
+**The two tracks must not feel the same, and the source forces that:**
+
+| | puzzle track | fresh track |
+|---|---|---|
+| source | `pick_puzzle.py`, offline db | `pick_moment.py`, live relay |
+| cast | anonymous position | real names, Elo, event, date, clock |
+| question | "find the mate" | "which move loses?" |
+| payoff | CHECKMATE stamp | the **eval bar** collapsing |
+| sound | `trap-snap` + `stamp-hit` | `impact` + `glitch-zap`, clock ticks |
+
+That payoff split is not a style choice. Across five broadcast rounds **not one elite game
+ended in mate** — they resign. So a fresh-track short has no stamp to land on, which is
+why `lib/chess.tsx` grew `EvalBar`: the number moving IS the punchline. Two rules for it:
+put the label in whichever half is actually filled (white left, black right — inverted, it
+straddles the boundary and half the number vanishes into matching fill), and settle the bar
+back to the hook's value before the loop so the two bars agree through the dissolve.
+
+Vertical budget above the board is tighter with a bar: kicker 180–246, chip 248–372,
+bar 400–446, board 470. The usual chip y=268 collides.
+
 ### At channel scale — plan a queue, don't pick one at a time
 
 ```

@@ -63,3 +63,7 @@ IDEAS.md          the TSX-shorts idea bank + niche ranking
   the plays/rating that justify the hook. Cite the puzzle id in the short's `source` block.
   At scale use `--batch N --tier A` to plan `shorts/short-1-chess/queue.json` (theme rotation, no repeats
   ever) and `--next` to pull the following one; `--queue-status` shows built/mined/pending.
+- **Two chess tracks.** `pick_puzzle.py` = evergreen anonymous puzzles (payoff: a CHECKMATE
+  stamp). `tools/pick_moment.py` = today's broadcast games, real names/Elo/clock (payoff: the
+  `EvalBar` collapsing — elite players resign, they are never mated). Lichess broadcast PGNs
+  carry per-move Stockfish evals and clocks, so neither track needs a local engine.

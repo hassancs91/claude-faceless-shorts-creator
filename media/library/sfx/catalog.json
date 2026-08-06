@@ -39,7 +39,8 @@
         "short-1-trap",
         "short-13-smother",
         "short-14-doublecheck",
-        "short-15-underpromo"
+        "short-15-underpromo",
+        "short-16-blunder"
       ]
     },
     {
@@ -169,7 +170,8 @@
         "short-1-trap",
         "short-13-smother",
         "short-14-doublecheck",
-        "short-15-underpromo"
+        "short-15-underpromo",
+        "short-16-blunder"
       ]
     },
     {
@@ -210,7 +212,8 @@
         "short-1-trap",
         "short-13-smother",
         "short-14-doublecheck",
-        "short-15-underpromo"
+        "short-15-underpromo",
+        "short-16-blunder"
       ]
     },
     {
@@ -248,7 +251,8 @@
         "short-1-trap",
         "short-13-smother",
         "short-14-doublecheck",
-        "short-15-underpromo"
+        "short-15-underpromo",
+        "short-16-blunder"
       ]
     },
     {
@@ -379,7 +383,8 @@
         "short-1-trap",
         "short-13-smother",
         "short-14-doublecheck",
-        "short-15-underpromo"
+        "short-15-underpromo",
+        "short-16-blunder"
       ]
     },
     {
@@ -406,7 +411,8 @@
         "short-1-chess",
         "short-1-trap",
         "short-13-smother",
-        "short-14-doublecheck"
+        "short-14-doublecheck",
+        "short-16-blunder"
       ]
     },
     {
@@ -475,7 +481,8 @@
         "short-1-trap",
         "short-13-smother",
         "short-14-doublecheck",
-        "short-15-underpromo"
+        "short-15-underpromo",
+        "short-16-blunder"
       ]
     },
     {
@@ -524,7 +531,8 @@
       "used_in": [
         "ch-3-honeypot",
         "short-4-git",
-        "ch-5-three-skills"
+        "ch-5-three-skills",
+        "short-16-blunder"
       ]
     },
     {
@@ -577,7 +585,8 @@
         "ch-5-three-skills",
         "short-13-smother",
         "short-14-doublecheck",
-        "short-15-underpromo"
+        "short-15-underpromo",
+        "short-16-blunder"
       ]
     },
     {
