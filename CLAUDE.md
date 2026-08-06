@@ -61,3 +61,5 @@ IDEAS.md          the TSX-shorts idea bank + niche ranking
 - **Never invent a chess position.** Mine one with `tools/pick_puzzle.py` (Lichess puzzle db,
   CC0) — it emits a `puzzle.json` sidecar with every move validated by python-chess, plus
   the plays/rating that justify the hook. Cite the puzzle id in the short's `source` block.
+  At scale use `--batch N --tier A` to plan `shorts/queue.json` (theme rotation, no repeats
+  ever) and `--next` to pull the following one; `--queue-status` shows built/mined/pending.
