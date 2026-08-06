@@ -227,6 +227,22 @@ because verifying the JSON proves nothing if the composition drifted from it.
 Never retype squares off a SAN. Copy `from`/`to` out of the sidecar's `line`, and set
 `board.startTurn` from the sidecar's FEN — half these positions have Black to move.
 
+A short may legitimately open ON the sidecar's `puzzleFen` and skip its leading "setup"
+ply (the opponent's move right before the puzzle starts) if that move isn't thematically
+load-bearing — short-17 opened right after the sacrifice with the enabling move never
+shown. `check_beats.py`'s sidecar cross-check does NOT assume both sequences start at
+index 0; it finds where `beats.json`'s first move actually appears inside the sidecar's
+verified line, then checks everything from there. If you add a NEW gap-tolerant check
+here later, keep that shape — a rigid index-0 zip flags a legitimate creative choice as
+a data-entry bug, which is its own kind of false alarm to chase down.
+
+**Not every puzzle needs a fresh-mount WHY scene (short-16's pattern).** That was needed
+specifically because WHY was explaining moves NOT taken, on a board that had already
+played past the real position — reusing the persistent board would have shown stale
+state. When WHY instead explains the position the board is ALREADY sitting in (the final
+mate, why it's mate), just keep highlighting on the same persistent `MainScene`; a second
+mount is unneeded ceremony. Check which case you're in before reaching for the pattern.
+
 `lint-shots.mjs` encodes the transition bugs that shipped in short-1 and short-13 unnoticed:
 two overlays sharing an x/y slot where the earlier one has no `until`; a main-scene fade
 window that doesn't match the loop's fade-in; a `<Sequence>` that unmounts mid-crossfade; and

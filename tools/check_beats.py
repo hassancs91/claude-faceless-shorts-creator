@@ -102,17 +102,29 @@ def check(path):
 
     problems += check_tsx(beats, moves)
 
-    # cross-check against the sidecar the moves were supposed to come from
+    # Cross-check against the sidecar the moves were supposed to come from. A short may
+    # legitimately SKIP the sidecar's leading "setup" ply (a scripted timeline sometimes
+    # opens right on the solver's first move, not the opponent's move before it), so this
+    # is not a fixed zip from index 0 — it finds where beats.json's sequence actually
+    # starts inside the verified one, then checks everything from there matches exactly.
     name, line = sidecar_line(os.path.dirname(path))
-    if line:
+    if line and moves:
         verified = [(x["from"], x["to"], x["san"]) for x in line]
         written = [(m["from"], m["to"], m.get("san")) for m in moves]
-        for i, (v, w) in enumerate(zip(verified, written)):
-            if (v[0], v[1]) != (w[0], w[1]):
-                problems.append(
-                    f"move {i}: {name} verified {v[2]} as {v[0]}->{v[1]}, "
-                    f"but beats.json says {w[0]}->{w[1]}"
-                )
+        offsets = [k for k in range(len(verified)) if verified[k][:2] == written[0][:2]]
+        if not offsets:
+            problems.append(
+                f"move 0: beats.json's first move {written[0][0]}->{written[0][1]} "
+                f"does not appear anywhere in {name}'s verified line"
+            )
+        else:
+            offset = offsets[0]
+            for i, (v, w) in enumerate(zip(verified[offset:], written)):
+                if (v[0], v[1]) != (w[0], w[1]):
+                    problems.append(
+                        f"move {i}: {name} verified {v[2]} as {v[0]}->{v[1]}, "
+                        f"but beats.json says {w[0]}->{w[1]}"
+                    )
     return problems
 
 
