@@ -171,7 +171,7 @@ const MainScene: React.FC = () => {
 
       <Stamp text="CHIẾU HẾT" at={915} until={1150} x={540} y={1150} />
 
-      <StatChip label="Lichess · ZrgCo" value="231.543 lượt chơi · ván của kiện tướng" x={70} y={268} w={620} at={20} until={700} />
+      <StatChip label="Lichess · ZrgCo" value="231.543 lượt chơi · ván của kiện tướng" x={70} y={268} w={620} at={20} until={635} />
       <StatChip label="Phong Hậu, Xe hay Tượng" value="không nước nào chiếu được" color={RED} x={70} y={268} w={620} at={640} until={960} />
       <StatChip label="Hậu đen ở h1" value="không kịp đi nước nào" color={RED} x={70} y={268} w={620} at={990} until={1155} />
 

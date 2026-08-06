@@ -54,9 +54,11 @@ IDEAS.md          the TSX-shorts idea bank + niche ranking
 - **Costs (ai-shorts only):** state the derived generation cost BEFORE spending it, and never
   regenerate a locked character from text (see /make-ai-short's iron rules).
 - **QA is not optional:** render frames at phone scale and READ them before any full render.
-  For chess shorts also run `python tools/check_beats.py` — it replays every board timeline
-  through python-chess and cross-checks sidecar → beats.json → the TSX's MOVES array. An
-  illegal move once shipped in a finished video because the squares were retyped by hand.
+  For chess shorts also run `python tools/check_beats.py` — it replays EVERY board timeline
+  in the file (the primary board plus any secondary "what if" branch) through python-chess
+  and cross-checks sidecar → beats.json → the TSX's MOVES array. An illegal move once shipped
+  in a finished video because the squares were retyped by hand — twice, once on the main
+  board and once on a hand-drawn alternate branch check_beats didn't originally look inside.
 - **Vietnamese shorts:** voice with `gen_voice.py --engine vieneu` (local VieNeu-TTS, default
   voice "Phạm Tuyên" — no API key, no cost, but word times are ESTIMATED, not aligned).
   Set `"lang": "vi"` in beats.json. Vietnamese text needs the `vietnamese` font subset

@@ -8,9 +8,16 @@ beats.json and the TSX. In short-16 that turned `Nxe5+` from c6 into a knight sl
 e6→e5 — not a knight move at all. The board renderer just slides whatever it is told,
 so nothing complained; the illegal move rendered perfectly and went out in a video.
 
-Two checks per short:
+Checks per short:
   1. board.movesGlobalSec must replay legally from board.startFen.
   2. If a sidecar with a verified line exists, every from/to/san must match it exactly.
+  3. Every OTHER movesGlobalSec-bearing block anywhere in beats.json (a "what if" branch
+     the TSX shows on a second board, e.g. short-18's altBranchVerified) is ALSO replayed
+     for legality — just not cross-checked against the TSX or a sidecar, since those two
+     only know the one fixed convention (MOVES / puzzle.json's line). This exists because
+     short-18 shipped exactly this gap: its alt-branch queen move used the piece's square
+     from BEFORE an earlier move instead of after, and nothing checked it because it lived
+     only in the TSX with no beats.json counterpart to validate against.
 
   python tools/check_beats.py                       # every shorts/**/beats.json
   python tools/check_beats.py shorts/.../beats.json
@@ -58,6 +65,65 @@ def check_tsx(beats, moves):
     return []
 
 
+def replay_legal(board_spec, label):
+    """Replay one movesGlobalSec list from its own startFen and report every illegal
+    or misdescribed move. Shared by the primary board and any secondary 'what if'
+    branch — a wrong square is a wrong square regardless of which board it is on."""
+    problems = []
+    placement = board_spec.get("startFen") or chess.STARTING_BOARD_FEN
+    turn = board_spec.get("startTurn", "w")
+    try:
+        board = chess.Board(placement if " " in placement else f"{placement} {turn} - - 0 1")
+    except ValueError as e:
+        return [f"{label}: startFen will not parse: {e}"], []
+
+    # A rewind move deliberately un-plays the position; it is not a legal chess move
+    # and must not be replayed, and the whole "linear move list" concept breaks down
+    # once one exists — moves=None tells the caller to skip check_tsx too, not just
+    # this replay (an earlier refactor lost that and made check_tsx compare the TSX's
+    # real array against an artificially emptied list, which is not a real mismatch).
+    moves = [m for m in board_spec["movesGlobalSec"] if not m.get("rewind")]
+    if len(moves) != len(board_spec["movesGlobalSec"]):
+        return [], None
+    for i, m in enumerate(moves):
+        uci = m["from"] + m["to"] + (m.get("promotion") or "")
+        try:
+            mv = chess.Move.from_uci(uci)
+        except ValueError:
+            problems.append(f"{label} move {i} ({m.get('san', '?')}): {uci!r} is not a square pair")
+            continue
+        if mv not in board.legal_moves:
+            piece = board.piece_at(mv.from_square)
+            what = piece.symbol() if piece else "nothing"
+            legal = [board.san(x) for x in board.legal_moves if x.to_square == mv.to_square]
+            problems.append(
+                f"{label} move {i} ({m.get('san', '?')}): {m['from']}->{m['to']} is ILLEGAL "
+                f"— {m['from']} holds {what}"
+                + (f"; legal ways to reach {m['to']}: {', '.join(legal)}" if legal else "")
+            )
+            break  # the rest of the replay is meaningless once the board diverges
+        san = board.san(mv)
+        if m.get("san") and m["san"] != san:
+            problems.append(f"{label} move {i}: beats says san {m['san']!r}, the board says {san!r}")
+        board.push(mv)
+    return problems, moves
+
+
+def find_move_boards(obj, path="board"):
+    """Every dict anywhere in beats.json that carries its own movesGlobalSec — the
+    primary board plus any secondary 'what if' branch (e.g. altBranchVerified)."""
+    out = []
+    if isinstance(obj, dict):
+        if "movesGlobalSec" in obj:
+            out.append((path, obj))
+        for k, v in obj.items():
+            out.extend(find_move_boards(v, f"{path}.{k}" if path else k))
+    elif isinstance(obj, list):
+        for i, v in enumerate(obj):
+            out.extend(find_move_boards(v, f"{path}[{i}]"))
+    return out
+
+
 def check(path):
     with open(path, encoding="utf-8") as f:
         beats = json.load(f)
@@ -65,42 +131,20 @@ def check(path):
     if not board_spec or "movesGlobalSec" not in board_spec:
         return []  # not a board-driven short
 
-    problems = []
-    placement = board_spec.get("startFen") or chess.STARTING_BOARD_FEN
-    turn = board_spec.get("startTurn", "w")
-    try:
-        board = chess.Board(placement if " " in placement else f"{placement} {turn} - - 0 1")
-    except ValueError as e:
-        return [f"startFen will not parse: {e}"]
-
-    # A rewind move deliberately un-plays the position; it is not a legal chess move
-    # and must not be replayed. Everything else has to be.
-    moves = [m for m in board_spec["movesGlobalSec"] if not m.get("rewind")]
-    if len(moves) != len(board_spec["movesGlobalSec"]):
-        return []  # a rewinding timeline cannot be replayed forward at all
-    for i, m in enumerate(moves):
-        uci = m["from"] + m["to"] + (m.get("promotion") or "")
-        try:
-            mv = chess.Move.from_uci(uci)
-        except ValueError:
-            problems.append(f"move {i} ({m.get('san', '?')}): {uci!r} is not a square pair")
-            continue
-        if mv not in board.legal_moves:
-            piece = board.piece_at(mv.from_square)
-            what = piece.symbol() if piece else "nothing"
-            legal = [board.san(x) for x in board.legal_moves if x.to_square == mv.to_square]
-            problems.append(
-                f"move {i} ({m.get('san', '?')}): {m['from']}->{m['to']} is ILLEGAL "
-                f"— {m['from']} holds {what}"
-                + (f"; legal ways to reach {m['to']}: {', '.join(legal)}" if legal else "")
-            )
-            break  # the rest of the replay is meaningless once the board diverges
-        san = board.san(mv)
-        if m.get("san") and m["san"] != san:
-            problems.append(f"move {i}: beats says san {m['san']!r}, the board says {san!r}")
-        board.push(mv)
+    problems, moves = replay_legal(board_spec, "primary")
+    if moves is None:
+        return problems  # a rewinding timeline: nothing downstream can compare against it
 
     problems += check_tsx(beats, moves)
+
+    # Any OTHER move timeline in the file (a hypothetical branch on a second board) is
+    # only checked for legality — it has no sidecar line or a fixed TSX array name to
+    # cross-reference, but "is this even a legal move" already catches the real bug.
+    for label, spec in find_move_boards(beats):
+        if spec is board_spec:
+            continue
+        alt_problems, _ = replay_legal(spec, label)
+        problems += alt_problems
 
     # Cross-check against the sidecar the moves were supposed to come from. A short may
     # legitimately SKIP the sidecar's leading "setup" ply (a scripted timeline sometimes

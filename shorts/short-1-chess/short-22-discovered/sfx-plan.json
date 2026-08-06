@@ -1,0 +1,28 @@
+{
+  "master": "remotion/out/Short22Discovered-voiced.mp4",
+  "master_fps": 30,
+  "catalog": "media/library/sfx/catalog.json",
+  "note": "100% library-first. The knight's own move (Nf5+) should sound deliberately UNDERSTATED — a normal thock, no capture crunch — since the whole point of a discovered check is that the moving piece itself does nothing dramatic. The queen's line opening is the real event, sold by the arrow's whoosh, not the knight's thock.",
+  "render": {
+    "preview": "remotion/out/Short22Discovered-voiced.mp4",
+    "out": "shorts/short-1-chess/short-22-discovered/output/short-22-sfx.mp4",
+    "end_s": 55,
+    "duck": true
+  },
+  "events": [
+    { "at_s": 0.30,  "sfx_id": "impact-deep-soft",    "gain_db": -9,  "shot": "HookScene", "cue": "hook composition lands (f0-28)" },
+    { "at_s": 13.60, "sfx_id": "whoosh-reverse",      "gain_db": -6,  "shot": "cut",       "cue": "hard cut back to before Nf5+ (f408)" },
+    { "at_s": 18.60, "sfx_id": "whoosh-soft",         "gain_db": -11, "optional": true, "shot": "MainScene", "cue": "the h5→h8 blocked-file arrow draws (local f150)" },
+    { "at_s": 23.00, "sfx_id": "ui-click-soft",       "gain_db": -9,  "shot": "MainScene", "cue": "pause card enters (local f378)" },
+    { "at_s": 23.25, "sfx_id": "clock-tick-soft",     "gain_db": -11, "optional": true, "shot": "MainScene", "cue": "countdown ring, ~3s" },
+    { "at_s": 29.60, "sfx_id": "chess-piece-thock",   "gain_db": -7,  "shot": "MainScene", "cue": "Nf5+ lands — a quiet step, not a capture (local f468+14)", "note": "deliberately understated: the knight itself does nothing dramatic" },
+    { "at_s": 29.65, "sfx_id": "glitch-zap",          "gain_db": -10, "shot": "MainScene", "cue": "the discovered check registers", "note": "the queen's line opening IS the event, not the knight's move" },
+    { "at_s": 34.40, "sfx_id": "chess-piece-thock",   "gain_db": -7,  "shot": "MainScene", "cue": "Kg8 — the only legal reply (local f594+12)" },
+    { "at_s": 38.80, "sfx_id": "chess-piece-thock",   "gain_db": -5,  "shot": "MainScene", "cue": "Ne7# lands (local f720+14)", "note": "HERO layer a" },
+    { "at_s": 38.85, "sfx_id": "trap-snap",           "gain_db": -7,  "shot": "MainScene", "cue": "checkmate closes", "note": "HERO layer b" },
+    { "at_s": 39.20, "sfx_id": "impact-deep-soft",    "gain_db": -6,  "shot": "MainScene", "cue": "CHIẾU HẾT stamp slams (local f734)" },
+    { "at_s": 39.24, "sfx_id": "stamp-hit",           "gain_db": -8,  "shot": "MainScene", "cue": "stamp transient" },
+    { "at_s": 42.60, "sfx_id": "whoosh-soft",         "gain_db": -10, "optional": true, "shot": "MainScene", "cue": "the real check line (h5→h6) re-highlights green (local f852)" },
+    { "at_s": 52.00, "sfx_id": "whoosh-soft",         "gain_db": -9,  "optional": true, "shot": "LoopScene", "cue": "crossfade back to the hook composition (f1560)" }
+  ]
+}

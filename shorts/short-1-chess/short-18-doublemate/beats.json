@@ -1,0 +1,919 @@
+{
+  "id": "short-18-doublemate",
+  "title": "Xe rút hay bắt, Trắng vẫn chiếu hết",
+  "lang": "vi",
+  "composition": "Short18DoubleMate",
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "durationSec": 55
+  },
+  "voiceStatus": "vieneu:Phạm Tuyên",
+  "source": {
+    "puzzleId": "X2V7x",
+    "url": "https://lichess.org/training/X2V7x",
+    "license": "Lichess puzzle database (CC0)",
+    "plays": 221496,
+    "rating": 2025,
+    "sidecar": "puzzle.json",
+    "queueTier": "A",
+    "primaryTheme": "sacrifice",
+    "engineVerified": "tools/bin/stockfish.exe local, 2.0s/move — checked BOTH of Black's legal replies to Qxf6+, not just the one Lichess shows"
+  },
+  "voiceNotes": "Every VO line is ≥10 spoken syllables — VieNeu drags and stutters below that.",
+  "vo": [
+    {
+      "beat": "hook",
+      "text": "Trắng vừa thí Hậu vào giữa hai quân Đen, chiếu tướng.",
+      "start": 0.5,
+      "end": 2.89,
+      "words": [
+        {
+          "w": "Trắng",
+          "start": 0.6,
+          "end": 0.767
+        },
+        {
+          "w": "vừa",
+          "start": 0.767,
+          "end": 0.935
+        },
+        {
+          "w": "thí",
+          "start": 0.935,
+          "end": 1.102
+        },
+        {
+          "w": "Hậu",
+          "start": 1.102,
+          "end": 1.269
+        },
+        {
+          "w": "vào",
+          "start": 1.269,
+          "end": 1.437
+        },
+        {
+          "w": "giữa",
+          "start": 1.437,
+          "end": 1.604
+        },
+        {
+          "w": "hai",
+          "start": 1.604,
+          "end": 1.771
+        },
+        {
+          "w": "quân",
+          "start": 1.771,
+          "end": 1.939
+        },
+        {
+          "w": "Đen,",
+          "start": 1.939,
+          "end": 2.106
+        },
+        {
+          "w": "chiếu",
+          "start": 2.181,
+          "end": 2.349
+        },
+        {
+          "w": "tướng.",
+          "start": 2.349,
+          "end": 2.516
+        }
+      ]
+    },
+    {
+      "beat": "hook",
+      "text": "Đen có hai cách để rút lui khỏi nước chiếu này.",
+      "start": 4.6,
+      "end": 7.07,
+      "words": [
+        {
+          "w": "Đen",
+          "start": 4.7,
+          "end": 4.88
+        },
+        {
+          "w": "có",
+          "start": 4.88,
+          "end": 5.06
+        },
+        {
+          "w": "hai",
+          "start": 5.06,
+          "end": 5.24
+        },
+        {
+          "w": "cách",
+          "start": 5.24,
+          "end": 5.421
+        },
+        {
+          "w": "để",
+          "start": 5.421,
+          "end": 5.601
+        },
+        {
+          "w": "rút",
+          "start": 5.601,
+          "end": 5.781
+        },
+        {
+          "w": "lui",
+          "start": 5.781,
+          "end": 5.961
+        },
+        {
+          "w": "khỏi",
+          "start": 5.961,
+          "end": 6.141
+        },
+        {
+          "w": "nước",
+          "start": 6.141,
+          "end": 6.321
+        },
+        {
+          "w": "chiếu",
+          "start": 6.321,
+          "end": 6.502
+        },
+        {
+          "w": "này.",
+          "start": 6.502,
+          "end": 6.682
+        }
+      ]
+    },
+    {
+      "beat": "hook",
+      "text": "Nhưng cả hai cách đều dẫn thẳng tới chiếu hết ngay sau đó.",
+      "start": 8.4,
+      "end": 11.27,
+      "words": [
+        {
+          "w": "Nhưng",
+          "start": 8.5,
+          "end": 8.683
+        },
+        {
+          "w": "cả",
+          "start": 8.683,
+          "end": 8.866
+        },
+        {
+          "w": "hai",
+          "start": 8.866,
+          "end": 9.049
+        },
+        {
+          "w": "cách",
+          "start": 9.049,
+          "end": 9.232
+        },
+        {
+          "w": "đều",
+          "start": 9.232,
+          "end": 9.415
+        },
+        {
+          "w": "dẫn",
+          "start": 9.415,
+          "end": 9.598
+        },
+        {
+          "w": "thẳng",
+          "start": 9.598,
+          "end": 9.781
+        },
+        {
+          "w": "tới",
+          "start": 9.781,
+          "end": 9.964
+        },
+        {
+          "w": "chiếu",
+          "start": 9.964,
+          "end": 10.147
+        },
+        {
+          "w": "hết",
+          "start": 10.147,
+          "end": 10.33
+        },
+        {
+          "w": "ngay",
+          "start": 10.33,
+          "end": 10.513
+        },
+        {
+          "w": "sau",
+          "start": 10.513,
+          "end": 10.696
+        },
+        {
+          "w": "đó.",
+          "start": 10.696,
+          "end": 10.879
+        }
+      ]
+    },
+    {
+      "beat": "setup",
+      "text": "Quay lại một nước, để xem vì sao Hậu dám lao vào giữa.",
+      "start": 13.4,
+      "end": 16.35,
+      "words": [
+        {
+          "w": "Quay",
+          "start": 13.5,
+          "end": 13.683
+        },
+        {
+          "w": "lại",
+          "start": 13.683,
+          "end": 13.866
+        },
+        {
+          "w": "một",
+          "start": 13.866,
+          "end": 14.048
+        },
+        {
+          "w": "nước,",
+          "start": 14.048,
+          "end": 14.231
+        },
+        {
+          "w": "để",
+          "start": 14.314,
+          "end": 14.496
+        },
+        {
+          "w": "xem",
+          "start": 14.496,
+          "end": 14.679
+        },
+        {
+          "w": "vì",
+          "start": 14.679,
+          "end": 14.862
+        },
+        {
+          "w": "sao",
+          "start": 14.862,
+          "end": 15.045
+        },
+        {
+          "w": "Hậu",
+          "start": 15.045,
+          "end": 15.228
+        },
+        {
+          "w": "dám",
+          "start": 15.228,
+          "end": 15.41
+        },
+        {
+          "w": "lao",
+          "start": 15.41,
+          "end": 15.593
+        },
+        {
+          "w": "vào",
+          "start": 15.593,
+          "end": 15.776
+        },
+        {
+          "w": "giữa.",
+          "start": 15.776,
+          "end": 15.959
+        }
+      ]
+    },
+    {
+      "beat": "setup",
+      "text": "Xe trắng ở g4 đã sẵn sàng đổ xuống cột g.",
+      "start": 17.8,
+      "end": 20.43,
+      "words": [
+        {
+          "w": "Xe",
+          "start": 17.9,
+          "end": 18.079
+        },
+        {
+          "w": "trắng",
+          "start": 18.079,
+          "end": 18.257
+        },
+        {
+          "w": "ở",
+          "start": 18.257,
+          "end": 18.436
+        },
+        {
+          "w": "g4",
+          "start": 18.436,
+          "end": 18.793
+        },
+        {
+          "w": "đã",
+          "start": 18.793,
+          "end": 18.972
+        },
+        {
+          "w": "sẵn",
+          "start": 18.972,
+          "end": 19.15
+        },
+        {
+          "w": "sàng",
+          "start": 19.15,
+          "end": 19.329
+        },
+        {
+          "w": "đổ",
+          "start": 19.329,
+          "end": 19.508
+        },
+        {
+          "w": "xuống",
+          "start": 19.508,
+          "end": 19.686
+        },
+        {
+          "w": "cột",
+          "start": 19.686,
+          "end": 19.865
+        },
+        {
+          "w": "g.",
+          "start": 19.865,
+          "end": 20.044
+        }
+      ]
+    },
+    {
+      "beat": "quiz",
+      "text": "Trắng đi, chiếu hết trong hai nước, bạn thấy chưa nào?",
+      "start": 21.2,
+      "end": 23.83,
+      "words": [
+        {
+          "w": "Trắng",
+          "start": 21.3,
+          "end": 21.48
+        },
+        {
+          "w": "đi,",
+          "start": 21.48,
+          "end": 21.66
+        },
+        {
+          "w": "chiếu",
+          "start": 21.741,
+          "end": 21.921
+        },
+        {
+          "w": "hết",
+          "start": 21.921,
+          "end": 22.101
+        },
+        {
+          "w": "trong",
+          "start": 22.101,
+          "end": 22.281
+        },
+        {
+          "w": "hai",
+          "start": 22.281,
+          "end": 22.461
+        },
+        {
+          "w": "nước,",
+          "start": 22.461,
+          "end": 22.641
+        },
+        {
+          "w": "bạn",
+          "start": 22.722,
+          "end": 22.902
+        },
+        {
+          "w": "thấy",
+          "start": 22.902,
+          "end": 23.082
+        },
+        {
+          "w": "chưa",
+          "start": 23.082,
+          "end": 23.262
+        },
+        {
+          "w": "nào?",
+          "start": 23.262,
+          "end": 23.442
+        }
+      ]
+    },
+    {
+      "beat": "solve",
+      "text": "Hậu ăn f6, chiếu tướng. Không con nào bảo vệ được Hậu.",
+      "start": 27.4,
+      "end": 30.42,
+      "words": [
+        {
+          "w": "Hậu",
+          "start": 27.5,
+          "end": 27.675
+        },
+        {
+          "w": "ăn",
+          "start": 27.675,
+          "end": 27.85
+        },
+        {
+          "w": "f6,",
+          "start": 27.85,
+          "end": 28.2
+        },
+        {
+          "w": "chiếu",
+          "start": 28.279,
+          "end": 28.454
+        },
+        {
+          "w": "tướng.",
+          "start": 28.454,
+          "end": 28.629
+        },
+        {
+          "w": "Không",
+          "start": 28.822,
+          "end": 28.997
+        },
+        {
+          "w": "con",
+          "start": 28.997,
+          "end": 29.172
+        },
+        {
+          "w": "nào",
+          "start": 29.172,
+          "end": 29.347
+        },
+        {
+          "w": "bảo",
+          "start": 29.347,
+          "end": 29.522
+        },
+        {
+          "w": "vệ",
+          "start": 29.522,
+          "end": 29.697
+        },
+        {
+          "w": "được",
+          "start": 29.697,
+          "end": 29.872
+        },
+        {
+          "w": "Hậu.",
+          "start": 29.872,
+          "end": 30.047
+        }
+      ]
+    },
+    {
+      "beat": "solve",
+      "text": "Đen ăn lại bằng Xe — một trong hai cách để đỡ nước chiếu này.",
+      "start": 32.0,
+      "end": 35.04,
+      "words": [
+        {
+          "w": "Đen",
+          "start": 32.1,
+          "end": 32.259
+        },
+        {
+          "w": "ăn",
+          "start": 32.259,
+          "end": 32.419
+        },
+        {
+          "w": "lại",
+          "start": 32.419,
+          "end": 32.578
+        },
+        {
+          "w": "bằng",
+          "start": 32.578,
+          "end": 32.737
+        },
+        {
+          "w": "Xe",
+          "start": 32.737,
+          "end": 32.897
+        },
+        {
+          "w": "—",
+          "start": 32.897,
+          "end": 33.056
+        },
+        {
+          "w": "một",
+          "start": 33.231,
+          "end": 33.39
+        },
+        {
+          "w": "trong",
+          "start": 33.39,
+          "end": 33.55
+        },
+        {
+          "w": "hai",
+          "start": 33.55,
+          "end": 33.709
+        },
+        {
+          "w": "cách",
+          "start": 33.709,
+          "end": 33.868
+        },
+        {
+          "w": "để",
+          "start": 33.868,
+          "end": 34.028
+        },
+        {
+          "w": "đỡ",
+          "start": 34.028,
+          "end": 34.187
+        },
+        {
+          "w": "nước",
+          "start": 34.187,
+          "end": 34.346
+        },
+        {
+          "w": "chiếu",
+          "start": 34.346,
+          "end": 34.505
+        },
+        {
+          "w": "này.",
+          "start": 34.505,
+          "end": 34.665
+        }
+      ]
+    },
+    {
+      "beat": "solve",
+      "text": "Và Xe trắng đổ xuống g8. Chiếu hết.",
+      "start": 36.8,
+      "end": 39.11,
+      "words": [
+        {
+          "w": "Và",
+          "start": 36.9,
+          "end": 37.08
+        },
+        {
+          "w": "Xe",
+          "start": 37.08,
+          "end": 37.261
+        },
+        {
+          "w": "trắng",
+          "start": 37.261,
+          "end": 37.441
+        },
+        {
+          "w": "đổ",
+          "start": 37.441,
+          "end": 37.621
+        },
+        {
+          "w": "xuống",
+          "start": 37.621,
+          "end": 37.802
+        },
+        {
+          "w": "g8.",
+          "start": 37.802,
+          "end": 38.162
+        },
+        {
+          "w": "Chiếu",
+          "start": 38.361,
+          "end": 38.541
+        },
+        {
+          "w": "hết.",
+          "start": 38.541,
+          "end": 38.722
+        }
+      ]
+    },
+    {
+      "beat": "why",
+      "text": "Nếu Đen chọn cách kia, rút Xe về g7 để chặn đường.",
+      "start": 40.0,
+      "end": 43.03,
+      "words": [
+        {
+          "w": "Nếu",
+          "start": 40.1,
+          "end": 40.288
+        },
+        {
+          "w": "Đen",
+          "start": 40.288,
+          "end": 40.477
+        },
+        {
+          "w": "chọn",
+          "start": 40.477,
+          "end": 40.665
+        },
+        {
+          "w": "cách",
+          "start": 40.665,
+          "end": 40.853
+        },
+        {
+          "w": "kia,",
+          "start": 40.853,
+          "end": 41.042
+        },
+        {
+          "w": "rút",
+          "start": 41.126,
+          "end": 41.315
+        },
+        {
+          "w": "Xe",
+          "start": 41.315,
+          "end": 41.503
+        },
+        {
+          "w": "về",
+          "start": 41.503,
+          "end": 41.691
+        },
+        {
+          "w": "g7",
+          "start": 41.691,
+          "end": 42.068
+        },
+        {
+          "w": "để",
+          "start": 42.068,
+          "end": 42.256
+        },
+        {
+          "w": "chặn",
+          "start": 42.256,
+          "end": 42.445
+        },
+        {
+          "w": "đường.",
+          "start": 42.445,
+          "end": 42.633
+        }
+      ]
+    },
+    {
+      "beat": "why",
+      "text": "Thì Hậu trắng vẫn ăn thẳng con Xe đó. Chiếu hết y hệt.",
+      "start": 44.4,
+      "end": 47.75,
+      "words": [
+        {
+          "w": "Thì",
+          "start": 44.5,
+          "end": 44.701
+        },
+        {
+          "w": "Hậu",
+          "start": 44.701,
+          "end": 44.903
+        },
+        {
+          "w": "trắng",
+          "start": 44.903,
+          "end": 45.104
+        },
+        {
+          "w": "vẫn",
+          "start": 45.104,
+          "end": 45.305
+        },
+        {
+          "w": "ăn",
+          "start": 45.305,
+          "end": 45.507
+        },
+        {
+          "w": "thẳng",
+          "start": 45.507,
+          "end": 45.708
+        },
+        {
+          "w": "con",
+          "start": 45.708,
+          "end": 45.909
+        },
+        {
+          "w": "Xe",
+          "start": 45.909,
+          "end": 46.111
+        },
+        {
+          "w": "đó.",
+          "start": 46.111,
+          "end": 46.312
+        },
+        {
+          "w": "Chiếu",
+          "start": 46.533,
+          "end": 46.735
+        },
+        {
+          "w": "hết",
+          "start": 46.735,
+          "end": 46.936
+        },
+        {
+          "w": "y",
+          "start": 46.936,
+          "end": 47.137
+        },
+        {
+          "w": "hệt.",
+          "start": 47.137,
+          "end": 47.339
+        }
+      ]
+    },
+    {
+      "beat": "loop",
+      "text": "Không phải một nước thua. Cả hai nước đều thua.",
+      "start": 49.0,
+      "end": 51.39,
+      "words": [
+        {
+          "w": "Không",
+          "start": 49.1,
+          "end": 49.272
+        },
+        {
+          "w": "phải",
+          "start": 49.272,
+          "end": 49.444
+        },
+        {
+          "w": "một",
+          "start": 49.444,
+          "end": 49.616
+        },
+        {
+          "w": "nước",
+          "start": 49.616,
+          "end": 49.789
+        },
+        {
+          "w": "thua.",
+          "start": 49.789,
+          "end": 49.961
+        },
+        {
+          "w": "Cả",
+          "start": 50.15,
+          "end": 50.322
+        },
+        {
+          "w": "hai",
+          "start": 50.322,
+          "end": 50.494
+        },
+        {
+          "w": "nước",
+          "start": 50.494,
+          "end": 50.666
+        },
+        {
+          "w": "đều",
+          "start": 50.666,
+          "end": 50.839
+        },
+        {
+          "w": "thua.",
+          "start": 50.839,
+          "end": 51.011
+        }
+      ]
+    }
+  ],
+  "beats": [
+    {
+      "id": "hook",
+      "start": 0.0,
+      "end": 13.0,
+      "visual": "opens right after Qxf6+: the white queen sits deep in Black's camp giving check, tagged '??'. Title 'RÚT HAY BẮT / TRẮNG VẪN THẮNG'. Withhold which reply Black actually chose."
+    },
+    {
+      "id": "setup",
+      "start": 13.0,
+      "end": 20.9,
+      "visual": "hard cut back (reverse whoosh) to before Qxf6+; the g4 rook pulses gold with a dashed line down the g-file"
+    },
+    {
+      "id": "quiz",
+      "start": 20.9,
+      "end": 25.4,
+      "visual": "pause card + 4.6s countdown ring"
+    },
+    {
+      "id": "solve",
+      "start": 25.4,
+      "end": 39.8,
+      "visual": "Qxf6+ lands; Rxf6 (the reply actually played); Rg8# → CHIẾU HẾT stamp"
+    },
+    {
+      "id": "why",
+      "start": 39.8,
+      "end": 48.8,
+      "visual": "a small inset/ghost board shows the OTHER reply (Rg7) and its own mate (Qxg7#) — both verified by local Stockfish, not claimed"
+    },
+    {
+      "id": "loop",
+      "start": 48.8,
+      "end": 55.0,
+      "visual": "crossfade back to the hook composition; last frame ≈ frame 0"
+    }
+  ],
+  "board": {
+    "flip": false,
+    "startFen": "5r1k/p1r4p/b3pp1Q/2q5/3p2R1/1PP2P2/P4P1P/2K3R1",
+    "startTurn": "w",
+    "note": "Verified with python-chess + local Stockfish (2.0s/move). Black has TWO legal replies to Qxf6+ — Rxf6 (the line Lichess shows) and Rg7 — this is NOT a forced single reply, unlike short-13/14/15/17. Both were checked with a real engine: Rxf6 allows Rg8# and Rg7 allows Qxg7#, both mate-in-1. The honest hook is 'no escape exists', not 'only one legal move exists' — the two are different claims and this puzzle only supports the first.",
+    "alternativesVerified": [
+      {
+        "san": "Rxf6",
+        "reply": true,
+        "thenMate": "Rg8#"
+      },
+      {
+        "san": "Rg7",
+        "reply": true,
+        "thenMate": "Qxg7#"
+      }
+    ],
+    "movesGlobalSec": [
+      {
+        "from": "h6",
+        "to": "f6",
+        "at": 27.6,
+        "san": "Qxf6+",
+        "capture": true
+      },
+      {
+        "from": "f8",
+        "to": "f6",
+        "at": 32.2,
+        "san": "Rxf6",
+        "capture": true
+      },
+      {
+        "from": "g4",
+        "to": "g8",
+        "at": 37.0,
+        "san": "Rg8#"
+      }
+    ],
+    "altBranchVerified": {
+      "note": "The branch Black did NOT choose (Rg7 instead of Rxf6), shown on WhyBranch. Verified with python-chess: after Rg7, Qxg7# is legal and mate, and the queen moves from f6 (its post-Qxf6+ square) not h6.",
+      "startFen": "5r1k/p1r4p/b3pQ2/2q5/3p2R1/1PP2P2/P4P1P/2K3R1",
+      "startTurn": "b",
+      "movesGlobalSec": [
+        {
+          "from": "c7",
+          "to": "g7",
+          "san": "Rg7"
+        },
+        {
+          "from": "f6",
+          "to": "g7",
+          "san": "Qxg7#",
+          "capture": true
+        }
+      ]
+    }
+  }
+}

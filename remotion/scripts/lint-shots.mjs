@@ -31,25 +31,76 @@ function components(src) {
   }));
 }
 
+// A JSX attribute's `{...}` may hold a literal, a named constant, or a seconds->frames
+// helper call (`F(8.6)`, common in this codebase as `const F = (s) => Math.round(s*30)`).
+// Resolve all three; anything else (a real expression) is left UNRESOLVED (null) so it
+// is excluded from comparison rather than defaulting to 0/Infinity and manufacturing a
+// false collision — short-10/11/12/8/9 all use the F() convention and none actually
+// overlap, but a naive digit-only read saw every one of them as "at=0, until=never".
+function fMultiplier(src) {
+  const m = src.match(/const\s+F\s*=\s*\([^)]*\)\s*=>\s*Math\.round\([^*]*\*\s*(\d+)\)/);
+  return m ? Number(m[1]) : 30; // every shot in this repo is 30fps; fall back to that
+}
+
+function resolveExpr(src, raw) {
+  if (raw === undefined) return null;
+  raw = raw.trim();
+  if (/^-?\d+$/.test(raw)) return Number(raw);
+  const call = raw.match(/^F\(([\d.]+)\)$/);
+  if (call) return Math.round(Number(call[1]) * fMultiplier(src));
+  if (/^[A-Za-z_]\w*$/.test(raw)) {
+    const m = src.match(new RegExp(`const\\s+${raw}\\s*=\\s*([^;]+);`));
+    return m ? resolveExpr(src, m[1]) : null;
+  }
+  return null;
+}
+
+// Pull `attr={...}` out of a JSX tag string as raw text (balanced-paren-free — good
+// enough for the simple literals/calls/identifiers these props actually hold).
+function attr(tag, name) {
+  const m = tag.match(new RegExp(`${name}=\\{([^}]+)\\}`));
+  return m ? m[1].trim() : undefined;
+}
+
 // --- rule 1: two timed overlays sharing one screen slot -----------------------
-// A component with `at` but no `until` never leaves. A second one at the same x/y
-// then draws silently ON TOP of the first instead of replacing it.
+// Two failure modes here, and this catches both: (1) a component with `at` but no
+// `until` never leaves, so a second one at the same slot draws silently on top; (2)
+// BOTH have `until`, but the numbers don't line up — the first one's `until` is later
+// than the second one's `at`, so there is a real time window where both render at once.
+// short-18 shipped exactly case 2: every Kicker had an `until`, but two windows
+// overlapped by design, not by omission — a boolean "has until" check would have
+// missed it. Kicker has no `x` (always centered full-width), so it keys on `y` alone
+// (defaulting to Kicker's own default of 180); StatChip/Stamp key on (x,y). Entries
+// whose `at`/`until` can't be resolved to a number are skipped, not guessed at.
 function slotCollisions(src) {
   const out = [];
   for (const { name, body } of components(src)) {
-    for (const tag of ['StatChip', 'Stamp']) {
+    for (const tag of ['StatChip', 'Stamp', 'Kicker']) {
       const uses = body.match(new RegExp(`<${tag}[^>]*?/>`, 'gs')) ?? [];
       const slots = new Map();
       for (const u of uses) {
-        const key = `${(u.match(/x=\{(-?\d+)\}/) ?? [, '?'])[1]},${(u.match(/y=\{(-?\d+)\}/) ?? [, '?'])[1]}`;
+        const yRaw = attr(u, 'y') ?? '180';
+        const y = resolveExpr(src, yRaw);
+        if (y === null) continue; // unresolvable position — do not guess a slot
+        const xRaw = attr(u, 'x');
+        const x = tag === 'Kicker' ? 'centered' : (xRaw === undefined ? null : resolveExpr(src, xRaw));
+        if (x === null) continue;
+        const at = resolveExpr(src, attr(u, 'at') ?? '0');
+        if (at === null) continue; // can't place it on the timeline — skip, don't assume at=0
+        const untilRaw = attr(u, 'until');
+        const until = untilRaw === undefined ? Infinity : resolveExpr(src, untilRaw);
+        if (until === null) continue; // has an until, just not one we can read — skip
+        const key = `${x},${y}`;
         if (!slots.has(key)) slots.set(key, []);
-        slots.get(key).push({ at: Number((u.match(/at=\{(-?\d+)\}/) ?? [, 0])[1]), until: u.includes('until=') });
+        slots.get(key).push({ at, until, label: (u.match(/(?:text|label)="([^"]{0,24})"/) ?? [, '?'])[1] });
       }
       for (const [key, entries] of slots) {
         if (entries.length < 2) continue;
         entries.sort((a, b) => a.at - b.at);
-        if (!entries.slice(0, -1).every((e) => e.until)) {
-          out.push(`${name}: ${entries.length} <${tag}> share slot (x,y)=(${key}) and an earlier one has no \`until\` — it will draw underneath, not disappear`);
+        for (let i = 0; i < entries.length - 1; i++) {
+          if (entries[i].until > entries[i + 1].at) {
+            out.push(`${name}: <${tag}> "${entries[i].label}" (until ${entries[i].until === Infinity ? 'never' : entries[i].until}) overlaps "${entries[i + 1].label}" (starts ${entries[i + 1].at}) at slot (${key})`);
+          }
         }
       }
     }
@@ -57,22 +108,13 @@ function slotCollisions(src) {
   return out;
 }
 
-// A Sequence's from/duration may be a named constant (`from={SHEET_FROM}`) rather than
-// a literal. Resolve simple top-level `const NAME = NUMBER;` bindings; anything else
-// (an expression) is left unresolved so it is excluded rather than mis-ranked.
-function resolveNum(src, token) {
-  if (/^\d+$/.test(token)) return Number(token);
-  const m = src.match(new RegExp(`const\\s+${token}\\s*=\\s*(\\d+)\\s*;`));
-  return m ? Number(m[1]) : null;
-}
-
 // Whichever <Sequence> mounts immediately before <LoopScene> is the one that must
 // dissolve into it — it is not always named "MainScene" (short-16's WhyScene is a
 // second board mounted after MainScene specifically to avoid reusing a stale one).
 // Pick the mount whose from+duration lands closest to (and at or before) loopFrom.
 function preLoopSequence(src, loopFrom) {
-  const mounts = [...src.matchAll(/from=\{([\w.]+)\}\s+durationInFrames=\{([\w.]+)\}[^>]*>\s*<(\w+)/g)]
-    .map((m) => ({ from: resolveNum(src, m[1]), dur: resolveNum(src, m[2]), name: m[3] }))
+  const mounts = [...src.matchAll(/<Sequence\s+from=\{([^}]+)\}\s+durationInFrames=\{([^}]+)\}[^>]*>\s*<(\w+)/g)]
+    .map((m) => ({ from: resolveExpr(src, m[1]), dur: resolveExpr(src, m[2]), name: m[3] }))
     .filter((m) => m.name !== 'LoopScene' && m.from !== null && m.dur !== null && m.from <= loopFrom);
   if (!mounts.length) return null;
   return mounts.reduce((best, m) => (m.from + m.dur > best.from + best.dur ? m : best));
@@ -83,10 +125,10 @@ function preLoopSequence(src, loopFrom) {
 // Fade out too slowly and both are readable at once (two layers of text); too
 // quickly and neither is opaque (the picture dips toward black).
 function crossfade(src) {
-  const loopFromM = src.match(/from=\{([\w.]+)\}[^>]*>\s*<LoopScene/);
+  const loopFromM = src.match(/<Sequence\s+from=\{([^}]+)\}[^>]*>\s*<LoopScene/);
   const loopIn = src.match(/LoopScene[\s\S]{0,400}?opacity:\s*prog\(frame,\s*0,\s*(\d+)\)/);
-  const loopFrom = loopFromM && resolveNum(src, loopFromM[1]);
-  if (loopFrom === null || !loopIn) return [];
+  const loopFrom = loopFromM && resolveExpr(src, loopFromM[1]);
+  if (loopFrom === null || loopFrom === undefined || !loopIn) return [];
   const pre = preLoopSequence(src, loopFrom);
   if (!pre) return [];
   const preComp = components(src).find((c) => c.name === pre.name);
@@ -117,9 +159,9 @@ function crossfade(src) {
 // still has there (kicker, stat chip) stays readable straight through the dissolve.
 const TOP_ZONE_MAX_Y = 470; // above the canvas — where BigTitle/Kicker/StatChip live
 function lingeringTopOverlays(src) {
-  const loopFromM = src.match(/from=\{([\w.]+)\}[^>]*>\s*<LoopScene/);
-  const loopFrom = loopFromM && resolveNum(src, loopFromM[1]);
-  if (loopFrom === null) return [];
+  const loopFromM = src.match(/<Sequence\s+from=\{([^}]+)\}[^>]*>\s*<LoopScene/);
+  const loopFrom = loopFromM && resolveExpr(src, loopFromM[1]);
+  if (loopFrom === null || loopFrom === undefined) return [];
   const pre = preLoopSequence(src, loopFrom);
   if (!pre) return [];
   const fadeStart = loopFrom - pre.from; // local frame the dissolve opens
@@ -127,12 +169,19 @@ function lingeringTopOverlays(src) {
   if (!comp) return [];
   const out = [];
   for (const u of comp.body.match(/<(?:Kicker|StatChip)[^>]*?\/>/gs) ?? []) {
-    const y = Number((u.match(/y=\{(-?\d+)\}/) ?? [, 180])[1]); // Kicker defaults to y=180
-    if (y > TOP_ZONE_MAX_Y) continue;
-    const until = u.match(/until=\{(\d+)\}/);
+    const y = resolveExpr(src, attr(u, 'y') ?? '180'); // Kicker defaults to y=180
+    if (y === null || y > TOP_ZONE_MAX_Y) continue;
+    const untilRaw = attr(u, 'until');
     const label = (u.match(/(?:text|label)="([^"]{0,28})"/) ?? [, '?'])[1];
-    if (!until || Number(until[1]) > fadeStart) {
-      out.push(`${pre.name}: top-zone overlay "${label}" ${until ? `lasts to ${until[1]}` : 'has no until'}, but the crossfade opens at local ${fadeStart} — it will read through the loop's title`);
+    if (untilRaw === undefined) {
+      // no until at all — this one really can never leave, always worth flagging
+      out.push(`${pre.name}: top-zone overlay "${label}" has no until, but the crossfade opens at local ${fadeStart} — it will read through the loop's title`);
+      continue;
+    }
+    const until = resolveExpr(src, untilRaw);
+    if (until === null) continue; // has an until, just not one this lint can read — skip
+    if (until > fadeStart) {
+      out.push(`${pre.name}: top-zone overlay "${label}" lasts to ${until}, but the crossfade opens at local ${fadeStart} — it will read through the loop's title`);
     }
   }
   return out;

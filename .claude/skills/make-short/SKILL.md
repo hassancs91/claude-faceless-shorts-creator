@@ -241,13 +241,55 @@ specifically because WHY was explaining moves NOT taken, on a board that had alr
 played past the real position — reusing the persistent board would have shown stale
 state. When WHY instead explains the position the board is ALREADY sitting in (the final
 mate, why it's mate), just keep highlighting on the same persistent `MainScene`; a second
-mount is unneeded ceremony. Check which case you're in before reaching for the pattern.
+mount is unneeded ceremony (short-17/19/21/22 all do this). Check which case you're in
+before reaching for the pattern.
+
+**A puzzle can have MORE than one legal reply to the key move — verify this explicitly,
+don't assume "forced."** Every earlier chess short had a single forced reply; short-18's
+`Qxf6+` did not (Black had `Rxf6` or `Rg7`, both real). The script's first draft claimed
+"the only way to block the check" anyway — copying the phrasing from puzzles where it
+happened to be true — and it was false here. `len(list(board.legal_moves))` after the
+key move tells you which case you're in before you write a single word of narration.
+
+**If a WHY beat needs to show a second branch (a reply that wasn't played, verified
+with `--engine` like short-18's `moment.json.alternatives`), give it its OWN scene with
+a fresh full-size board — never an inset overlaid on the still-mounted main board.**
+short-18's first cut drew a small second board on top of the main one before it had
+unmounted, producing a visual mess, and separately mistyped BOTH of that branch's
+squares from memory (`f8` instead of `c7` for which rook moves; `h6` instead of `f6`
+for where the queen already stood) — the exact short-16 bug class, just living in a
+place `check_beats.py` didn't look. It now recursively finds every `movesGlobalSec`
+block anywhere in `beats.json`, not only the primary `board`, and replays each one for
+legality — so record a secondary branch there too, even though it has no sidecar line
+or fixed TSX array name to cross-check against; legality alone catches wrong squares.
+
+**A "what if" WHY beat that needs no piece to actually move (a pin, an illegal capture)
+should be drawn as an `Arrow`/highlight annotation only — never as a `BoardMove`.**
+short-20's WHY explains "if the bishop captured here" without ever really capturing;
+rendering that as an arrow + a "phạm luật" tag sidesteps the wrong-square risk entirely,
+because there is no square pair for anyone to mistype in the first place.
+
+**An annotation that references an earlier moment must point at a square that still
+means something in the CURRENT frame, not the square valid when that moment happened.**
+short-22's first WHY arrow pointed from the queen to h8 (accurate for the instant
+`Nf5+` was played) but by the time WHY renders, the king has already moved to g8 —
+so the arrow read as pointing at nothing. Point it at whatever stays meaningful: here,
+the square the knight vacated (h6), not the king's old destination.
 
 `lint-shots.mjs` encodes the transition bugs that shipped in short-1 and short-13 unnoticed:
-two overlays sharing an x/y slot where the earlier one has no `until`; a main-scene fade
-window that doesn't match the loop's fade-in; a `<Sequence>` that unmounts mid-crossfade; and
-top-zone overlays still up when the dissolve opens. It exits 1, so it can gate a batch render.
-Add a rule to it whenever a new defect class turns up — that is cheaper than remembering.
+two overlays sharing an x/y slot where the earlier one has no `until` OR where both have
+one but the windows still overlap numerically (short-18's two Kickers both had `until`,
+just pointed at times that overlapped — a boolean "has until" check missed it, so the rule
+now compares the actual numbers); a main-scene fade window that doesn't match the loop's
+fade-in; a `<Sequence>` that unmounts mid-crossfade; and top-zone overlays still up when the
+dissolve opens. It resolves `at`/`until`/`from`/`durationInFrames` values that are named
+constants or a `F(seconds)` helper (`const F = (s) => Math.round(s*30)`), not just literal
+numbers — a first pass at the overlap rule defaulted anything non-numeric to 0/never and
+manufactured false collisions across five older shots that were actually fine; unresolvable
+expressions are excluded from comparison rather than guessed at. It exits 1, so it can gate
+a batch render. Add a rule to it whenever a new defect class turns up — cheaper than
+remembering, and running it against shots you didn't just touch keeps finding real bugs
+(it caught two live ones, short-9 and short-15, that had shipped silently for weeks).
 READ every PNG (phone scale). Checklist: frame 0 composed & thumbnail-grade · every reveal
 synced to its beat · nothing covering the payoff element · kickers swap with the narration ·
 captions clear of UI zones · loop frame ≈ frame 0.
