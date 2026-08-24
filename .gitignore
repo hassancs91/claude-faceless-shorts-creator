@@ -11,8 +11,8 @@ venv/
 # heavy regenerable per-short artifacts:
 # voice/ = cached ElevenLabs TTS lines, output/ = rendered videos.
 # Both are rebuilt by the pipeline; finals are linked from the README instead.
-shorts/*/voice/
-shorts/*/output/
+shorts/**/voice/
+shorts/**/output/
 ai-shorts/*/voice/
 ai-shorts/*/output/
 vox-shorts/*/voice/
@@ -23,5 +23,14 @@ vox-shorts/*/output/
 ai-shorts/*/shots/*.mp4
 ai-shorts/*/bakeoff/*.mp4
 
+# downloaded source datasets — huge and re-fetchable (Lichess puzzle db is ~300MB).
+# tools/pick_puzzle.py prints the curl command when it is missing.
+data/
+
+# the Stockfish binary — ~110MB, re-downloadable, never commit an engine executable.
+# tools/pick_moment.py prints the download command when it is missing.
+tools/bin/
+
 # local editor config
 .vscode/
+.claude/settings.local.json

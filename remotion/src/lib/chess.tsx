@@ -55,6 +55,9 @@ export type BoardMove = {
   at: number; // local frame the slide starts
   dur?: number; // slide length in frames (default 14)
   restore?: { sq: Sq; code: Piece }; // fade a piece back in (for rewinds / un-captures)
+  // What the mover BECOMES on arrival. Without this a promotion renders as a pawn that
+  // walked onto the last rank, which silently guts any underpromotion puzzle.
+  promote?: Piece;
 };
 
 export type Highlight = { sq: Sq; color: string; at?: number; until?: number };
@@ -79,7 +82,8 @@ export const boardAtFrame = (start: BoardMap, moves: BoardMove[], frame: number,
     const victim = state.get(m.to);
     if (t >= 1) {
       state.delete(m.from);
-      state.set(m.to, mover); // victim (if any) is overwritten = captured
+      // the promoted piece needs a NEW key too, or React keeps showing the pawn's <Img>
+      state.set(m.to, m.promote ? { code: m.promote, key: `${m.promote}@${m.to}:${m.at}` } : mover);
       if (m.restore) state.set(m.restore.sq, { code: m.restore.code, key: `r@${m.restore.sq}:${m.at}` });
     } else {
       const e = SLIDE(t);
@@ -107,6 +111,74 @@ export const boardAtFrame = (start: BoardMap, moves: BoardMove[], frame: number,
   const statics: Sprite[] = [];
   state.forEach(({ code, key }, sq) => statics.push({ ...sqRC(sq, flip), code, opacity: 1, lift: 0, key }));
   return [...statics, ...extras, ...flights];
+};
+
+// =============================================================================
+// EVAL BAR — the payoff of the broadcast track. Elite players resign rather than
+// get mated, so a real-game short has no CHECKMATE stamp to land on; the engine
+// number swinging is the punchline instead.
+// =============================================================================
+// Centipawns squashed to a 0..1 white-share. Linear would make +9 and +90 look
+// identical; tanh keeps the interesting 0..±400 range readable and still moves
+// visibly out at ±1000.
+const evalShare = (cp: number) => 0.5 + 0.5 * Math.tanh(cp / 400);
+
+export const formatEval = (cp: number) => `${cp >= 0 ? '+' : '−'}${Math.abs(cp / 100).toFixed(2)}`;
+
+export const EvalBar: React.FC<{
+  x: number;
+  y: number;
+  w: number;
+  h?: number;
+  /** keyframes in LOCAL frames; the bar eases between consecutive entries */
+  steps: { at: number; cp: number }[];
+  accent?: string;
+}> = ({ x, y, w, h = 34, steps, accent = '#f5d76e' }) => {
+  const frame = useCurrentFrame();
+  const sorted = [...steps].sort((a, b) => a.at - b.at);
+  let cp = sorted[0]?.cp ?? 0;
+  for (let i = 0; i < sorted.length - 1; i++) {
+    const a = sorted[i];
+    const b = sorted[i + 1];
+    if (frame >= b.at) cp = b.cp;
+    else if (frame > a.at) {
+      cp = a.cp + (b.cp - a.cp) * EASE_OUT(prog(frame, a.at, b.at));
+      break;
+    }
+  }
+  const share = evalShare(cp);
+  const label = formatEval(cp);
+  const whiteAhead = cp >= 0;
+  return (
+    <div style={{ position: 'absolute', left: x, top: y, width: w, height: h }}>
+      <div style={{ position: 'absolute', inset: 0, background: '#1b1f27', borderRadius: h / 2, overflow: 'hidden' }}>
+        <div style={{ position: 'absolute', left: 0, top: 0, bottom: 0, width: `${share * 100}%`, background: '#e9e4da' }} />
+      </div>
+      {/* the centre line: how far the bar has travelled FROM equal is the whole story */}
+      <div style={{ position: 'absolute', left: w / 2 - 1, top: -4, width: 2, height: h + 8, background: 'rgba(255,255,255,0.35)' }} />
+      <div
+        style={{
+          position: 'absolute',
+          // sit in whichever half is actually filled: white's is on the left, black's on
+          // the right. Getting this backwards straddles the boundary and half the number
+          // disappears into the fill it matches.
+          left: whiteAhead ? 14 : undefined,
+          right: whiteAhead ? undefined : 14,
+          top: 0,
+          height: h,
+          display: 'flex',
+          alignItems: 'center',
+          fontFamily: FONT_MONO,
+          fontWeight: 700,
+          fontSize: h * 0.66,
+          letterSpacing: 1,
+          color: whiteAhead ? '#0f1216' : accent,
+        }}
+      >
+        {label}
+      </div>
+    </div>
+  );
 };
 
 export type BoardTheme = { light: string; dark: string; frame: string; label: string };

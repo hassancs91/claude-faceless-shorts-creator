@@ -1,0 +1,28 @@
+{
+  "master": "remotion/out/Short19Anastasia-voiced.mp4",
+  "master_fps": 30,
+  "catalog": "media/library/sfx/catalog.json",
+  "note": "100% library-first. Anastasia's mate is a QUIET setup (the knight has been sitting on e7 controlling g6/g8 for a while) with a LOUD finish, so the mix should keep the setup arrows understated and let the Rxh7+/Qh4# pair carry all the weight.",
+  "render": {
+    "preview": "remotion/out/Short19Anastasia-voiced.mp4",
+    "out": "shorts/short-1-chess/short-19-anastasia/output/short-19-sfx.mp4",
+    "end_s": 55,
+    "duck": true
+  },
+  "events": [
+    { "at_s": 0.30,  "sfx_id": "impact-deep-soft",    "gain_db": -9,  "shot": "HookScene", "cue": "hook composition lands (f0-28)" },
+    { "at_s": 13.60, "sfx_id": "whoosh-reverse",      "gain_db": -6,  "shot": "cut",       "cue": "hard cut back to before Rxh7+ (f408)" },
+    { "at_s": 18.20, "sfx_id": "whoosh-soft",         "gain_db": -12, "optional": true, "shot": "MainScene", "cue": "the e7 knight's two coverage arrows draw (local f126/138)" },
+    { "at_s": 22.60, "sfx_id": "ui-click-soft",       "gain_db": -9,  "shot": "MainScene", "cue": "pause card enters (local f357)" },
+    { "at_s": 22.85, "sfx_id": "clock-tick-soft",     "gain_db": -11, "optional": true, "shot": "MainScene", "cue": "countdown ring, ~3s" },
+    { "at_s": 29.20, "sfx_id": "chess-piece-capture", "gain_db": -6,  "shot": "MainScene", "cue": "Rxh7+ lands — the sacrifice (local f456+14)" },
+    { "at_s": 29.25, "sfx_id": "pop-reveal",          "gain_db": -8,  "shot": "MainScene", "cue": "Rxh7+!! tag pops (local f462)" },
+    { "at_s": 33.60, "sfx_id": "chess-piece-capture", "gain_db": -6,  "shot": "MainScene", "cue": "Kxh7 — the only legal reply (local f588+12)" },
+    { "at_s": 38.20, "sfx_id": "chess-piece-thock",   "gain_db": -5,  "shot": "MainScene", "cue": "Qh4# lands (local f726+14)", "note": "HERO layer a: down the open h-file" },
+    { "at_s": 38.25, "sfx_id": "trap-snap",           "gain_db": -7,  "shot": "MainScene", "cue": "checkmate closes", "note": "HERO layer b" },
+    { "at_s": 38.60, "sfx_id": "impact-deep-soft",    "gain_db": -6,  "shot": "MainScene", "cue": "CHIẾU HẾT stamp slams (local f740)" },
+    { "at_s": 38.64, "sfx_id": "stamp-hit",           "gain_db": -8,  "shot": "MainScene", "cue": "stamp transient" },
+    { "at_s": 42.60, "sfx_id": "pop-reveal",          "gain_db": -9,  "optional": true, "shot": "MainScene", "cue": "the knight's coverage re-highlights green (local f870/882)" },
+    { "at_s": 52.00, "sfx_id": "whoosh-soft",         "gain_db": -9,  "optional": true, "shot": "LoopScene", "cue": "crossfade back to the hook composition (f1560)" }
+  ]
+}

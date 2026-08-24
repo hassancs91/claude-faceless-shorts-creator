@@ -1,0 +1,142 @@
+{
+  "master": "remotion/out/Short17Boden-voiced.mp4",
+  "master_fps": 30,
+  "catalog": "media/library/sfx/catalog.json",
+  "note": "100% library-first. The hero moment is the DEFLECTION: bxc3 (the pawn leaving a3) and Bxa3# are two separate hits half a second apart, and the mix should let the gap between them breathe — that gap IS the mechanism the video explains.",
+  "render": {
+    "preview": "remotion/out/Short17Boden-voiced.mp4",
+    "out": "shorts/short-1-chess/short-17-boden/output/short-17-sfx.mp4",
+    "end_s": 58,
+    "duck": true
+  },
+  "events": [
+    {
+      "at_s": 0.3,
+      "sfx_id": "impact-deep-soft",
+      "gain_db": -9,
+      "shot": "HookScene",
+      "cue": "hook composition lands (f0-28)"
+    },
+    {
+      "at_s": 10.6,
+      "sfx_id": "pop-reveal",
+      "gain_db": -10,
+      "optional": true,
+      "shot": "MainScene",
+      "cue": "b2 highlights gold — 'canh giữ đúng ô a3' (local f138)"
+    },
+    {
+      "at_s": 13.6,
+      "sfx_id": "whoosh-reverse",
+      "gain_db": -6,
+      "shot": "cut",
+      "cue": "hard cut back in time to the position before Qc3+ (f408)"
+    },
+    {
+      "at_s": 15.2,
+      "sfx_id": "ui-click-soft",
+      "gain_db": -9,
+      "shot": "MainScene",
+      "cue": "pause card enters (local f456)"
+    },
+    {
+      "at_s": 15.45,
+      "sfx_id": "clock-tick-soft",
+      "gain_db": -11,
+      "optional": true,
+      "shot": "MainScene",
+      "cue": "countdown ring, ~3s"
+    },
+    {
+      "at_s": 22.0,
+      "sfx_id": "whoosh-soft",
+      "gain_db": -11,
+      "optional": true,
+      "shot": "MainScene",
+      "cue": "a3 highlights + the d6→a3 dashed arrow draws (local f252)"
+    },
+    {
+      "at_s": 32.2,
+      "sfx_id": "chess-piece-thock",
+      "gain_db": -6,
+      "shot": "MainScene",
+      "cue": "Qc3+ lands — sacrificed with no defender (local f558+14)"
+    },
+    {
+      "at_s": 32.25,
+      "sfx_id": "pop-reveal",
+      "gain_db": -8,
+      "shot": "MainScene",
+      "cue": "Qc3+!! tag pops (local f564)"
+    },
+    {
+      "at_s": 37.0,
+      "sfx_id": "chess-piece-capture",
+      "gain_db": -6,
+      "shot": "MainScene",
+      "cue": "bxc3 — forced, and it abandons a3 (local f702+12)",
+      "note": "HERO layer a: the deflection lands"
+    },
+    {
+      "at_s": 37.3,
+      "sfx_id": "ui-toggle-on",
+      "gain_db": -10,
+      "shot": "MainScene",
+      "cue": "a3 flips from guarded to empty",
+      "note": "HERO layer b: the switch flipping IS the mechanism — a3 just became safe"
+    },
+    {
+      "at_s": 41.0,
+      "sfx_id": "chess-piece-thock",
+      "gain_db": -5,
+      "shot": "MainScene",
+      "cue": "Bxa3# lands (local f822+14)",
+      "note": "HERO layer c: the payoff, half a beat after the deflection"
+    },
+    {
+      "at_s": 41.05,
+      "sfx_id": "trap-snap",
+      "gain_db": -7,
+      "shot": "MainScene",
+      "cue": "checkmate closes"
+    },
+    {
+      "at_s": 41.4,
+      "sfx_id": "impact-deep-soft",
+      "gain_db": -6,
+      "shot": "MainScene",
+      "cue": "CHIẾU HẾT stamp slams (local f840)"
+    },
+    {
+      "at_s": 41.44,
+      "sfx_id": "stamp-hit",
+      "gain_db": -8,
+      "shot": "MainScene",
+      "cue": "stamp transient"
+    },
+    {
+      "at_s": 45.4,
+      "sfx_id": "whoosh-soft",
+      "gain_db": -10,
+      "optional": true,
+      "shot": "MainScene",
+      "cue": "the two bishop diagonals draw (local f954-978)"
+    },
+    {
+      "at_s": 49.2,
+      "sfx_id": "pop-reveal",
+      "gain_db": -9,
+      "optional": true,
+      "shot": "MainScene",
+      "cue": "the king's own blockers (Nd2/Rd1/Rf1) highlight red (local f1068-1092)"
+    },
+    {
+      "at_s": 55.3,
+      "sfx_id": "whoosh-soft",
+      "gain_db": -9,
+      "optional": true,
+      "shot": "LoopScene",
+      "cue": "crossfade back to the hook composition (f1680)"
+    }
+  ]
+}

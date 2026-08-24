@@ -1,0 +1,803 @@
+{
+ "picks": [
+  {
+   "puzzleId": "ZrgCo",
+   "primaryTheme": "underPromotion",
+   "tier": "A",
+   "rating": 1353,
+   "popularity": 93,
+   "plays": 231543,
+   "themes": [
+    "advancedPawn",
+    "endgame",
+    "master",
+    "mate",
+    "mateIn2",
+    "promotion",
+    "short",
+    "underPromotion"
+   ],
+   "row": {
+    "PuzzleId": "ZrgCo",
+    "FEN": "8/p3P2R/1p1k4/2p2K1p/2P4r/1P6/P6p/8 b - - 0 52",
+    "Moves": "h2h1q e7e8n d6c6 h7c7",
+    "Rating": "1353",
+    "RatingDeviation": "75",
+    "Popularity": "93",
+    "NbPlays": "231543",
+    "Themes": "advancedPawn endgame master mate mateIn2 promotion short underPromotion",
+    "GameUrl": "https://lichess.org/wOOnQcXR/black#104",
+    "OpeningTags": ""
+   }
+  },
+  {
+   "puzzleId": "SUGCV",
+   "primaryTheme": "bodenMate",
+   "tier": "A",
+   "rating": 1791,
+   "popularity": 93,
+   "plays": 220637,
+   "themes": [
+    "bodenMate",
+    "deflection",
+    "mate",
+    "mateIn2",
+    "middlegame",
+    "queensideAttack",
+    "sacrifice",
+    "short"
+   ],
+   "row": {
+    "PuzzleId": "SUGCV",
+    "FEN": "2kr3r/p1p2ppp/1p1bp3/qB6/2PPb1P1/P3PN1P/1P2Q3/2KR1R2 w - - 1 21",
+    "Moves": "f3d2 a5c3 b2c3 d6a3",
+    "Rating": "1791",
+    "RatingDeviation": "86",
+    "Popularity": "93",
+    "NbPlays": "220637",
+    "Themes": "bodenMate deflection mate mateIn2 middlegame queensideAttack sacrifice short",
+    "GameUrl": "https://lichess.org/fGHjTUQ4#41",
+    "OpeningTags": ""
+   }
+  },
+  {
+   "puzzleId": "X2V7x",
+   "primaryTheme": "sacrifice",
+   "tier": "A",
+   "rating": 2025,
+   "popularity": 92,
+   "plays": 221496,
+   "themes": [
+    "kingsideAttack",
+    "mate",
+    "mateIn2",
+    "middlegame",
+    "sacrifice",
+    "short"
+   ],
+   "row": {
+    "PuzzleId": "X2V7x",
+    "FEN": "5r1k/p1r1q2p/b3pp1Q/2N5/3p2R1/1PP2P2/P4P1P/2K3R1 b - - 0 25",
+    "Moves": "e7c5 h6f6 f8f6 g4g8",
+    "Rating": "2025",
+    "RatingDeviation": "90",
+    "Popularity": "92",
+    "NbPlays": "221496",
+    "Themes": "kingsideAttack mate mateIn2 middlegame sacrifice short",
+    "GameUrl": "https://lichess.org/ZHgO4gs5/black#50",
+    "OpeningTags": ""
+   }
+  },
+  {
+   "puzzleId": "FvFUn",
+   "primaryTheme": "anastasiaMate",
+   "tier": "A",
+   "rating": 1662,
+   "popularity": 92,
+   "plays": 217068,
+   "themes": [
+    "anastasiaMate",
+    "attraction",
+    "kingsideAttack",
+    "master",
+    "mate",
+    "mateIn2",
+    "middlegame",
+    "pin",
+    "sacrifice",
+    "short"
+   ],
+   "row": {
+    "PuzzleId": "FvFUn",
+    "FEN": "r6k/2n1N1rp/3p1Qp1/qp1P4/4P3/p4PP1/p1P5/2K4R b - - 1 33",
+    "Moves": "a8e8 h1h7 h8h7 f6h4",
+    "Rating": "1662",
+    "RatingDeviation": "84",
+    "Popularity": "92",
+    "NbPlays": "217068",
+    "Themes": "anastasiaMate attraction kingsideAttack master mate mateIn2 middlegame pin sacrifice short",
+    "GameUrl": "https://lichess.org/aib8g54m/black#66",
+    "OpeningTags": ""
+   }
+  },
+  {
+   "puzzleId": "ajIW3",
+   "primaryTheme": "mateIn2",
+   "tier": "A",
+   "rating": 1810,
+   "popularity": 91,
+   "plays": 236472,
+   "themes": [
+    "mate",
+    "mateIn2",
+    "middlegame",
+    "pin",
+    "short"
+   ],
+   "row": {
+    "PuzzleId": "ajIW3",
+    "FEN": "3r4/p5pk/2Q4p/1p1n4/4q3/1R2B3/2P1KPPP/4R3 w - - 2 30",
+    "Moves": "c6b5 d5f4 e2f1 e4g2",
+    "Rating": "1810",
+    "RatingDeviation": "89",
+    "Popularity": "91",
+    "NbPlays": "236472",
+    "Themes": "mate mateIn2 middlegame pin short",
+    "GameUrl": "https://lichess.org/bZaFc74H#59",
+    "OpeningTags": ""
+   }
+  },
+  {
+   "puzzleId": "8YdqI",
+   "primaryTheme": "attraction",
+   "tier": "A",
+   "rating": 1903,
+   "popularity": 91,
+   "plays": 229478,
+   "themes": [
+    "attraction",
+    "endgame",
+    "mate",
+    "mateIn2",
+    "rookEndgame",
+    "sacrifice",
+    "short"
+   ],
+   "row": {
+    "PuzzleId": "8YdqI",
+    "FEN": "5r2/8/1R6/3RP3/4P2r/4k3/6P1/6K1 w - - 0 38",
+    "Moves": "b6b4 f8f1 g1f1 h4h1",
+    "Rating": "1903",
+    "RatingDeviation": "87",
+    "Popularity": "91",
+    "NbPlays": "229478",
+    "Themes": "attraction endgame mate mateIn2 rookEndgame sacrifice short",
+    "GameUrl": "https://lichess.org/oStVpbpk#75",
+    "OpeningTags": ""
+   }
+  },
+  {
+   "puzzleId": "J2bRF",
+   "primaryTheme": "discoveredAttack",
+   "tier": "A",
+   "rating": 2159,
+   "popularity": 93,
+   "plays": 149782,
+   "themes": [
+    "discoveredAttack",
+    "discoveredCheck",
+    "kingsideAttack",
+    "mate",
+    "mateIn2",
+    "middlegame",
+    "short"
+   ],
+   "row": {
+    "PuzzleId": "J2bRF",
+    "FEN": "5rk1/1p1n2p1/p3p2N/3pP2Q/8/6P1/PP3qPP/2r2R1K b - - 0 23",
+    "Moves": "g8h8 h6f5 h8g8 f5e7",
+    "Rating": "2159",
+    "RatingDeviation": "74",
+    "Popularity": "93",
+    "NbPlays": "149782",
+    "Themes": "discoveredAttack discoveredCheck kingsideAttack mate mateIn2 middlegame short",
+    "GameUrl": "https://lichess.org/fVEPIOxE/black#46",
+    "OpeningTags": ""
+   }
+  },
+  {
+   "puzzleId": "aHVFo",
+   "primaryTheme": "fork",
+   "tier": "A",
+   "rating": 1794,
+   "popularity": 90,
+   "plays": 221347,
+   "themes": [
+    "endgame",
+    "fork",
+    "mate",
+    "mateIn2",
+    "short"
+   ],
+   "row": {
+    "PuzzleId": "aHVFo",
+    "FEN": "1r3Bk1/3P2pp/p3pq2/8/3PKp2/2PQ1P2/P6P/R6R w - - 1 27",
+    "Moves": "d4d5 f6f5 e4d4 f5d5",
+    "Rating": "1794",
+    "RatingDeviation": "84",
+    "Popularity": "90",
+    "NbPlays": "221347",
+    "Themes": "endgame fork mate mateIn2 short",
+    "GameUrl": "https://lichess.org/hPx6u9F9#53",
+    "OpeningTags": ""
+   }
+  },
+  {
+   "puzzleId": "sqqFI",
+   "primaryTheme": "doubleBishopMate",
+   "tier": "A",
+   "rating": 1930,
+   "popularity": 92,
+   "plays": 166559,
+   "themes": [
+    "doubleBishopMate",
+    "kingsideAttack",
+    "mate",
+    "mateIn2",
+    "middlegame",
+    "sacrifice",
+    "short",
+    "xRayAttack"
+   ],
+   "row": {
+    "PuzzleId": "sqqFI",
+    "FEN": "r4rk1/pbp3p1/1p2p1Q1/2b5/4nP2/2Pq2P1/PP4BP/R1B1R2K w - - 0 18",
+    "Moves": "g2e4 d3f3 e4f3 b7f3",
+    "Rating": "1930",
+    "RatingDeviation": "87",
+    "Popularity": "92",
+    "NbPlays": "166559",
+    "Themes": "doubleBishopMate kingsideAttack mate mateIn2 middlegame sacrifice short xRayAttack",
+    "GameUrl": "https://lichess.org/qhGK7OEd#35",
+    "OpeningTags": "Zukertort_Opening Zukertort_Opening_Queenside_Fianchetto_Variation"
+   }
+  },
+  {
+   "puzzleId": "ZXMo2",
+   "primaryTheme": "clearance",
+   "tier": "A",
+   "rating": 1877,
+   "popularity": 93,
+   "plays": 145565,
+   "themes": [
+    "clearance",
+    "mate",
+    "mateIn2",
+    "opening",
+    "sacrifice",
+    "short"
+   ],
+   "row": {
+    "PuzzleId": "ZXMo2",
+    "FEN": "r1b3nr/ppp1q1pp/2np1k2/4PPN1/8/6Q1/P5PP/bNB2R1K b - - 0 16",
+    "Moves": "a1e5 g5h7 h8h7 g3g6",
+    "Rating": "1877",
+    "RatingDeviation": "79",
+    "Popularity": "93",
+    "NbPlays": "145565",
+    "Themes": "clearance mate mateIn2 opening sacrifice short",
+    "GameUrl": "https://lichess.org/qHg09A2v/black#32",
+    "OpeningTags": "Italian_Game Italian_Game_Evans_Gambit"
+   }
+  },
+  {
+   "puzzleId": "nS2jn",
+   "primaryTheme": "interference",
+   "tier": "A",
+   "rating": 2054,
+   "popularity": 91,
+   "plays": 185056,
+   "themes": [
+    "advantage",
+    "interference",
+    "opening",
+    "short"
+   ],
+   "row": {
+    "PuzzleId": "nS2jn",
+    "FEN": "rnb1k1nr/pp3ppp/4p3/2bp4/8/2P2NB1/Pq1NPPPP/R2QKB1R b KQkq - 1 7",
+    "Moves": "b2c3 g3e5 c3a3 e5g7",
+    "Rating": "2054",
+    "RatingDeviation": "88",
+    "Popularity": "91",
+    "NbPlays": "185056",
+    "Themes": "advantage interference opening short",
+    "GameUrl": "https://lichess.org/FcRhhOF1/black#14",
+    "OpeningTags": "Benoni_Defense Benoni_Defense_Benoni_Gambit_Accepted"
+   }
+  },
+  {
+   "puzzleId": "428w4",
+   "primaryTheme": "hookMate",
+   "tier": "A",
+   "rating": 2095,
+   "popularity": 93,
+   "plays": 141489,
+   "themes": [
+    "deflection",
+    "endgame",
+    "epauletteMate",
+    "hookMate",
+    "mate",
+    "mateIn2",
+    "short"
+   ],
+   "row": {
+    "PuzzleId": "428w4",
+    "FEN": "1r1r3R/2q2pkR/4p1p1/p5N1/P2pPPP1/1p6/1P6/1K6 b - - 8 36",
+    "Moves": "g7f6 e4e5 c7e5 h7f7",
+    "Rating": "2095",
+    "RatingDeviation": "79",
+    "Popularity": "93",
+    "NbPlays": "141489",
+    "Themes": "deflection endgame epauletteMate hookMate mate mateIn2 short",
+    "GameUrl": "https://lichess.org/32cQ594A/black#72",
+    "OpeningTags": ""
+   }
+  },
+  {
+   "puzzleId": "WwKKM",
+   "primaryTheme": "dovetailMate",
+   "tier": "A",
+   "rating": 1946,
+   "popularity": 92,
+   "plays": 159621,
+   "themes": [
+    "attraction",
+    "dovetailMate",
+    "mate",
+    "mateIn2",
+    "middlegame",
+    "sacrifice",
+    "short"
+   ],
+   "row": {
+    "PuzzleId": "WwKKM",
+    "FEN": "3r1r2/4Bp1k/p3b3/7Q/7P/2p5/qPP2PP1/2K4R b - - 1 25",
+    "Moves": "h7g7 e7f6 g7f6 h5g5",
+    "Rating": "1946",
+    "RatingDeviation": "90",
+    "Popularity": "92",
+    "NbPlays": "159621",
+    "Themes": "attraction dovetailMate mate mateIn2 middlegame sacrifice short",
+    "GameUrl": "https://lichess.org/Baq3d2O7/black#50",
+    "OpeningTags": ""
+   }
+  },
+  {
+   "puzzleId": "FPfGr",
+   "primaryTheme": "anastasiaMate",
+   "tier": "A",
+   "rating": 2113,
+   "popularity": 93,
+   "plays": 139134,
+   "themes": [
+    "anastasiaMate",
+    "endgame",
+    "mate",
+    "mateIn2",
+    "pin",
+    "short"
+   ],
+   "row": {
+    "PuzzleId": "FPfGr",
+    "FEN": "Q4k2/3R1p1p/p3ppr1/1pN1b3/1P6/P5P1/2q2P2/6K1 b - - 3 36",
+    "Moves": "f8g7 c5e6 g7h6 a8h1",
+    "Rating": "2113",
+    "RatingDeviation": "83",
+    "Popularity": "93",
+    "NbPlays": "139134",
+    "Themes": "anastasiaMate endgame mate mateIn2 pin short",
+    "GameUrl": "https://lichess.org/aUXP0cJ2/black#72",
+    "OpeningTags": ""
+   }
+  },
+  {
+   "puzzleId": "39axN",
+   "primaryTheme": "deflection",
+   "tier": "A",
+   "rating": 1907,
+   "popularity": 91,
+   "plays": 179191,
+   "themes": [
+    "deflection",
+    "mate",
+    "mateIn2",
+    "middlegame",
+    "queensideAttack",
+    "sacrifice",
+    "short"
+   ],
+   "row": {
+    "PuzzleId": "39axN",
+    "FEN": "2rr2k1/4bppp/8/1p3bP1/p6P/P3BP2/BPP5/2KR3R w - - 2 24",
+    "Moves": "c2c3 c8c3 b2c3 e7a3",
+    "Rating": "1907",
+    "RatingDeviation": "85",
+    "Popularity": "91",
+    "NbPlays": "179191",
+    "Themes": "deflection mate mateIn2 middlegame queensideAttack sacrifice short",
+    "GameUrl": "https://lichess.org/zoLJmT4t#47",
+    "OpeningTags": ""
+   }
+  },
+  {
+   "puzzleId": "wvOKW",
+   "primaryTheme": "quietMove",
+   "tier": "A",
+   "rating": 2187,
+   "popularity": 91,
+   "plays": 179132,
+   "themes": [
+    "crushing",
+    "endgame",
+    "quietMove",
+    "short"
+   ],
+   "row": {
+    "PuzzleId": "wvOKW",
+    "FEN": "1R6/P1R2pk1/6p1/7p/4b3/7P/r5PK/8 w - - 5 63",
+    "Moves": "h2g3 g6g5 g3h2 a2g2",
+    "Rating": "2187",
+    "RatingDeviation": "63",
+    "Popularity": "91",
+    "NbPlays": "179132",
+    "Themes": "crushing endgame quietMove short",
+    "GameUrl": "https://lichess.org/3mhD9jiI#125",
+    "OpeningTags": ""
+   }
+  },
+  {
+   "puzzleId": "0ArJV",
+   "primaryTheme": "attraction",
+   "tier": "A",
+   "rating": 1755,
+   "popularity": 90,
+   "plays": 202732,
+   "themes": [
+    "attraction",
+    "mate",
+    "mateIn2",
+    "middlegame",
+    "sacrifice",
+    "short"
+   ],
+   "row": {
+    "PuzzleId": "0ArJV",
+    "FEN": "1r3k1r/p1b3p1/3qBn2/1p4B1/8/5Q2/PP3PP1/RN2R1K1 w - - 2 21",
+    "Moves": "g5f6 h8h1 g1h1 d6h2",
+    "Rating": "1755",
+    "RatingDeviation": "51",
+    "Popularity": "90",
+    "NbPlays": "202732",
+    "Themes": "attraction mate mateIn2 middlegame sacrifice short",
+    "GameUrl": "https://lichess.org/oXPTkGFx#41",
+    "OpeningTags": ""
+   }
+  },
+  {
+   "puzzleId": "hH9du",
+   "primaryTheme": "mateIn2",
+   "tier": "A",
+   "rating": 2166,
+   "popularity": 93,
+   "plays": 135653,
+   "themes": [
+    "endgame",
+    "mate",
+    "mateIn2",
+    "queenEndgame",
+    "short"
+   ],
+   "row": {
+    "PuzzleId": "hH9du",
+    "FEN": "3Q4/1kp1P2p/3p2p1/1P6/2K5/1P6/4q1PP/8 w - - 8 44",
+    "Moves": "c4d5 e2d3 d5e6 d3f5",
+    "Rating": "2166",
+    "RatingDeviation": "75",
+    "Popularity": "93",
+    "NbPlays": "135653",
+    "Themes": "endgame mate mateIn2 queenEndgame short",
+    "GameUrl": "https://lichess.org/7NqomtEN#87",
+    "OpeningTags": ""
+   }
+  },
+  {
+   "puzzleId": "VzRjx",
+   "primaryTheme": "sacrifice",
+   "tier": "A",
+   "rating": 2038,
+   "popularity": 91,
+   "plays": 174237,
+   "themes": [
+    "bishopEndgame",
+    "crushing",
+    "endgame",
+    "master",
+    "sacrifice",
+    "short"
+   ],
+   "row": {
+    "PuzzleId": "VzRjx",
+    "FEN": "8/p7/Pp2kp2/1Pp1b1p1/2P1PpP1/5K2/3B4/8 b - - 5 59",
+    "Moves": "e5d4 d2a5 b6a5 b5b6",
+    "Rating": "2038",
+    "RatingDeviation": "81",
+    "Popularity": "91",
+    "NbPlays": "174237",
+    "Themes": "bishopEndgame crushing endgame master sacrifice short",
+    "GameUrl": "https://lichess.org/1lzSbxMF/black#118",
+    "OpeningTags": ""
+   }
+  },
+  {
+   "puzzleId": "tRYJR",
+   "primaryTheme": "backRankMate",
+   "tier": "A",
+   "rating": 2173,
+   "popularity": 93,
+   "plays": 132731,
+   "themes": [
+    "backRankMate",
+    "endgame",
+    "mate",
+    "mateIn2",
+    "sacrifice",
+    "short"
+   ],
+   "row": {
+    "PuzzleId": "tRYJR",
+    "FEN": "7k/p5pp/1p6/8/3Pp3/1Q2Nq2/PP3rRP/7K w - - 2 34",
+    "Moves": "b3c3 f3g2 e3g2 f2f1",
+    "Rating": "2173",
+    "RatingDeviation": "81",
+    "Popularity": "93",
+    "NbPlays": "132731",
+    "Themes": "backRankMate endgame mate mateIn2 sacrifice short",
+    "GameUrl": "https://lichess.org/v8l4csj2#67",
+    "OpeningTags": ""
+   }
+  },
+  {
+   "puzzleId": "A4W0Y",
+   "primaryTheme": "dovetailMate",
+   "tier": "A",
+   "rating": 1953,
+   "popularity": 92,
+   "plays": 149446,
+   "themes": [
+    "dovetailMate",
+    "endgame",
+    "mate",
+    "mateIn2",
+    "short"
+   ],
+   "row": {
+    "PuzzleId": "A4W0Y",
+    "FEN": "6k1/6b1/4p3/pp1pP3/4q1KQ/1P4R1/P1P5/8 w - - 16 47",
+    "Moves": "g4h5 e4h7 h5g4 h7f5",
+    "Rating": "1953",
+    "RatingDeviation": "82",
+    "Popularity": "92",
+    "NbPlays": "149446",
+    "Themes": "dovetailMate endgame mate mateIn2 short",
+    "GameUrl": "https://lichess.org/0HKw2llR#93",
+    "OpeningTags": ""
+   }
+  },
+  {
+   "puzzleId": "iYTwX",
+   "primaryTheme": "bodenMate",
+   "tier": "A",
+   "rating": 1830,
+   "popularity": 91,
+   "plays": 168764,
+   "themes": [
+    "bodenMate",
+    "deflection",
+    "mate",
+    "mateIn2",
+    "middlegame",
+    "queensideAttack",
+    "sacrifice",
+    "short"
+   ],
+   "row": {
+    "PuzzleId": "iYTwX",
+    "FEN": "2kr2r1/pp1npq2/2p4b/3n4/Q2P4/2PB2B1/PP3PPP/R3R1K1 b - - 1 19",
+    "Moves": "a7a6 a4c6 b7c6 d3a6",
+    "Rating": "1830",
+    "RatingDeviation": "84",
+    "Popularity": "91",
+    "NbPlays": "168764",
+    "Themes": "bodenMate deflection mate mateIn2 middlegame queensideAttack sacrifice short",
+    "GameUrl": "https://lichess.org/ZfqNJRs1/black#38",
+    "OpeningTags": "Caro-Kann_Defense Caro-Kann_Defense_Classical_Variation"
+   }
+  },
+  {
+   "puzzleId": "Hz2cu",
+   "primaryTheme": "intermezzo",
+   "tier": "A",
+   "rating": 1845,
+   "popularity": 93,
+   "plays": 129238,
+   "themes": [
+    "discoveredAttack",
+    "discoveredCheck",
+    "intermezzo",
+    "kingsideAttack",
+    "mate",
+    "mateIn2",
+    "middlegame",
+    "short"
+   ],
+   "row": {
+    "PuzzleId": "Hz2cu",
+    "FEN": "r2q1rk1/2p1b3/p2p3Q/1p2ppN1/7P/Pb1P4/1P3PP1/R3K2R b KQ - 1 18",
+    "Moves": "e7g5 h6g6 g8h8 h4g5",
+    "Rating": "1845",
+    "RatingDeviation": "88",
+    "Popularity": "93",
+    "NbPlays": "129238",
+    "Themes": "discoveredAttack discoveredCheck intermezzo kingsideAttack mate mateIn2 middlegame short",
+    "GameUrl": "https://lichess.org/VsYJYOGp/black#36",
+    "OpeningTags": "Three_Knights_Opening Three_Knights_Opening_Other_variations"
+   }
+  },
+  {
+   "puzzleId": "JYlDu",
+   "primaryTheme": "pillsburysMate",
+   "tier": "A",
+   "rating": 1994,
+   "popularity": 92,
+   "plays": 146352,
+   "themes": [
+    "attraction",
+    "endgame",
+    "mate",
+    "mateIn2",
+    "pillsburysMate",
+    "sacrifice",
+    "short"
+   ],
+   "row": {
+    "PuzzleId": "JYlDu",
+    "FEN": "5k2/3R1pRp/8/2rbB3/5P2/6P1/5K2/1r6 b - - 2 34",
+    "Moves": "b1b3 g7g8 f8g8 d7d8",
+    "Rating": "1994",
+    "RatingDeviation": "82",
+    "Popularity": "92",
+    "NbPlays": "146352",
+    "Themes": "attraction endgame mate mateIn2 pillsburysMate sacrifice short",
+    "GameUrl": "https://lichess.org/6l5eBCAs/black#68",
+    "OpeningTags": ""
+   }
+  },
+  {
+   "puzzleId": "aBJKY",
+   "primaryTheme": "bodenMate",
+   "tier": "A",
+   "rating": 2131,
+   "popularity": 94,
+   "plays": 183156,
+   "themes": [
+    "bodenMate",
+    "clearance",
+    "master",
+    "mate",
+    "mateIn2",
+    "middlegame",
+    "queensideAttack",
+    "sacrifice",
+    "short"
+   ],
+   "row": {
+    "PuzzleId": "aBJKY",
+    "FEN": "5rk1/1p2bp2/1pp2npp/3p4/3PP2B/r1Nb1P2/1P1N2PP/2KR3R w - - 0 18",
+    "Moves": "h4f6 a3c3 b2c3 e7a3",
+    "Rating": "2131",
+    "RatingDeviation": "82",
+    "Popularity": "94",
+    "NbPlays": "183156",
+    "Themes": "bodenMate clearance master mate mateIn2 middlegame queensideAttack sacrifice short",
+    "GameUrl": "https://lichess.org/AnFInpM7#35",
+    "OpeningTags": "Queens_Gambit_Declined Queens_Gambit_Declined_Three_Knights_Variation"
+   }
+  },
+  {
+   "puzzleId": "6VZpZ",
+   "primaryTheme": "underPromotion",
+   "tier": "A",
+   "rating": 1582,
+   "popularity": 92,
+   "plays": 203057,
+   "themes": [
+    "advancedPawn",
+    "advantage",
+    "endgame",
+    "promotion",
+    "short",
+    "underPromotion"
+   ],
+   "row": {
+    "PuzzleId": "6VZpZ",
+    "FEN": "8/1P3R2/2k1p2r/3p4/3P4/7p/P4p1K/8 b - - 0 44",
+    "Moves": "f2f1q b7b8n c6b6 f7f1",
+    "Rating": "1582",
+    "RatingDeviation": "85",
+    "Popularity": "92",
+    "NbPlays": "203057",
+    "Themes": "advancedPawn advantage endgame promotion short underPromotion",
+    "GameUrl": "https://lichess.org/XDQ18gwT/black#88",
+    "OpeningTags": ""
+   }
+  },
+  {
+   "puzzleId": "LVp1z",
+   "primaryTheme": "sacrifice",
+   "tier": "A",
+   "rating": 1966,
+   "popularity": 93,
+   "plays": 175102,
+   "themes": [
+    "collinearMove",
+    "endgame",
+    "mate",
+    "mateIn2",
+    "queenRookEndgame",
+    "sacrifice",
+    "short"
+   ],
+   "row": {
+    "PuzzleId": "LVp1z",
+    "FEN": "6r1/3R4/p3R3/1p4k1/2p3P1/2Pr1PK1/P2p4/8 b - - 3 34",
+    "Moves": "d2d1q d7d5 d3d5 f3f4",
+    "Rating": "1966",
+    "RatingDeviation": "79",
+    "Popularity": "93",
+    "NbPlays": "175102",
+    "Themes": "collinearMove endgame mate mateIn2 queenRookEndgame sacrifice short",
+    "GameUrl": "https://lichess.org/nIQ7eu4K/black#68",
+    "OpeningTags": ""
+   }
+  },
+  {
+   "puzzleId": "UHOOB",
+   "primaryTheme": "mateIn2",
+   "tier": "A",
+   "rating": 2138,
+   "popularity": 93,
+   "plays": 170679,
+   "themes": [
+    "balestraMate",
+    "mate",
+    "mateIn2",
+    "middlegame",
+    "short"
+   ],
+   "row": {
+    "PuzzleId": "UHOOB",
+    "FEN": "1r4r1/pp3k1p/1q1bpN2/1b1p2BQ/1P1n3P/P2n4/5PP1/R4K1R b - - 3 25",
+    "Moves": "f7f8 f6h7 f8g7 g5f6",
+    "Rating": "2138",
+    "RatingDeviation": "84",
+    "Popularity": "93",
+    "NbPlays": "170679",
+    "Themes": "balestraMate mate mateIn2 middlegame short",
+    "GameUrl": "https://lichess.org/DRa8uyFz/black#50",
+    "OpeningTags": ""
+   }
+  }
+ ]
+}

@@ -1,0 +1,138 @@
+{
+  "source": "lichess broadcast (live tournament relay)",
+  "license": "game moves are facts, not copyrightable; evals+clocks from the Lichess relay",
+  "game": {
+    "event": "Saint Louis Rapid & Blitz",
+    "site": "Saint Louis, United States",
+    "date": "2026.07.31",
+    "round": "17.1",
+    "result": "0-1",
+    "timeControl": "5+2",
+    "opening": "King's Indian Attack: Spassky Variation",
+    "eco": "A05",
+    "white": {
+      "name": "Keymer, Vincent",
+      "elo": "2650",
+      "title": "GM"
+    },
+    "black": {
+      "name": "Caruana, Fabiano",
+      "elo": "2741",
+      "title": "GM"
+    },
+    "gameUrl": "https://lichess.org/broadcast/gct-saint-louis-rapid-blitz-2026-blitz/round-8/hjq0VFtP/Hs1GgWYf",
+    "broadcast": "GCT: Saint Louis Rapid & Blitz 2026 | Blitz",
+    "broadcastUrl": "https://lichess.org/broadcast/gct-saint-louis-rapid-blitz-2026-blitz/round-8/hjq0VFtP"
+  },
+  "moment": {
+    "ply": 106,
+    "kind": "blunder",
+    "score": 864.0,
+    "moveNumber": 54,
+    "moverColor": "white",
+    "san": "Kf4",
+    "evalBefore": -5,
+    "evalAfter": -495,
+    "swing": -490,
+    "clockSec": 4.0,
+    "gaveUpMaterial": 0,
+    "punishSharpness": 150,
+    "lichessComment": null,
+    "fenBefore": "8/8/pRn3kp/2P1B3/3nN1p1/r3K1P1/8/8 w - - 2 54"
+  },
+  "line": [
+    {
+      "ply": 0,
+      "uci": "e3f4",
+      "san": "Kf4",
+      "promotion": null,
+      "castle": null,
+      "from": "e3",
+      "to": "f4",
+      "piece": "wK",
+      "capture": false,
+      "check": false,
+      "mate": false,
+      "vi": "Vua tới f4",
+      "actor": "blunder"
+    },
+    {
+      "ply": 1,
+      "uci": "d4e6",
+      "san": "Ne6+",
+      "promotion": null,
+      "castle": null,
+      "from": "d4",
+      "to": "e6",
+      "piece": "bN",
+      "capture": false,
+      "check": true,
+      "mate": false,
+      "vi": "Mã tới e6",
+      "actor": "punish"
+    },
+    {
+      "ply": 2,
+      "uci": "f4g4",
+      "san": "Kxg4",
+      "promotion": null,
+      "castle": null,
+      "from": "f4",
+      "to": "g4",
+      "piece": "wK",
+      "capture": true,
+      "check": false,
+      "mate": false,
+      "vi": "Vua ăn g4",
+      "actor": "followup"
+    },
+    {
+      "ply": 3,
+      "uci": "c6e5",
+      "san": "Nxe5+",
+      "promotion": null,
+      "castle": null,
+      "from": "c6",
+      "to": "e5",
+      "piece": "bN",
+      "capture": true,
+      "check": true,
+      "mate": false,
+      "vi": "Mã ăn e5",
+      "actor": "punish"
+    }
+  ],
+  "alternatives": [
+    {
+      "uci": "e3f2",
+      "san": "Kf2",
+      "cp": -5,
+      "verdict": "holds"
+    },
+    {
+      "uci": "e4c3",
+      "san": "Nc3",
+      "cp": -33,
+      "verdict": "holds"
+    },
+    {
+      "uci": "e3f4",
+      "san": "Kf4",
+      "cp": -354,
+      "verdict": "loses"
+    },
+    {
+      "uci": "e3d2",
+      "san": "Kd2",
+      "cp": -508,
+      "verdict": "loses"
+    },
+    {
+      "uci": "b6b3",
+      "san": "Rb3",
+      "cp": -821,
+      "verdict": "loses"
+    }
+  ],
+  "engineNote": "Stockfish 18, 3.0s/move, local"
+}

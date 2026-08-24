@@ -144,7 +144,7 @@ const Short9Chords: React.FC = () => {
           />
         </div>
 
-        <Kicker text="C · G · Am · F" color={GOLD} y={190} at={SETUP_IN} until={F(12.4)} />
+        <Kicker text="C · G · Am · F" color={GOLD} y={190} at={SETUP_IN} until={F(9.0)} />
         <Kicker text="I · V · vi · IV" color={GOLD} y={190} at={F(9.0)} until={F(12.4)} />
         <Kicker text="SAME 4 CHORDS" color={GOLD} y={190} at={REVEAL_IN} until={F(28.6)} />
         <Kicker text="NOW ROTATE THEM" color={VIOLET} y={190} at={TWIST_IN} until={F(38.9)} />

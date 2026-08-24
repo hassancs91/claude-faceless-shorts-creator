@@ -1,0 +1,927 @@
+{
+  "id": "short-15-underpromo",
+  "title": "Họ phong Hậu, bạn phong Mã",
+  "lang": "vi",
+  "composition": "Short15UnderPromo",
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "durationSec": 55
+  },
+  "voiceStatus": "vieneu:Phạm Tuyên",
+  "source": {
+    "puzzleId": "ZrgCo",
+    "url": "https://lichess.org/training/ZrgCo",
+    "license": "Lichess puzzle database (CC0)",
+    "plays": 231543,
+    "rating": 1353,
+    "sidecar": "puzzle.json",
+    "queueTier": "A",
+    "primaryTheme": "underPromotion"
+  },
+  "voiceNotes": "Every VO line is ≥10 spoken syllables — VieNeu drags and stutters below that.",
+  "vo": [
+    {
+      "beat": "hook",
+      "text": "Đen vừa phong Hậu, còn Trắng chỉ có đúng một con tốt ở e7.",
+      "start": 0.5,
+      "end": 4.02,
+      "words": [
+        {
+          "w": "Đen",
+          "start": 0.6,
+          "end": 0.807
+        },
+        {
+          "w": "vừa",
+          "start": 0.807,
+          "end": 1.014
+        },
+        {
+          "w": "phong",
+          "start": 1.014,
+          "end": 1.221
+        },
+        {
+          "w": "Hậu,",
+          "start": 1.221,
+          "end": 1.428
+        },
+        {
+          "w": "còn",
+          "start": 1.521,
+          "end": 1.729
+        },
+        {
+          "w": "Trắng",
+          "start": 1.729,
+          "end": 1.936
+        },
+        {
+          "w": "chỉ",
+          "start": 1.936,
+          "end": 2.143
+        },
+        {
+          "w": "có",
+          "start": 2.143,
+          "end": 2.35
+        },
+        {
+          "w": "đúng",
+          "start": 2.35,
+          "end": 2.557
+        },
+        {
+          "w": "một",
+          "start": 2.557,
+          "end": 2.764
+        },
+        {
+          "w": "con",
+          "start": 2.764,
+          "end": 2.971
+        },
+        {
+          "w": "tốt",
+          "start": 2.971,
+          "end": 3.178
+        },
+        {
+          "w": "ở",
+          "start": 3.178,
+          "end": 3.385
+        },
+        {
+          "w": "e7.",
+          "start": 3.385,
+          "end": 3.592
+        }
+      ]
+    },
+    {
+      "beat": "hook",
+      "text": "Phong Hậu, phong Xe, phong Tượng, cả ba đều không chiếu được.",
+      "start": 5.2,
+      "end": 8.15,
+      "words": [
+        {
+          "w": "Phong",
+          "start": 5.3,
+          "end": 5.484
+        },
+        {
+          "w": "Hậu,",
+          "start": 5.484,
+          "end": 5.668
+        },
+        {
+          "w": "phong",
+          "start": 5.751,
+          "end": 5.935
+        },
+        {
+          "w": "Xe,",
+          "start": 5.935,
+          "end": 6.119
+        },
+        {
+          "w": "phong",
+          "start": 6.202,
+          "end": 6.386
+        },
+        {
+          "w": "Tượng,",
+          "start": 6.386,
+          "end": 6.57
+        },
+        {
+          "w": "cả",
+          "start": 6.653,
+          "end": 6.837
+        },
+        {
+          "w": "ba",
+          "start": 6.837,
+          "end": 7.021
+        },
+        {
+          "w": "đều",
+          "start": 7.021,
+          "end": 7.205
+        },
+        {
+          "w": "không",
+          "start": 7.205,
+          "end": 7.389
+        },
+        {
+          "w": "chiếu",
+          "start": 7.389,
+          "end": 7.573
+        },
+        {
+          "w": "được.",
+          "start": 7.573,
+          "end": 7.758
+        }
+      ]
+    },
+    {
+      "beat": "hook",
+      "text": "Chỉ một nước duy nhất thắng. Và nó phong ra quân yếu nhất.",
+      "start": 9.1,
+      "end": 12.3,
+      "words": [
+        {
+          "w": "Chỉ",
+          "start": 9.2,
+          "end": 9.391
+        },
+        {
+          "w": "một",
+          "start": 9.391,
+          "end": 9.582
+        },
+        {
+          "w": "nước",
+          "start": 9.582,
+          "end": 9.772
+        },
+        {
+          "w": "duy",
+          "start": 9.772,
+          "end": 9.963
+        },
+        {
+          "w": "nhất",
+          "start": 9.963,
+          "end": 10.154
+        },
+        {
+          "w": "thắng.",
+          "start": 10.154,
+          "end": 10.345
+        },
+        {
+          "w": "Và",
+          "start": 10.555,
+          "end": 10.745
+        },
+        {
+          "w": "nó",
+          "start": 10.745,
+          "end": 10.936
+        },
+        {
+          "w": "phong",
+          "start": 10.936,
+          "end": 11.127
+        },
+        {
+          "w": "ra",
+          "start": 11.127,
+          "end": 11.318
+        },
+        {
+          "w": "quân",
+          "start": 11.318,
+          "end": 11.509
+        },
+        {
+          "w": "yếu",
+          "start": 11.509,
+          "end": 11.699
+        },
+        {
+          "w": "nhất.",
+          "start": 11.699,
+          "end": 11.89
+        }
+      ]
+    },
+    {
+      "beat": "setup",
+      "text": "Quay lại một nước. Tốt đen ở h2 sắp phong cấp.",
+      "start": 13.7,
+      "end": 16.65,
+      "words": [
+        {
+          "w": "Quay",
+          "start": 13.8,
+          "end": 13.987
+        },
+        {
+          "w": "lại",
+          "start": 13.987,
+          "end": 14.175
+        },
+        {
+          "w": "một",
+          "start": 14.175,
+          "end": 14.362
+        },
+        {
+          "w": "nước.",
+          "start": 14.362,
+          "end": 14.549
+        },
+        {
+          "w": "Tốt",
+          "start": 14.755,
+          "end": 14.943
+        },
+        {
+          "w": "đen",
+          "start": 14.943,
+          "end": 15.13
+        },
+        {
+          "w": "ở",
+          "start": 15.13,
+          "end": 15.317
+        },
+        {
+          "w": "h2",
+          "start": 15.317,
+          "end": 15.692
+        },
+        {
+          "w": "sắp",
+          "start": 15.692,
+          "end": 15.879
+        },
+        {
+          "w": "phong",
+          "start": 15.879,
+          "end": 16.067
+        },
+        {
+          "w": "cấp.",
+          "start": 16.067,
+          "end": 16.254
+        }
+      ]
+    },
+    {
+      "beat": "setup",
+      "text": "Nó lên h1, thành Hậu. Đen tưởng đã thắng.",
+      "start": 17.9,
+      "end": 20.38,
+      "words": [
+        {
+          "w": "Nó",
+          "start": 18.0,
+          "end": 18.172
+        },
+        {
+          "w": "lên",
+          "start": 18.172,
+          "end": 18.345
+        },
+        {
+          "w": "h1,",
+          "start": 18.345,
+          "end": 18.689
+        },
+        {
+          "w": "thành",
+          "start": 18.767,
+          "end": 18.939
+        },
+        {
+          "w": "Hậu.",
+          "start": 18.939,
+          "end": 19.112
+        },
+        {
+          "w": "Đen",
+          "start": 19.301,
+          "end": 19.473
+        },
+        {
+          "w": "tưởng",
+          "start": 19.473,
+          "end": 19.646
+        },
+        {
+          "w": "đã",
+          "start": 19.646,
+          "end": 19.818
+        },
+        {
+          "w": "thắng.",
+          "start": 19.818,
+          "end": 19.99
+        }
+      ]
+    },
+    {
+      "beat": "setup",
+      "text": "Nhưng vua đen ở d6 đang đứng sai chỗ.",
+      "start": 21.3,
+      "end": 23.61,
+      "words": [
+        {
+          "w": "Nhưng",
+          "start": 21.4,
+          "end": 21.582
+        },
+        {
+          "w": "vua",
+          "start": 21.582,
+          "end": 21.764
+        },
+        {
+          "w": "đen",
+          "start": 21.764,
+          "end": 21.946
+        },
+        {
+          "w": "ở",
+          "start": 21.946,
+          "end": 22.128
+        },
+        {
+          "w": "d6",
+          "start": 22.128,
+          "end": 22.492
+        },
+        {
+          "w": "đang",
+          "start": 22.492,
+          "end": 22.674
+        },
+        {
+          "w": "đứng",
+          "start": 22.674,
+          "end": 22.856
+        },
+        {
+          "w": "sai",
+          "start": 22.856,
+          "end": 23.038
+        },
+        {
+          "w": "chỗ.",
+          "start": 23.038,
+          "end": 23.22
+        }
+      ]
+    },
+    {
+      "beat": "quiz",
+      "text": "Trắng đi. Chiếu hết trong hai nước. Bạn thấy chưa?",
+      "start": 24.7,
+      "end": 27.09,
+      "words": [
+        {
+          "w": "Trắng",
+          "start": 24.8,
+          "end": 24.958
+        },
+        {
+          "w": "đi.",
+          "start": 24.958,
+          "end": 25.116
+        },
+        {
+          "w": "Chiếu",
+          "start": 25.289,
+          "end": 25.447
+        },
+        {
+          "w": "hết",
+          "start": 25.447,
+          "end": 25.605
+        },
+        {
+          "w": "trong",
+          "start": 25.605,
+          "end": 25.763
+        },
+        {
+          "w": "hai",
+          "start": 25.763,
+          "end": 25.921
+        },
+        {
+          "w": "nước.",
+          "start": 25.921,
+          "end": 26.079
+        },
+        {
+          "w": "Bạn",
+          "start": 26.253,
+          "end": 26.411
+        },
+        {
+          "w": "thấy",
+          "start": 26.411,
+          "end": 26.568
+        },
+        {
+          "w": "chưa?",
+          "start": 26.568,
+          "end": 26.726
+        }
+      ]
+    },
+    {
+      "beat": "solve",
+      "text": "Con tốt lên e8, nhưng không phong Hậu mà phong ra con Mã.",
+      "start": 30.4,
+      "end": 33.6,
+      "words": [
+        {
+          "w": "Con",
+          "start": 30.5,
+          "end": 30.699
+        },
+        {
+          "w": "tốt",
+          "start": 30.699,
+          "end": 30.899
+        },
+        {
+          "w": "lên",
+          "start": 30.899,
+          "end": 31.098
+        },
+        {
+          "w": "e8,",
+          "start": 31.098,
+          "end": 31.297
+        },
+        {
+          "w": "nhưng",
+          "start": 31.387,
+          "end": 31.586
+        },
+        {
+          "w": "không",
+          "start": 31.586,
+          "end": 31.786
+        },
+        {
+          "w": "phong",
+          "start": 31.786,
+          "end": 31.985
+        },
+        {
+          "w": "Hậu",
+          "start": 31.985,
+          "end": 32.184
+        },
+        {
+          "w": "mà",
+          "start": 32.184,
+          "end": 32.384
+        },
+        {
+          "w": "phong",
+          "start": 32.384,
+          "end": 32.583
+        },
+        {
+          "w": "ra",
+          "start": 32.583,
+          "end": 32.782
+        },
+        {
+          "w": "con",
+          "start": 32.782,
+          "end": 32.981
+        },
+        {
+          "w": "Mã.",
+          "start": 32.981,
+          "end": 33.181
+        }
+      ]
+    },
+    {
+      "beat": "solve",
+      "text": "Mã e8 chiếu vua d6. Phong Hậu thì không chiếu được ô nào cả.",
+      "start": 33.8,
+      "end": 37.39,
+      "words": [
+        {
+          "w": "Mã",
+          "start": 33.9,
+          "end": 34.092
+        },
+        {
+          "w": "e8",
+          "start": 34.092,
+          "end": 34.284
+        },
+        {
+          "w": "chiếu",
+          "start": 34.284,
+          "end": 34.476
+        },
+        {
+          "w": "vua",
+          "start": 34.476,
+          "end": 34.667
+        },
+        {
+          "w": "d6.",
+          "start": 34.667,
+          "end": 35.051
+        },
+        {
+          "w": "Phong",
+          "start": 35.262,
+          "end": 35.454
+        },
+        {
+          "w": "Hậu",
+          "start": 35.454,
+          "end": 35.646
+        },
+        {
+          "w": "thì",
+          "start": 35.646,
+          "end": 35.838
+        },
+        {
+          "w": "không",
+          "start": 35.838,
+          "end": 36.03
+        },
+        {
+          "w": "chiếu",
+          "start": 36.03,
+          "end": 36.222
+        },
+        {
+          "w": "được",
+          "start": 36.222,
+          "end": 36.413
+        },
+        {
+          "w": "ô",
+          "start": 36.413,
+          "end": 36.605
+        },
+        {
+          "w": "nào",
+          "start": 36.605,
+          "end": 36.797
+        },
+        {
+          "w": "cả.",
+          "start": 36.797,
+          "end": 36.989
+        }
+      ]
+    },
+    {
+      "beat": "solve",
+      "text": "Vua đen chỉ có đúng một nước: sang c6.",
+      "start": 38.9,
+      "end": 41.45,
+      "words": [
+        {
+          "w": "Vua",
+          "start": 39.0,
+          "end": 39.204
+        },
+        {
+          "w": "đen",
+          "start": 39.204,
+          "end": 39.407
+        },
+        {
+          "w": "chỉ",
+          "start": 39.407,
+          "end": 39.611
+        },
+        {
+          "w": "có",
+          "start": 39.611,
+          "end": 39.814
+        },
+        {
+          "w": "đúng",
+          "start": 39.814,
+          "end": 40.018
+        },
+        {
+          "w": "một",
+          "start": 40.018,
+          "end": 40.222
+        },
+        {
+          "w": "nước:",
+          "start": 40.222,
+          "end": 40.425
+        },
+        {
+          "w": "sang",
+          "start": 40.425,
+          "end": 40.629
+        },
+        {
+          "w": "c6.",
+          "start": 40.629,
+          "end": 41.036
+        }
+      ]
+    },
+    {
+      "beat": "solve",
+      "text": "Và Xe lên c7. Chiếu hết, ván cờ kết thúc.",
+      "start": 42.3,
+      "end": 44.85,
+      "words": [
+        {
+          "w": "Và",
+          "start": 42.4,
+          "end": 42.566
+        },
+        {
+          "w": "Xe",
+          "start": 42.566,
+          "end": 42.731
+        },
+        {
+          "w": "lên",
+          "start": 42.731,
+          "end": 42.897
+        },
+        {
+          "w": "c7.",
+          "start": 42.897,
+          "end": 43.228
+        },
+        {
+          "w": "Chiếu",
+          "start": 43.41,
+          "end": 43.576
+        },
+        {
+          "w": "hết,",
+          "start": 43.576,
+          "end": 43.741
+        },
+        {
+          "w": "ván",
+          "start": 43.816,
+          "end": 43.981
+        },
+        {
+          "w": "cờ",
+          "start": 43.981,
+          "end": 44.147
+        },
+        {
+          "w": "kết",
+          "start": 44.147,
+          "end": 44.312
+        },
+        {
+          "w": "thúc.",
+          "start": 44.312,
+          "end": 44.478
+        }
+      ]
+    },
+    {
+      "beat": "why",
+      "text": "Con Hậu đen vẫn đứng ở h1. Không kịp làm gì.",
+      "start": 46.2,
+      "end": 48.83,
+      "words": [
+        {
+          "w": "Con",
+          "start": 46.3,
+          "end": 46.465
+        },
+        {
+          "w": "Hậu",
+          "start": 46.465,
+          "end": 46.63
+        },
+        {
+          "w": "đen",
+          "start": 46.63,
+          "end": 46.794
+        },
+        {
+          "w": "vẫn",
+          "start": 46.794,
+          "end": 46.959
+        },
+        {
+          "w": "đứng",
+          "start": 46.959,
+          "end": 47.124
+        },
+        {
+          "w": "ở",
+          "start": 47.124,
+          "end": 47.289
+        },
+        {
+          "w": "h1.",
+          "start": 47.289,
+          "end": 47.618
+        },
+        {
+          "w": "Không",
+          "start": 47.8,
+          "end": 47.964
+        },
+        {
+          "w": "kịp",
+          "start": 47.964,
+          "end": 48.129
+        },
+        {
+          "w": "làm",
+          "start": 48.129,
+          "end": 48.294
+        },
+        {
+          "w": "gì.",
+          "start": 48.294,
+          "end": 48.459
+        }
+      ]
+    },
+    {
+      "beat": "loop",
+      "text": "Quân yếu nhất, nhưng đúng lúc thì mạnh nhất.",
+      "start": 50.4,
+      "end": 52.55,
+      "words": [
+        {
+          "w": "Quân",
+          "start": 50.5,
+          "end": 50.676
+        },
+        {
+          "w": "yếu",
+          "start": 50.676,
+          "end": 50.853
+        },
+        {
+          "w": "nhất,",
+          "start": 50.853,
+          "end": 51.029
+        },
+        {
+          "w": "nhưng",
+          "start": 51.108,
+          "end": 51.285
+        },
+        {
+          "w": "đúng",
+          "start": 51.285,
+          "end": 51.461
+        },
+        {
+          "w": "lúc",
+          "start": 51.461,
+          "end": 51.637
+        },
+        {
+          "w": "thì",
+          "start": 51.637,
+          "end": 51.813
+        },
+        {
+          "w": "mạnh",
+          "start": 51.813,
+          "end": 51.99
+        },
+        {
+          "w": "nhất.",
+          "start": 51.99,
+          "end": 52.166
+        }
+      ]
+    }
+  ],
+  "beats": [
+    {
+      "id": "hook",
+      "start": 0.0,
+      "end": 13.4,
+      "visual": "opens after Black promoted to a queen on h1: '??' tag on White's e7 pawn, h1 gold, e7 green. Title 'HỌ VỪA PHONG HẬU / BẠN CHỈ CÓ MỘT TỐT'. The answer is withheld."
+    },
+    {
+      "id": "setup",
+      "start": 13.4,
+      "end": 24.8,
+      "visual": "hard cut back one ply (reverse whoosh) to h2; h1=Q plays; then d6 pulses red — the black king is standing on the one square that loses"
+    },
+    {
+      "id": "quiz",
+      "start": 24.8,
+      "end": 29.4,
+      "visual": "pause card + 4.6s countdown ring"
+    },
+    {
+      "id": "solve",
+      "start": 29.4,
+      "end": 46.0,
+      "visual": "e8=N+ (NOT a queen) with the e8→d6 knight-check arrow; Kc6 forced (Black's only legal move); Rc7# → CHIẾU HẾT stamp"
+    },
+    {
+      "id": "why",
+      "start": 46.0,
+      "end": 52.0,
+      "visual": "h1 goes grey-red: Black's queen never moved. Chip 'Hậu đen — 0 nước kịp đi'"
+    },
+    {
+      "id": "loop",
+      "start": 52.0,
+      "end": 55.0,
+      "visual": "crossfade back to the hook composition; last frame ≈ frame 0"
+    }
+  ],
+  "board": {
+    "flip": false,
+    "hookFen": "8/p3P2R/1p1k4/2p2K1p/2P4r/1P6/P7/7q",
+    "startFen": "8/p3P2R/1p1k4/2p2K1p/2P4r/1P6/P6p/8",
+    "note": "Verified with python-chess: e8=Q, e8=R and e8=B give NO check at all — only e8=N does, because the knight on e8 attacks d6. After e8=N+ Black has exactly one legal move, Kc6. Black is checkmated while holding a queen on h1. All three facts are the hook.",
+    "movesGlobalSec": [
+      {
+        "from": "h2",
+        "to": "h1",
+        "at": 18.6,
+        "san": "h1=Q",
+        "promotion": "q",
+        "capture": false
+      },
+      {
+        "from": "e7",
+        "to": "e8",
+        "at": 31.0,
+        "san": "e8=N+",
+        "promotion": "n",
+        "capture": false
+      },
+      {
+        "from": "d6",
+        "to": "c6",
+        "at": 39.2,
+        "san": "Kc6",
+        "capture": false
+      },
+      {
+        "from": "h7",
+        "to": "c7",
+        "at": 42.6,
+        "san": "Rc7#",
+        "capture": false
+      }
+    ],
+    "startTurn": "b"
+  }
+}

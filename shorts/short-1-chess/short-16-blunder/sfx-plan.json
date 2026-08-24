@@ -1,0 +1,36 @@
+{
+  "master": "remotion/out/Short16Blunder-voiced.mp4",
+  "master_fps": 30,
+  "catalog": "media/library/sfx/catalog.json",
+  "note": "The fresh track's sound is different from the puzzle track's: no stamp-hit payoff, because GMs resign rather than get mated. The hero moment is the EVAL COLLAPSING — impact + glitch-zap — and clock ticks carry the 4-second premise.",
+  "render": {
+    "preview": "remotion/out/Short16Blunder-voiced.mp4",
+    "out": "shorts/short-1-chess/short-16-blunder/output/short-16-sfx.mp4",
+    "end_s": 55,
+    "duck": true
+  },
+  "events": [
+    { "at_s": 0.30,  "sfx_id": "impact-deep-soft",    "gain_db": -9,  "shot": "HookScene", "cue": "hook composition lands (f0-28)" },
+    { "at_s": 9.60,  "sfx_id": "clock-tick-soft",     "gain_db": -10, "shot": "HookScene", "cue": "under 'và bốn giây trên đồng hồ' (VO line 2)", "note": "the clock is this track's signature — the puzzle track has no time pressure to sell" },
+    { "at_s": 13.60, "sfx_id": "whoosh-soft",         "gain_db": -9,  "shot": "cut",       "cue": "hook → main (f408)", "note": "soft, not whoosh-reverse: nothing rewinds here, the position never changed" },
+    { "at_s": 18.00, "sfx_id": "ui-click-soft",       "gain_db": -9,  "shot": "MainScene", "cue": "pause card enters (local f132)" },
+    { "at_s": 18.25, "sfx_id": "clock-tick-soft",     "gain_db": -11, "optional": true, "shot": "MainScene", "cue": "countdown ring, first half" },
+    { "at_s": 20.45, "sfx_id": "clock-tick-soft",     "gain_db": -11, "optional": true, "shot": "MainScene", "cue": "countdown ring, second half to f270" },
+    { "at_s": 25.07, "sfx_id": "chess-piece-thock",   "gain_db": -6,  "shot": "MainScene", "cue": "Kf4?? lands (local f330+14)" },
+    { "at_s": 26.80, "sfx_id": "impact-deep-soft",    "gain_db": -6,  "shot": "MainScene", "cue": "the eval bar starts collapsing 0.00 → −4.95 (local f396)", "note": "HERO 1 layer a: in this track the NUMBER is the payoff" },
+    { "at_s": 26.85, "sfx_id": "glitch-zap",          "gain_db": -12, "shot": "MainScene", "cue": "the engine verdict lands", "note": "HERO 1 layer b: reads as a machine reacting, not a piece moving" },
+    { "at_s": 33.87, "sfx_id": "chess-piece-thock",   "gain_db": -5,  "shot": "MainScene", "cue": "Ne6+ lands (local f594+14)", "note": "HERO 2 layer a: the fork" },
+    { "at_s": 33.92, "sfx_id": "pop-reveal",          "gain_db": -8,  "shot": "MainScene", "cue": "Ne6+ tag pops (local f600)", "note": "HERO 2 layer b" },
+    { "at_s": 34.65, "sfx_id": "whoosh-soft",         "gain_db": -11, "optional": true, "shot": "MainScene", "cue": "the two fork arrows draw (local f620/f632)" },
+    { "at_s": 39.07, "sfx_id": "chess-piece-capture", "gain_db": -7,  "shot": "MainScene", "cue": "Kxg4 (local f750+14)" },
+    { "at_s": 40.67, "sfx_id": "chess-piece-capture", "gain_db": -6,  "shot": "MainScene", "cue": "Nxe5+ — the piece is gone (local f798+14)", "note": "HERO 3 layer a" },
+    { "at_s": 40.72, "sfx_id": "trap-snap",           "gain_db": -8,  "shot": "MainScene", "cue": "the game is decided", "note": "HERO 3 layer b — quieter than the puzzle track's, because nobody is mated" },
+    { "at_s": 41.20, "sfx_id": "whoosh-reverse",      "gain_db": -6,  "shot": "cut",       "cue": "hard cut to a FRESH board at the original position (WhyScene mounts, f1236)", "note": "this IS a rewind — back to before Kf4 — unlike the earlier hook→main cut" },
+    { "at_s": 41.60, "sfx_id": "pop-reveal",          "gain_db": -9,  "optional": true, "shot": "WhyScene", "cue": "Kf4 verdict reveals (red, played, loses)" },
+    { "at_s": 46.20, "sfx_id": "pop-reveal",          "gain_db": -9,  "optional": true, "shot": "WhyScene", "cue": "Kd2 verdict reveals (red, loses worse)" },
+    { "at_s": 46.80, "sfx_id": "pop-reveal",          "gain_db": -9,  "optional": true, "shot": "WhyScene", "cue": "Rb3 verdict reveals (red, loses worst)" },
+    { "at_s": 50.60, "sfx_id": "chime-magic",         "gain_db": -10, "optional": true, "shot": "WhyScene", "cue": "Kf2 verdict reveals (green, holds)", "note": "the only two good answers get the brighter cue" },
+    { "at_s": 51.20, "sfx_id": "chime-magic",         "gain_db": -10, "optional": true, "shot": "WhyScene", "cue": "Nc3 verdict reveals (green, holds)" },
+    { "at_s": 52.00, "sfx_id": "whoosh-soft",         "gain_db": -9,  "optional": true, "shot": "LoopScene", "cue": "crossfade back to the hook composition (f1560)" }
+  ]
+}

@@ -86,7 +86,9 @@ const HookScene: React.FC<{ mode: 'settle' | 'grow' }> = ({ mode }) => {
 // Ctrl+E → column C builds itself. One grid, one timeline.
 const SheetScene: React.FC = () => {
   const frame = useCurrentFrame();
-  const fadeOut = 1 - prog(frame, 930, 948);
+  // must match the window LoopScene fades in over (global 1050 → +12, this scene starts
+  // at SHEET_FROM) — fading out BEFORE that leaves a dip with neither scene at full alpha
+  const fadeOut = 1 - prog(frame, 948, 960);
 
   const colB = flashFillCol(FIRST, D1, frame);
   const colC = flashFillCol(EMAIL, D2, frame);
@@ -104,7 +106,7 @@ const SheetScene: React.FC = () => {
     <AbsoluteFill style={{ opacity: fadeOut }}>
       <Kicker text="THE MANUAL WAY" at={8} until={262} />
       <Kicker text="FLASH FILL · CTRL + E" color={GREEN} at={272} until={700} />
-      <Kicker text="IT READS ANY PATTERN" color={GREEN} at={710} until={962} />
+      <Kicker text="IT READS ANY PATTERN" color={GREEN} at={710} until={948} />
       <FormulaBar theme="excel" cellRef={fbRef} content={ac.text} cursor={!!ac.cursor} />
       <SheetGrid theme="excel" cells={cells} />
       <KeyCombo keys={['Ctrl', 'E']} y={KEYCAP_Y} press={press} glow={0.5 + 0.5 * press} />
@@ -133,7 +135,7 @@ const Short6Sheet: React.FC = () => {
       <Sequence from={0} durationInFrames={102}>
         <HookScene mode="settle" />
       </Sequence>
-      <Sequence from={SHEET_FROM} durationInFrames={948}>
+      <Sequence from={SHEET_FROM} durationInFrames={960}>
         <SheetScene />
       </Sequence>
       <Sequence from={1050} durationInFrames={90}>

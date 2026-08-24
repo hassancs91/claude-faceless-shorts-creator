@@ -1,0 +1,77 @@
+{
+  "puzzleId": "xet7i",
+  "source": "https://lichess.org/training/xet7i",
+  "gameUrl": "https://lichess.org/ZfAtVvTw#57",
+  "license": "Lichess puzzle database (CC0)",
+  "rating": 1422,
+  "popularity": 90,
+  "plays": 212118,
+  "themes": [
+    "mate",
+    "mateIn2",
+    "middlegame",
+    "sacrifice",
+    "short",
+    "smotheredMate"
+  ],
+  "openingTags": [],
+  "startFen": "1r4k1/4b1pp/p2p1p2/2rP2P1/3Q3P/n1B2P1B/PPq5/K2R2R1 w - - 3 29",
+  "puzzleFen": "1r4k1/4b1pp/p2p1P2/2rP4/3Q3P/n1B2P1B/PPq5/K2R2R1 b - - 0 29",
+  "finalFen": "1r4k1/4b1pp/p2p1P2/2rP4/3Q3P/2B2P1B/PPn5/KR4R1 w - - 1 31",
+  "solverColor": "black",
+  "flip": true,
+  "line": [
+    {
+      "ply": 0,
+      "uci": "g5f6",
+      "san": "gxf6",
+      "from": "g5",
+      "to": "f6",
+      "piece": "wP",
+      "capture": true,
+      "check": false,
+      "mate": false,
+      "vi": "Tốt ăn f6",
+      "actor": "setup"
+    },
+    {
+      "ply": 1,
+      "uci": "c2b1",
+      "san": "Qb1+",
+      "from": "c2",
+      "to": "b1",
+      "piece": "bQ",
+      "capture": false,
+      "check": true,
+      "mate": false,
+      "vi": "Hậu tới b1",
+      "actor": "solver"
+    },
+    {
+      "ply": 2,
+      "uci": "d1b1",
+      "san": "Rxb1",
+      "from": "d1",
+      "to": "b1",
+      "piece": "wR",
+      "capture": true,
+      "check": false,
+      "mate": false,
+      "vi": "Xe ăn b1",
+      "actor": "reply"
+    },
+    {
+      "ply": 3,
+      "uci": "a3c2",
+      "san": "Nc2#",
+      "from": "a3",
+      "to": "c2",
+      "piece": "bN",
+      "capture": false,
+      "check": true,
+      "mate": true,
+      "vi": "Mã tới c2",
+      "actor": "solver"
+    }
+  ]
+}

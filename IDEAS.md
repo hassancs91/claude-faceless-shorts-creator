@@ -17,7 +17,10 @@ Don't fight that — those stay long-form/talking-head territory.
 ## Universal beat grammar (every short, every niche)
 
 ```
-HOOK (0–3s)    frame 0 fully composed, payoff/trap already VISIBLE, first words on screen
+HOOK (0–3s)    frame 0 fully composed, the QUESTION already VISIBLE, first words on screen
+               (composed ≠ answered — for a puzzle, open mid-move on the strange move with
+               a "??" tag and withhold the payoff; a hook that shows the mate has nothing
+               left to promise. Then the hook may run longer, 6–12s, if it escalates.)
 SETUP (3–12s)  show the situation fast — build the tension the hook promised
 QUIZ (opt.)    "pause — can you solve it?" card (~2.5s). Drives comments + rewatches
 REVEAL (12–30s) the payoff in 2–4 steps, each step synced to VO words
@@ -37,7 +40,7 @@ Retention devices that transfer across niches:
 
 | # | Niche | Why TSX wins | Lib needed | Series examples |
 |---|-------|--------------|-----------|-----------------|
-| 1 | **Chess traps & tactics** | board = pure SVG; pause-quiz native to the niche; infinite puzzle supply | `lib/chess.tsx` ✅ | 4-move mate punish · Fried Liver · Stafford Gambit traps · endgame rules (opposition) · "why grandmasters resign here" |
+| 1 | **Chess traps & tactics** | board = pure SVG; pause-quiz native to the niche; **`tools/pick_puzzle.py` mines the supply** — ~6.5M CC0 Lichess puzzles pre-tagged by theme AND pre-validated by play count | `lib/chess.tsx` ✅ | 4-move mate punish ✅ (short-1) · smothered mate ✅ (short-13, VI) · double check ✅ (short-14, VI) · underpromotion ✅ (short-15, VI) · blunder-of-the-day ✅ (short-16, VI, fresh track) · Boden's mate + deflection ✅ (short-17, VI) · two-legal-replies mate ✅ (short-18, VI) · Anastasia's mate ✅ (short-19, VI) · pin ✅ (short-20, VI) · attraction ✅ (short-21, VI) · discovered check ✅ (short-22, VI) · back-rank sacs · zugzwang · "why grandmasters resign here" |
 | 2 | **Math tricks & visual proofs** | the aha IS the animation; micro-3Blue1Brown | `lib/math.tsx` (number line, grid, equation morph) | ×11 in your head · 20% loss ≠ 20% gain · 0.999…=1 · Pythagoras rearrangement · why you can't divide by zero |
 | 3 | **Probability & paradoxes** | simulations impossible to film, trivial to render | `lib/prob.tsx` ✅ | Monty Hall doors · birthday paradox counter · gambler's fallacy coin run · false-positive medical test |
 | 4 | **Algorithms visualized** | sorting races / pathfinding are hypnotic + educational | `lib/algo.tsx` (bar array, grid walker) | bubble vs quick sort race · how A* finds the path · binary search "20 questions" · hash collisions |

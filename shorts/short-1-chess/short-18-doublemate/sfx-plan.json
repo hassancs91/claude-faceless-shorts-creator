@@ -1,0 +1,31 @@
+{
+  "master": "remotion/out/Short18DoubleMate-voiced.mp4",
+  "master_fps": 30,
+  "catalog": "media/library/sfx/catalog.json",
+  "note": "100% library-first. This is the first puzzle-track short with a real branch comparison — the hard cut into WhyBranch gets its own whoosh-reverse, same language as the puzzle's earlier setup rewind, since both are 'stepping back to see an alternative'.",
+  "render": {
+    "preview": "remotion/out/Short18DoubleMate-voiced.mp4",
+    "out": "shorts/short-1-chess/short-18-doublemate/output/short-18-sfx.mp4",
+    "end_s": 55,
+    "duck": true
+  },
+  "events": [
+    { "at_s": 0.30,  "sfx_id": "impact-deep-soft",    "gain_db": -9,  "shot": "HookScene", "cue": "hook composition lands (f0-28)" },
+    { "at_s": 13.60, "sfx_id": "whoosh-reverse",      "gain_db": -6,  "shot": "cut",       "cue": "hard cut back to before Qxf6+ (f408)" },
+    { "at_s": 21.20, "sfx_id": "ui-click-soft",       "gain_db": -9,  "shot": "MainScene", "cue": "pause card enters (local f356)" },
+    { "at_s": 21.45, "sfx_id": "clock-tick-soft",     "gain_db": -11, "optional": true, "shot": "MainScene", "cue": "countdown ring, ~4.2s" },
+    { "at_s": 27.60, "sfx_id": "chess-piece-thock",   "gain_db": -6,  "shot": "MainScene", "cue": "Qxf6+ lands — sacrificed, no defender (local f522+14)" },
+    { "at_s": 27.65, "sfx_id": "pop-reveal",          "gain_db": -8,  "shot": "MainScene", "cue": "Qxf6+!! tag pops (local f528)" },
+    { "at_s": 32.20, "sfx_id": "chess-piece-capture", "gain_db": -6,  "shot": "MainScene", "cue": "Rxf6 — the reply Black actually chose (local f666+12)" },
+    { "at_s": 36.60, "sfx_id": "chess-piece-thock",   "gain_db": -5,  "shot": "MainScene", "cue": "Rg8# lands (local f786+14)", "note": "HERO 1 layer a" },
+    { "at_s": 36.65, "sfx_id": "trap-snap",           "gain_db": -7,  "shot": "MainScene", "cue": "checkmate closes", "note": "HERO 1 layer b" },
+    { "at_s": 37.00, "sfx_id": "impact-deep-soft",    "gain_db": -6,  "shot": "MainScene", "cue": "CHIẾU HẾT stamp slams (local f800)" },
+    { "at_s": 37.04, "sfx_id": "stamp-hit",           "gain_db": -8,  "shot": "MainScene", "cue": "stamp transient" },
+    { "at_s": 42.60, "sfx_id": "whoosh-reverse",      "gain_db": -7,  "shot": "cut",       "cue": "hard cut into WhyBranch — the OTHER reply (f1278)", "note": "same rewind language: this is also 'stepping back' to see an alternative" },
+    { "at_s": 43.40, "sfx_id": "chess-piece-thock",   "gain_db": -6,  "shot": "WhyBranch", "cue": "Rg7 lands in the alt branch (local f24+12)" },
+    { "at_s": 47.80, "sfx_id": "chess-piece-capture", "gain_db": -5,  "shot": "WhyBranch", "cue": "Qxg7# lands (local f174)", "note": "HERO 2 layer a" },
+    { "at_s": 47.85, "sfx_id": "trap-snap",           "gain_db": -7,  "shot": "WhyBranch", "cue": "checkmate closes, same as the real line", "note": "HERO 2 layer b" },
+    { "at_s": 48.20, "sfx_id": "impact-deep-soft",    "gain_db": -6,  "shot": "WhyBranch", "cue": "CHIẾU HẾT stamp slams (local f186)" },
+    { "at_s": 52.00, "sfx_id": "whoosh-soft",         "gain_db": -9,  "optional": true, "shot": "LoopScene", "cue": "crossfade back to the hook composition (f1560)" }
+  ]
+}

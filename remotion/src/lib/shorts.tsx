@@ -46,9 +46,26 @@ type Chunk = { words: TimedWord[]; start: number; end: number; hold: number };
 export const chunkLines = (lines: VoLine[], maxWords = 4): Chunk[] => {
   const chunks: Chunk[] = [];
   lines.forEach((line) => {
-    const words = timeWords(line);
-    for (let i = 0; i < words.length; i += maxWords) {
-      const ws = words.slice(i, i + maxWords);
+    // A lone dash in the script ("… — every move with tempo") arrives as its own token:
+    // it would take a whole caption slot and even light up as the active word. Fold it
+    // into the word before it, keeping that word's timing.
+    const words = timeWords(line).reduce<TimedWord[]>((acc, w) => {
+      const prev = acc[acc.length - 1];
+      if (prev && /^[—–-]+$/.test(w.w)) acc[acc.length - 1] = { ...prev, w: `${prev.w} ${w.w}`, end: w.end };
+      else acc.push(w);
+      return acc;
+    }, []);
+    // Balanced split, not a plain every-maxWords slice, and the remainder is spread
+    // over the leading chunks rather than dumped on the last one: 13 words at maxWords 5
+    // reads 5/4/4 instead of 5/5/3, and 12 reads 4/4/4 instead of 5/5/2. No chunk is
+    // ever left holding one or two words alone on screen.
+    const parts = Math.max(1, Math.ceil(words.length / maxWords));
+    const base = Math.floor(words.length / parts);
+    let extra = words.length % parts;
+    for (let i = 0; i < words.length; ) {
+      const take = base + (extra-- > 0 ? 1 : 0);
+      const ws = words.slice(i, i + take);
+      i += take;
       chunks.push({ words: ws, start: ws[0].start, end: ws[ws.length - 1].end, hold: 0 });
     }
   });
@@ -369,9 +386,11 @@ export const StatChip: React.FC<{
   y: number;
   w?: number;
   at?: number;
-}> = ({ label, value, color = '#f5d76e', x, y, w = 440, at = 0 }) => {
+  until?: number; // without this a chip can never leave, and a second chip at the same
+                  // x/y silently renders ON TOP of the first one
+}> = ({ label, value, color = '#f5d76e', x, y, w = 440, at = 0, until }) => {
   const frame = useCurrentFrame();
-  const p = EASE_OUT(prog(frame, at, at + 12));
+  const p = EASE_OUT(prog(frame, at, at + 12)) * (until === undefined ? 1 : 1 - prog(frame, until - 10, until));
   if (p <= 0.01) return null;
   return (
     <div

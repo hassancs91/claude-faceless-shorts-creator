@@ -1,0 +1,1021 @@
+{
+  "id": "short-16-blunder",
+  "title": "Bốn giây, năm nước, chỉ hai nước an toàn",
+  "lang": "vi",
+  "track": "fresh",
+  "composition": "Short16Blunder",
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "durationSec": 55
+  },
+  "voiceStatus": "vieneu:Phạm Tuyên",
+  "source": {
+    "kind": "lichess-broadcast",
+    "event": "Saint Louis Rapid & Blitz 2026 (GCT)",
+    "date": "2026.07.31",
+    "white": "GM Vincent Keymer (2650)",
+    "black": "GM Fabiano Caruana (2741)",
+    "result": "0-1",
+    "timeControl": "5+2",
+    "gameUrl": "https://lichess.org/broadcast/gct-saint-louis-rapid-blitz-2026-blitz/round-8/hjq0VFtP",
+    "sidecar": "moment.json",
+    "engineVerified": "tools/pick_moment.py --emit, Stockfish 18 local, 3.0s/move — every legal alternative at move 54, not just the one played"
+  },
+  "voiceNotes": "Every VO line is ≥10 spoken syllables — VieNeu drags and stutters below that. No claim about an untried move appears unless it is in moment.json's alternatives (Stockfish-verified) — a first draft of this script invented 'four moves draw' without checking, and it was wrong.",
+  "vo": [
+    {
+      "beat": "hook",
+      "text": "Keymer gặp Caruana, cờ chớp năm phút, giải Saint Louis.",
+      "start": 0.5,
+      "end": 4.02,
+      "words": [
+        {
+          "w": "Keymer",
+          "start": 0.6,
+          "end": 1.029
+        },
+        {
+          "w": "gặp",
+          "start": 1.029,
+          "end": 1.244
+        },
+        {
+          "w": "Caruana,",
+          "start": 1.244,
+          "end": 1.888
+        },
+        {
+          "w": "cờ",
+          "start": 1.985,
+          "end": 2.199
+        },
+        {
+          "w": "chớp",
+          "start": 2.199,
+          "end": 2.414
+        },
+        {
+          "w": "năm",
+          "start": 2.414,
+          "end": 2.629
+        },
+        {
+          "w": "phút,",
+          "start": 2.629,
+          "end": 2.843
+        },
+        {
+          "w": "giải",
+          "start": 2.94,
+          "end": 3.155
+        },
+        {
+          "w": "Saint",
+          "start": 3.155,
+          "end": 3.369
+        },
+        {
+          "w": "Louis.",
+          "start": 3.369,
+          "end": 3.584
+        }
+      ]
+    },
+    {
+      "beat": "hook",
+      "text": "Thế cờ tàn cuộc này hoàn toàn cân bằng. Máy chấm không phẩy không.",
+      "start": 4.7,
+      "end": 8.13,
+      "words": [
+        {
+          "w": "Thế",
+          "start": 4.8,
+          "end": 4.994
+        },
+        {
+          "w": "cờ",
+          "start": 4.994,
+          "end": 5.188
+        },
+        {
+          "w": "tàn",
+          "start": 5.188,
+          "end": 5.381
+        },
+        {
+          "w": "cuộc",
+          "start": 5.381,
+          "end": 5.575
+        },
+        {
+          "w": "này",
+          "start": 5.575,
+          "end": 5.769
+        },
+        {
+          "w": "hoàn",
+          "start": 5.769,
+          "end": 5.963
+        },
+        {
+          "w": "toàn",
+          "start": 5.963,
+          "end": 6.157
+        },
+        {
+          "w": "cân",
+          "start": 6.157,
+          "end": 6.351
+        },
+        {
+          "w": "bằng.",
+          "start": 6.351,
+          "end": 6.544
+        },
+        {
+          "w": "Máy",
+          "start": 6.758,
+          "end": 6.951
+        },
+        {
+          "w": "chấm",
+          "start": 6.951,
+          "end": 7.145
+        },
+        {
+          "w": "không",
+          "start": 7.145,
+          "end": 7.339
+        },
+        {
+          "w": "phẩy",
+          "start": 7.339,
+          "end": 7.533
+        },
+        {
+          "w": "không.",
+          "start": 7.533,
+          "end": 7.727
+        }
+      ]
+    },
+    {
+      "beat": "hook",
+      "text": "Trắng còn đúng năm nước hợp lệ, và bốn giây trên đồng hồ.",
+      "start": 9.2,
+      "end": 12.31,
+      "words": [
+        {
+          "w": "Trắng",
+          "start": 9.3,
+          "end": 9.494
+        },
+        {
+          "w": "còn",
+          "start": 9.494,
+          "end": 9.688
+        },
+        {
+          "w": "đúng",
+          "start": 9.688,
+          "end": 9.881
+        },
+        {
+          "w": "năm",
+          "start": 9.881,
+          "end": 10.075
+        },
+        {
+          "w": "nước",
+          "start": 10.075,
+          "end": 10.269
+        },
+        {
+          "w": "hợp",
+          "start": 10.269,
+          "end": 10.463
+        },
+        {
+          "w": "lệ,",
+          "start": 10.463,
+          "end": 10.657
+        },
+        {
+          "w": "và",
+          "start": 10.744,
+          "end": 10.938
+        },
+        {
+          "w": "bốn",
+          "start": 10.938,
+          "end": 11.132
+        },
+        {
+          "w": "giây",
+          "start": 11.132,
+          "end": 11.325
+        },
+        {
+          "w": "trên",
+          "start": 11.325,
+          "end": 11.519
+        },
+        {
+          "w": "đồng",
+          "start": 11.519,
+          "end": 11.713
+        },
+        {
+          "w": "hồ.",
+          "start": 11.713,
+          "end": 11.907
+        }
+      ]
+    },
+    {
+      "beat": "quiz",
+      "text": "Không phải nước nào trong năm nước đó cũng an toàn như nhau.",
+      "start": 13.8,
+      "end": 16.51,
+      "words": [
+        {
+          "w": "Không",
+          "start": 13.9,
+          "end": 14.072
+        },
+        {
+          "w": "phải",
+          "start": 14.072,
+          "end": 14.243
+        },
+        {
+          "w": "nước",
+          "start": 14.243,
+          "end": 14.415
+        },
+        {
+          "w": "nào",
+          "start": 14.415,
+          "end": 14.587
+        },
+        {
+          "w": "trong",
+          "start": 14.587,
+          "end": 14.758
+        },
+        {
+          "w": "năm",
+          "start": 14.758,
+          "end": 14.93
+        },
+        {
+          "w": "nước",
+          "start": 14.93,
+          "end": 15.101
+        },
+        {
+          "w": "đó",
+          "start": 15.101,
+          "end": 15.273
+        },
+        {
+          "w": "cũng",
+          "start": 15.273,
+          "end": 15.445
+        },
+        {
+          "w": "an",
+          "start": 15.445,
+          "end": 15.616
+        },
+        {
+          "w": "toàn",
+          "start": 15.616,
+          "end": 15.788
+        },
+        {
+          "w": "như",
+          "start": 15.788,
+          "end": 15.96
+        },
+        {
+          "w": "nhau.",
+          "start": 15.96,
+          "end": 16.131
+        }
+      ]
+    },
+    {
+      "beat": "quiz",
+      "text": "Dừng hình đi. Bạn sẽ chọn nước nào trong năm nước này?",
+      "start": 18.0,
+      "end": 20.87,
+      "words": [
+        {
+          "w": "Dừng",
+          "start": 18.1,
+          "end": 18.282
+        },
+        {
+          "w": "hình",
+          "start": 18.282,
+          "end": 18.463
+        },
+        {
+          "w": "đi.",
+          "start": 18.463,
+          "end": 18.645
+        },
+        {
+          "w": "Bạn",
+          "start": 18.845,
+          "end": 19.027
+        },
+        {
+          "w": "sẽ",
+          "start": 19.027,
+          "end": 19.208
+        },
+        {
+          "w": "chọn",
+          "start": 19.208,
+          "end": 19.39
+        },
+        {
+          "w": "nước",
+          "start": 19.39,
+          "end": 19.572
+        },
+        {
+          "w": "nào",
+          "start": 19.572,
+          "end": 19.753
+        },
+        {
+          "w": "trong",
+          "start": 19.753,
+          "end": 19.935
+        },
+        {
+          "w": "năm",
+          "start": 19.935,
+          "end": 20.117
+        },
+        {
+          "w": "nước",
+          "start": 20.117,
+          "end": 20.298
+        },
+        {
+          "w": "này?",
+          "start": 20.298,
+          "end": 20.48
+        }
+      ]
+    },
+    {
+      "beat": "solve",
+      "text": "Keymer đưa Vua lên f4. Và ván cờ kết thúc ngay tại đó.",
+      "start": 24.0,
+      "end": 27.43,
+      "words": [
+        {
+          "w": "Keymer",
+          "start": 24.1,
+          "end": 24.465
+        },
+        {
+          "w": "đưa",
+          "start": 24.465,
+          "end": 24.648
+        },
+        {
+          "w": "Vua",
+          "start": 24.648,
+          "end": 24.83
+        },
+        {
+          "w": "lên",
+          "start": 24.83,
+          "end": 25.013
+        },
+        {
+          "w": "f4.",
+          "start": 25.013,
+          "end": 25.378
+        },
+        {
+          "w": "Và",
+          "start": 25.579,
+          "end": 25.761
+        },
+        {
+          "w": "ván",
+          "start": 25.761,
+          "end": 25.944
+        },
+        {
+          "w": "cờ",
+          "start": 25.944,
+          "end": 26.126
+        },
+        {
+          "w": "kết",
+          "start": 26.126,
+          "end": 26.309
+        },
+        {
+          "w": "thúc",
+          "start": 26.309,
+          "end": 26.492
+        },
+        {
+          "w": "ngay",
+          "start": 26.492,
+          "end": 26.674
+        },
+        {
+          "w": "tại",
+          "start": 26.674,
+          "end": 26.857
+        },
+        {
+          "w": "đó.",
+          "start": 26.857,
+          "end": 27.039
+        }
+      ]
+    },
+    {
+      "beat": "solve",
+      "text": "Máy nhảy từ cân bằng xuống âm bốn phẩy chín chỉ sau một nước.",
+      "start": 28.2,
+      "end": 31.31,
+      "words": [
+        {
+          "w": "Máy",
+          "start": 28.3,
+          "end": 28.487
+        },
+        {
+          "w": "nhảy",
+          "start": 28.487,
+          "end": 28.674
+        },
+        {
+          "w": "từ",
+          "start": 28.674,
+          "end": 28.86
+        },
+        {
+          "w": "cân",
+          "start": 28.86,
+          "end": 29.047
+        },
+        {
+          "w": "bằng",
+          "start": 29.047,
+          "end": 29.234
+        },
+        {
+          "w": "xuống",
+          "start": 29.234,
+          "end": 29.421
+        },
+        {
+          "w": "âm",
+          "start": 29.421,
+          "end": 29.607
+        },
+        {
+          "w": "bốn",
+          "start": 29.607,
+          "end": 29.794
+        },
+        {
+          "w": "phẩy",
+          "start": 29.794,
+          "end": 29.981
+        },
+        {
+          "w": "chín",
+          "start": 29.981,
+          "end": 30.168
+        },
+        {
+          "w": "chỉ",
+          "start": 30.168,
+          "end": 30.354
+        },
+        {
+          "w": "sau",
+          "start": 30.354,
+          "end": 30.541
+        },
+        {
+          "w": "một",
+          "start": 30.541,
+          "end": 30.728
+        },
+        {
+          "w": "nước.",
+          "start": 30.728,
+          "end": 30.915
+        }
+      ]
+    },
+    {
+      "beat": "solve",
+      "text": "Caruana đáp lại bằng Mã e6, vừa chiếu Vua vừa nhắm con tốt c5.",
+      "start": 32.4,
+      "end": 36.08,
+      "words": [
+        {
+          "w": "Caruana",
+          "start": 32.5,
+          "end": 33.047
+        },
+        {
+          "w": "đáp",
+          "start": 33.047,
+          "end": 33.229
+        },
+        {
+          "w": "lại",
+          "start": 33.229,
+          "end": 33.411
+        },
+        {
+          "w": "bằng",
+          "start": 33.411,
+          "end": 33.593
+        },
+        {
+          "w": "Mã",
+          "start": 33.593,
+          "end": 33.775
+        },
+        {
+          "w": "e6,",
+          "start": 33.775,
+          "end": 33.958
+        },
+        {
+          "w": "vừa",
+          "start": 34.04,
+          "end": 34.222
+        },
+        {
+          "w": "chiếu",
+          "start": 34.222,
+          "end": 34.404
+        },
+        {
+          "w": "Vua",
+          "start": 34.404,
+          "end": 34.586
+        },
+        {
+          "w": "vừa",
+          "start": 34.586,
+          "end": 34.769
+        },
+        {
+          "w": "nhắm",
+          "start": 34.769,
+          "end": 34.951
+        },
+        {
+          "w": "con",
+          "start": 34.951,
+          "end": 35.133
+        },
+        {
+          "w": "tốt",
+          "start": 35.133,
+          "end": 35.315
+        },
+        {
+          "w": "c5.",
+          "start": 35.315,
+          "end": 35.68
+        }
+      ]
+    },
+    {
+      "beat": "solve",
+      "text": "Một đòn bắt đôi. Vua phải chạy, và Trắng mất quân.",
+      "start": 37.2,
+      "end": 40.0,
+      "words": [
+        {
+          "w": "Một",
+          "start": 37.3,
+          "end": 37.483
+        },
+        {
+          "w": "đòn",
+          "start": 37.483,
+          "end": 37.666
+        },
+        {
+          "w": "bắt",
+          "start": 37.666,
+          "end": 37.849
+        },
+        {
+          "w": "đôi.",
+          "start": 37.849,
+          "end": 38.033
+        },
+        {
+          "w": "Vua",
+          "start": 38.234,
+          "end": 38.417
+        },
+        {
+          "w": "phải",
+          "start": 38.417,
+          "end": 38.6
+        },
+        {
+          "w": "chạy,",
+          "start": 38.6,
+          "end": 38.784
+        },
+        {
+          "w": "và",
+          "start": 38.866,
+          "end": 39.049
+        },
+        {
+          "w": "Trắng",
+          "start": 39.049,
+          "end": 39.232
+        },
+        {
+          "w": "mất",
+          "start": 39.232,
+          "end": 39.415
+        },
+        {
+          "w": "quân.",
+          "start": 39.415,
+          "end": 39.599
+        }
+      ]
+    },
+    {
+      "beat": "why",
+      "text": "Nhưng máy chấm điểm cho thấy Vua lên f4 không phải nước tệ nhất.",
+      "start": 41.6,
+      "end": 45.04,
+      "words": [
+        {
+          "w": "Nhưng",
+          "start": 41.7,
+          "end": 41.895
+        },
+        {
+          "w": "máy",
+          "start": 41.895,
+          "end": 42.09
+        },
+        {
+          "w": "chấm",
+          "start": 42.09,
+          "end": 42.285
+        },
+        {
+          "w": "điểm",
+          "start": 42.285,
+          "end": 42.48
+        },
+        {
+          "w": "cho",
+          "start": 42.48,
+          "end": 42.675
+        },
+        {
+          "w": "thấy",
+          "start": 42.675,
+          "end": 42.87
+        },
+        {
+          "w": "Vua",
+          "start": 42.87,
+          "end": 43.065
+        },
+        {
+          "w": "lên",
+          "start": 43.065,
+          "end": 43.26
+        },
+        {
+          "w": "f4",
+          "start": 43.26,
+          "end": 43.65
+        },
+        {
+          "w": "không",
+          "start": 43.65,
+          "end": 43.845
+        },
+        {
+          "w": "phải",
+          "start": 43.845,
+          "end": 44.04
+        },
+        {
+          "w": "nước",
+          "start": 44.04,
+          "end": 44.235
+        },
+        {
+          "w": "tệ",
+          "start": 44.235,
+          "end": 44.43
+        },
+        {
+          "w": "nhất.",
+          "start": 44.43,
+          "end": 44.625
+        }
+      ]
+    },
+    {
+      "beat": "why",
+      "text": "Xe sang b3, hay Vua sang d2, còn thua nặng hơn thế nữa.",
+      "start": 46.2,
+      "end": 49.96,
+      "words": [
+        {
+          "w": "Xe",
+          "start": 46.3,
+          "end": 46.504
+        },
+        {
+          "w": "sang",
+          "start": 46.504,
+          "end": 46.707
+        },
+        {
+          "w": "b3,",
+          "start": 46.707,
+          "end": 47.114
+        },
+        {
+          "w": "hay",
+          "start": 47.206,
+          "end": 47.409
+        },
+        {
+          "w": "Vua",
+          "start": 47.409,
+          "end": 47.613
+        },
+        {
+          "w": "sang",
+          "start": 47.613,
+          "end": 47.816
+        },
+        {
+          "w": "d2,",
+          "start": 47.816,
+          "end": 48.223
+        },
+        {
+          "w": "còn",
+          "start": 48.315,
+          "end": 48.518
+        },
+        {
+          "w": "thua",
+          "start": 48.518,
+          "end": 48.722
+        },
+        {
+          "w": "nặng",
+          "start": 48.722,
+          "end": 48.926
+        },
+        {
+          "w": "hơn",
+          "start": 48.926,
+          "end": 49.129
+        },
+        {
+          "w": "thế",
+          "start": 49.129,
+          "end": 49.333
+        },
+        {
+          "w": "nữa.",
+          "start": 49.333,
+          "end": 49.536
+        }
+      ]
+    },
+    {
+      "beat": "why",
+      "text": "Chỉ Vua sang f2, hoặc Mã sang c3, là còn giữ được thế cân bằng.",
+      "start": 50.4,
+      "end": 54.48,
+      "words": [
+        {
+          "w": "Chỉ",
+          "start": 50.5,
+          "end": 50.699
+        },
+        {
+          "w": "Vua",
+          "start": 50.699,
+          "end": 50.898
+        },
+        {
+          "w": "sang",
+          "start": 50.898,
+          "end": 51.097
+        },
+        {
+          "w": "f2,",
+          "start": 51.097,
+          "end": 51.495
+        },
+        {
+          "w": "hoặc",
+          "start": 51.584,
+          "end": 51.783
+        },
+        {
+          "w": "Mã",
+          "start": 51.783,
+          "end": 51.982
+        },
+        {
+          "w": "sang",
+          "start": 51.982,
+          "end": 52.181
+        },
+        {
+          "w": "c3,",
+          "start": 52.181,
+          "end": 52.579
+        },
+        {
+          "w": "là",
+          "start": 52.669,
+          "end": 52.867
+        },
+        {
+          "w": "còn",
+          "start": 52.867,
+          "end": 53.066
+        },
+        {
+          "w": "giữ",
+          "start": 53.066,
+          "end": 53.265
+        },
+        {
+          "w": "được",
+          "start": 53.265,
+          "end": 53.464
+        },
+        {
+          "w": "thế",
+          "start": 53.464,
+          "end": 53.663
+        },
+        {
+          "w": "cân",
+          "start": 53.663,
+          "end": 53.862
+        },
+        {
+          "w": "bằng.",
+          "start": 53.862,
+          "end": 54.061
+        }
+      ]
+    }
+  ],
+  "beats": [
+    {
+      "id": "hook",
+      "start": 0.0,
+      "end": 13.6,
+      "visual": "the endgame position, eval bar at 0.00, a clock chip reading 0:04. Title 'BỐN GIÂY / NĂM NƯỚC ĐI'. Player names + Elo as the source chip."
+    },
+    {
+      "id": "quiz",
+      "start": 13.6,
+      "end": 23.4,
+      "visual": "all FIVE legal moves marked on the board at once (gold), then a pause card. No verdict shown yet — the reveal is saved for WHY."
+    },
+    {
+      "id": "solve",
+      "start": 23.4,
+      "end": 41.2,
+      "visual": "Kf4 plays; the eval bar swings 0.00 → −4.95, the relay's real number for the actual game. Then Ne6+ with two fork arrows: e6→f4 (the king) and e6→c5 (the pawn)."
+    },
+    {
+      "id": "why",
+      "start": 41.2,
+      "end": 55.0,
+      "visual": "HARD CUT (reverse whoosh) to a FRESH board at the ORIGINAL position — not a continuation of the post-Nxe5+ board, which is what confused viewers in the first cut of this video. All 5 candidates reveal their real Stockfish verdict: Kf2 −0.05 and Nc3 −0.33 green (holds), Kd2 −5.08 and Rb3 −8.21 red (loses, worse than the move played), Kf4 −3.54 red (loses, played). Crossfades to loop."
+    }
+  ],
+  "board": {
+    "flip": false,
+    "startFen": "8/8/pRn3kp/2P1B3/3nN1p1/r3K1P1/8/8",
+    "startTurn": "w",
+    "note": "Verified with python-chess + LOCAL Stockfish 18 (3.0s/move) from the broadcast PGN. White had exactly 5 legal moves. Only TWO hold under engine analysis (Kf2 -0.05, Nc3 -0.33); the other THREE all lose, including the one Keymer actually played (Kf4 -3.54) — and Kf4 was not even the worst of the three (Rb3 -8.21, Kd2 -5.08 are both worse). The dynamic eval bar during SOLVE uses the historical relay number (-4.95) for the real game continuation (Kf4-Ne6+-Kxg4-Nxe5+); the WHY section's five numbers are single-ply local-engine verdicts for every candidate on equal footing, including a re-check of Kf4 itself.",
+    "legalMoves": [
+      "Kf4",
+      "Kf2",
+      "Kd2",
+      "Rb3",
+      "Nc3"
+    ],
+    "alternativesVerified": [
+      {
+        "san": "Kf2",
+        "sq": "f2",
+        "cp": -5,
+        "verdict": "holds"
+      },
+      {
+        "san": "Nc3",
+        "sq": "c3",
+        "cp": -33,
+        "verdict": "holds"
+      },
+      {
+        "san": "Kf4",
+        "sq": "f4",
+        "cp": -354,
+        "verdict": "loses",
+        "played": true
+      },
+      {
+        "san": "Kd2",
+        "sq": "d2",
+        "cp": -508,
+        "verdict": "loses"
+      },
+      {
+        "san": "Rb3",
+        "sq": "b3",
+        "cp": -821,
+        "verdict": "loses"
+      }
+    ],
+    "movesGlobalSec": [
+      {
+        "from": "e3",
+        "to": "f4",
+        "at": 24.6,
+        "san": "Kf4",
+        "capture": false
+      },
+      {
+        "from": "d4",
+        "to": "e6",
+        "at": 33.4,
+        "san": "Ne6+",
+        "capture": false
+      },
+      {
+        "from": "f4",
+        "to": "g4",
+        "at": 38.6,
+        "san": "Kxg4",
+        "capture": true
+      },
+      {
+        "from": "c6",
+        "to": "e5",
+        "at": 40.2,
+        "san": "Nxe5+",
+        "capture": true
+      }
+    ],
+    "evalStepsGlobalSec": [
+      {
+        "at": 0.0,
+        "cp": -5
+      },
+      {
+        "at": 24.6,
+        "cp": -5
+      },
+      {
+        "at": 26.4,
+        "cp": -495
+      }
+    ]
+  }
+}

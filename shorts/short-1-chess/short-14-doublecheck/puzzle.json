@@ -1,0 +1,77 @@
+{
+  "puzzleId": "lXcKM",
+  "source": "https://lichess.org/training/lXcKM",
+  "gameUrl": "https://lichess.org/C3a3LQ5g#65",
+  "license": "Lichess puzzle database (CC0)",
+  "rating": 1988,
+  "popularity": 93,
+  "plays": 169020,
+  "themes": [
+    "discoveredCheck",
+    "doubleCheck",
+    "endgame",
+    "mate",
+    "mateIn2",
+    "short"
+  ],
+  "openingTags": [],
+  "startFen": "6k1/1q1r1pp1/7p/8/Q3n3/P5P1/1P3P1P/2RR3K w - - 0 33",
+  "puzzleFen": "6k1/1q1Q1pp1/7p/8/4n3/P5P1/1P3P1P/2RR3K b - - 0 33",
+  "finalFen": "6k1/3Q1pp1/7p/8/8/P5n1/1P3P1P/2RR2Kq w - - 2 35",
+  "solverColor": "black",
+  "flip": true,
+  "line": [
+    {
+      "ply": 0,
+      "uci": "a4d7",
+      "san": "Qxd7",
+      "from": "a4",
+      "to": "d7",
+      "piece": "wQ",
+      "capture": true,
+      "check": false,
+      "mate": false,
+      "vi": "Hậu ăn d7",
+      "actor": "setup"
+    },
+    {
+      "ply": 1,
+      "uci": "e4g3",
+      "san": "Nxg3+",
+      "from": "e4",
+      "to": "g3",
+      "piece": "bN",
+      "capture": true,
+      "check": true,
+      "mate": false,
+      "vi": "Mã ăn g3",
+      "actor": "solver"
+    },
+    {
+      "ply": 2,
+      "uci": "h1g1",
+      "san": "Kg1",
+      "from": "h1",
+      "to": "g1",
+      "piece": "wK",
+      "capture": false,
+      "check": false,
+      "mate": false,
+      "vi": "Vua tới g1",
+      "actor": "reply"
+    },
+    {
+      "ply": 3,
+      "uci": "b7h1",
+      "san": "Qh1#",
+      "from": "b7",
+      "to": "h1",
+      "piece": "bQ",
+      "capture": false,
+      "check": true,
+      "mate": true,
+      "vi": "Hậu tới h1",
+      "actor": "solver"
+    }
+  ]
+}

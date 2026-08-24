@@ -5,7 +5,7 @@ right skill is picked automatically from the request:
 
 | The user asks for… | Skill | Pixels come from | Projects live in |
 |---|---|---|---|
-| "make a short about X" (default) | `/make-short` | 100% TSX (Remotion animation) | `shorts/short-N-<niche>/` |
+| "make a short about X" (default) | `/make-short` | 100% TSX (Remotion animation) | `shorts/short-N-<niche>/[<short>/]` |
 | "make an AI video short", "blue-man video" | `/make-ai-short` | a fal video model (locked recurring character) | `ai-shorts/<series>/` |
 | "vox style / documentary / explainer short" | `/make-vox` | layered paper-collage (AI images + cutouts) | `vox-shorts/vox-N-<topic>/` |
 
@@ -18,7 +18,8 @@ optional music bed, seamless frame-0==last-frame loops, no CTA outros. TSX crash
 
 ```
 tools/            Python tools: gen_voice, gen_sfx, gen_music, mix_sfx, mix_music, gen_chords,
-                  gen_image, gen_clip, bakeoff_clip, cutout, capture_web
+                  gen_image, gen_clip, bakeoff_clip, cutout, capture_web, pick_puzzle
+data/             downloaded source datasets (gitignored) — e.g. the Lichess puzzle db
 remotion/         the Remotion project — src/lib/ (shared + niche kits incl. collage.tsx),
                   src/shots/{short-N, ai-N, vox-N}/
 media/            Remotion's public root: library/ (reusable: sfx, music, logos)
@@ -53,3 +54,21 @@ IDEAS.md          the TSX-shorts idea bank + niche ranking
 - **Costs (ai-shorts only):** state the derived generation cost BEFORE spending it, and never
   regenerate a locked character from text (see /make-ai-short's iron rules).
 - **QA is not optional:** render frames at phone scale and READ them before any full render.
+  For chess shorts also run `python tools/check_beats.py` — it replays EVERY board timeline
+  in the file (the primary board plus any secondary "what if" branch) through python-chess
+  and cross-checks sidecar → beats.json → the TSX's MOVES array. An illegal move once shipped
+  in a finished video because the squares were retyped by hand — twice, once on the main
+  board and once on a hand-drawn alternate branch check_beats didn't originally look inside.
+- **Vietnamese shorts:** voice with `gen_voice.py --engine vieneu` (local VieNeu-TTS, default
+  voice "Phạm Tuyên" — no API key, no cost, but word times are ESTIMATED, not aligned).
+  Set `"lang": "vi"` in beats.json. Vietnamese text needs the `vietnamese` font subset
+  (already on in `remotion/src/fonts.ts`) or every diacritic falls back to a system font.
+- **Never invent a chess position.** Mine one with `tools/pick_puzzle.py` (Lichess puzzle db,
+  CC0) — it emits a `puzzle.json` sidecar with every move validated by python-chess, plus
+  the plays/rating that justify the hook. Cite the puzzle id in the short's `source` block.
+  At scale use `--batch N --tier A` to plan `shorts/short-1-chess/queue.json` (theme rotation, no repeats
+  ever) and `--next` to pull the following one; `--queue-status` shows built/mined/pending.
+- **Two chess tracks.** `pick_puzzle.py` = evergreen anonymous puzzles (payoff: a CHECKMATE
+  stamp). `tools/pick_moment.py` = today's broadcast games, real names/Elo/clock (payoff: the
+  `EvalBar` collapsing — elite players resign, they are never mated). Lichess broadcast PGNs
+  carry per-move Stockfish evals and clocks, so neither track needs a local engine.
